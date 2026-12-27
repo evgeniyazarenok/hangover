@@ -73,6 +73,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .hack{border-top:1px solid var(--line);padding-top:12px}
 .hack h2{font-size:15px}
 .hack ul{font-size:14px;margin-top:6px}
+.out{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.out>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:6px 4px;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--mute);font:500 13px/1.35 var(--body);text-decoration:none;text-align:center;cursor:pointer}
+.out span{font-size:12px;font-weight:400}
+.cheer button.link{display:block;margin:0 auto;min-height:36px;padding:4px 12px;font-size:13px}
 .rule{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;text-align:center}
 details ol{padding-left:20px;margin:6px 0 12px;font-size:14px}
 details h2{font-size:15px;margin-top:12px}
@@ -563,7 +567,7 @@ var SOUP={
  ],
  "safe": "Пока суп на плите, лучше не ложиться и не уходить из дома."
 };
-var CHEERS=['Успех! Ещё один шажок к огурчику.','Есть! Щёчки уже зеленеют.','Красота. Можно себя похвалить.','Засчитано. Дальше пойдёт легче.','Вот это воля к свежести!'];
+var CHEERS=['Успех! Ещё один шажок к огурчику.','Есть! Щёчки уже зеленеют.','Красота. Можно себя похвалить.','Засчитано. Дальше пойдёт легче.','Вот это воля к свежести!','Получилось! Огурчик доволен.','Так держать. Свежесть прибывает.','Готово. Маленькая победа тоже победа.','Мощно. Диван вами гордится.'];
 var FLAGS=['спутанность, невнятная речь, не получается встать или идти','человека трудно разбудить или он без сознания','редкое или неровное дыхание','судороги','бледная или синеватая, холодная кожа','рвота не прекращается, не удерживается даже вода, или в ней кровь','боль в груди, сердце колотится или сбивается','сильная дрожь или видится и слышится то, чего нет'];
 
 /* ───── СОСТОЯНИЕ ───── */
@@ -788,7 +792,7 @@ function step(){
  var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], c=choice(s), v=variant(s,c), f=freshness();
  var h='<div class="top">'+cuke(level(),'sm')+'<div class="grow col" style="gap:4px"><p class="small">Свежесть дня: '+Math.round(f*100)+'% · шаг '+(i+1)+' из '+p.length+'</p><div class="bar" role="progressbar" aria-label="Свежесть дня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(f*100)+'"><i style="width:'+Math.round(f*100)+'%"></i></div></div></div>';
  h+='<div class="fuel" id="fuel">'+fuel()+'</div>';
- if(st.cheer) h+='<p class="cheer" role="status">'+st.cheer+'</p>';
+ h+=cheer();
  h+='<section class="card"><span class="tag">'+s.tag+'</span><h1>'+s.name+'</h1><p class="lead">'+LEAD[s.id][st.d<=2?0:st.d===3?1:2]+'</p>';
  if(s.id==='food'){
   h+='<p class="small">Откуда еда?</p><div class="chips three">';
@@ -819,12 +823,11 @@ function step(){
 function title(){var f=ratio();return f>=1?'Вы огурчик!':f>=.6?'Почти огурчик':f>0?'Начало положено':'Сегодня день тюленя'}
 function finish(){
  var p=plan(), f=freshness();
- var h='<div class="pop">'+cuke(level(),'lg')+'</div><h1 class="center">'+title()+'</h1>';
+ var h='<div class="pop">'+cuke(level(),'lg')+'</div><h1 class="center">'+title()+'</h1>'+cheer();
  h+='<p class="center">Сделано шагов: '+doneCount()+' из '+p.length+'. '+(f>=1?'Это был красивый камбэк.':'Всё, что получилось, уже в плюс.')+'</p>';
  h+='<section class="card"><h2>До сна не забыть</h2>'+sents('Вода по паре глотков в течение дня. Еда каждые три-четыре часа, даже понемногу.')+'<div class="fuel" id="fuel">'+fuel()+'</div>'+calBlock()+'</section>';
  h+='<section class="card"><h2>Картинка для сторис</h2><img class="story" id="story" alt="Картинка с вашим результатом" hidden><button class="sun" data-story="1">Сделать картинку</button><p class="small center" id="shint" hidden>Чтобы сохранить, можно удерживать картинку пальцем.</p><button data-share="1" id="sharebtn">Скопировать подпись и ссылку</button></section>';
  h+='<section class="card"><h2>Завтра без похмелья, но с планом</h2>'+sents('«Лучше» помогает начинать день маленькими шажочками. Тот же принцип, только без рассола.')+'<a class="btn primary" href="'+CFG.lucky+'" target="_blank" rel="noopener">Открыть «Лучше»</a>';
- if(CFG.insta) h+='<a class="btn" href="https://instagram.com/'+CFG.insta+'" target="_blank" rel="noopener">@'+CFG.insta+' в Instagram</a>';
  h+='</section>';
  h+='<p class="small center">Если такие утра случаются чаще, чем хотелось бы, это нормальный повод поговорить с врачом. Особенно если пить приходится каждый день: бросать резко тогда бывает опасно.</p>';
  h+='<div class="row"><button class="link" data-back="1">← Назад</button><button class="link" data-go="home">Ползунки</button><button class="link" data-reset="1">Заново</button></div>';
@@ -855,7 +858,32 @@ function toggleTimer(min){
 /* ───── СТОРИС И ПОДЕЛИТЬСЯ ───── */
 function caption(){
  var url=location.protocol==='https:'&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:'';
- return 'Вчера: «'+DRINK[st.d-1][0]+'». Режим: «'+MODE[st.m-1][0]+'». Сегодня я огурчик на '+Math.round(freshness()*100)+'%.'+(url?' '+url:'');
+ return 'Вчера: «'+DRINK[st.d-1][0]+'». Режим: «'+MODE[st.m-1][0]+'». Сегодня я огурчик на '+Math.round(freshness()*100)+'%.'+byline()+(url?' '+url:'');
+}
+function siteUrl(){return location.protocol==='https:'&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:''}
+function byline(){return CFG.insta?' Автор: @'+CFG.insta+'.':''}
+/* похвала за шаг и тихое «поделиться» */
+function cheer(){return st.cheer?'<div class="cheer" role="status"><p>'+st.cheer+'</p><button class="link" data-tell="1">Поделиться успехом</button></div>':''}
+function footer(){
+ var h='<div class="out"><button data-tell="1"><b>Поделиться</b><span>'+(doneCount()?'прогрессом':'игрой')+'</span></button>';
+ if(CFG.insta) h+='<a href="https://instagram.com/'+CFG.insta+'" target="_blank" rel="noopener"><b>Написать автору</b><span>@'+CFG.insta+'</span></a>';
+ return h+'</div>';
+}
+function tellText(){
+ var n=doneCount(), p=plan();
+ if(n&&passed()===p.length) return caption();
+ var t=n?'Прохожу «Огурчик»: сделано шагов '+n+' из '+p.length+', свежесть дня '+Math.round(freshness()*100)+'%.':'«Огурчик»: игра, которая помогает прожить день после праздника маленькими шажочками.';
+ return t+byline()+(siteUrl()?' '+siteUrl():'');
+}
+function tell(btn){
+ var label=btn.querySelector('b')||btn;
+ function copy(){
+  var fail=function(){label.textContent='Не вышло'};
+  if(!navigator.clipboard)return fail();
+  navigator.clipboard.writeText(tellText()).then(function(){label.textContent='Скопировано'},fail);
+ }
+ if(navigator.share) navigator.share({text:tellText()}).catch(function(e){if(e.name!=='AbortError')copy()});
+ else copy();
 }
 var storyBlob=null;
 function makeStory(){
@@ -905,7 +933,7 @@ var view=route();
 function go(v){view=v;try{if((location.hash.slice(1)||'home')!==v)history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}render(true)}
 function render(top){
  var V={bg:bg,home:home,check:check,sos:sos,step:step,finish:finish};
- app.innerHTML=V[view]();
+ app.innerHTML=V[view]()+(view==='sos'||view==='check'?'':footer());
  typo(app);
  if(top) window.scrollTo(0,0);
  if(view==='finish') storyBlob=null;
@@ -947,6 +975,7 @@ document.addEventListener('click',function(e){
  else if(d.back){ st.cheer=''; if(view==='finish'){ st.i=plan().length-1; save(); go('step'); } else { st.i=Math.max(0,st.i-1); save(); render(true); } }
  else if(d.story){ makeStory(); }
  else if(d.share){ share(b); }
+ else if(d.tell){ tell(b); }
 });
 document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS'&&e.target.isConnected&&e.target.dataset.k)st[e.target.dataset.k]=e.target.open},true);
 document.addEventListener('input',function(e){

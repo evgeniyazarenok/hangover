@@ -79,10 +79,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .hack{border-top:1px solid var(--line);padding-top:12px}
 .hack h2{font-size:15px}
 .hack ul{font-size:14px;margin-top:6px}
-.sober{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--mute);font-size:13px;line-height:1.55}
-.sober b{font:600 18px/1.35 var(--head);color:var(--accent)}
-.sober button:not(.link){width:100%;min-height:44px;margin-top:6px;font-size:14px}
-.sober button.link{min-height:36px;padding:4px 12px;font-size:12px;font-weight:400;color:var(--mute)}
+.sober{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--mute);font-size:12px;line-height:1.5}
+.sober b{font:600 13px/1.5 var(--head);color:var(--accent)}
+.sober .two{display:flex;flex-wrap:wrap;justify-content:center;column-gap:16px}
+.sober button.link{min-height:44px;padding:4px;font-size:12px;font-weight:400}
 #party.sheet{background:var(--bg)}
 #party.sheet h2{font-size:21px}
 #party.sheet .card{text-align:left}
@@ -117,6 +117,56 @@ details.card h2{margin:8px 0}
 #party .ground{text-align:left}
 #party .inner .ground p{font-size:15px;line-height:1.65;text-wrap:pretty}
 #party .ground a{display:inline-block;padding:8px 0 2px;font-weight:600;color:inherit}
+/* ползунок «сейчас» */
+.now{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px 16px 4px}
+.card .now{padding:0;background:none}
+.now p{font-size:13px;line-height:1.5;color:var(--mute)}
+.now b{color:var(--accent);font-weight:600}
+.now input[type=range]{display:block;height:30px}
+.now input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px}
+.now input[type=range]::-moz-range-track{height:8px;border-radius:4px}
+.now input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-9px}
+.now input[type=range]::-moz-range-thumb{width:20px;height:20px}
+#nowbad{text-align:center}
+#nowbad .link{color:var(--warn);font-weight:600}
+/* картинки-объяснения */
+.flow{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin:4px 0 14px}
+.flow figure{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.35;overflow-wrap:break-word}
+.flow svg{width:100%;max-width:66px;height:auto}
+.flow>i{font-style:normal;color:var(--mute);margin-top:18px}
+.flowcap{font-size:13px;font-weight:600;color:var(--mute);text-align:center}
+.srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.srcs button{flex-direction:column;gap:8px;padding:12px 4px;font-size:14px}
+.srcs svg{width:56px;height:56px}
+.srcs button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+button.link.inline{min-height:44px;padding:0 6px;font-size:13px}
+.was{display:flex;align-items:center;justify-content:center;gap:12px}
+.was figure{margin:0;display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0;justify-content:center}
+.was figcaption{display:flex;flex-direction:column;font-size:13px;line-height:1.35}
+.was .cuke.sm{width:40px;height:47px}
+.was>i{font-style:normal;color:var(--mute)}
+/* поздравляшка: жидкости начинаются ниже первого экрана */
+#party .inner>.first{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:calc(100vh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#party .first>p:not(.small){font-size:18px;line-height:1.55;text-wrap:balance}
+@media (max-height:740px){#party .inner>.first{gap:8px}}
+/* «Тревожусь» по шагам */
+#party.sheet .calm>p{text-align:center}
+#party button.panic{min-height:52px;border:1.5px solid #e0735a;background:rgba(244,139,106,.16);color:var(--fg);font-weight:600;font-size:17px}
+svg.feet{display:block;width:100%;max-width:240px;height:auto;margin:0 auto}
+.rip{transform-origin:center;transform-box:fill-box;animation:rip 3s ease-out infinite;opacity:0}
+.rip.two{animation-delay:1.5s}
+@keyframes rip{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.15);opacity:0}}
+.breath{height:200px;display:flex;align-items:center;justify-content:center}
+.breath i{display:block;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,var(--calm-bg),#6c9fc4);border:3px solid var(--calm-line)}
+.things{display:flex;justify-content:center;gap:14px}
+#party .things button{width:74px;height:74px;border-radius:50%;font-size:22px;border:2px dashed var(--calm-line)}
+#party .things button[aria-pressed="true"]{border-style:solid;background:var(--accent);border-color:var(--accent);color:var(--on-accent);animation:pop .4s}
+.box{position:relative;width:100%;max-width:250px;margin:0 auto}
+.box svg{display:block;width:100%;height:auto}
+.box .side text{font:500 15px var(--body);fill:var(--mute);text-anchor:middle}
+#bcuke{position:absolute;inset:26% 30%;display:flex;align-items:center;justify-content:center}
+#bcuke svg{width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.rip{animation:none;opacity:.5}}
 @media (max-height:600px){.hero .small{display:none}#app .rule{padding:8px 12px}#app .card.sliders{padding:10px 16px}}
 #app .add button,#party .add button{display:block;width:100%;min-height:58px;padding:9px 14px;border:1.5px dashed var(--accent);border-radius:16px;background:var(--soft);color:var(--accent);box-shadow:none;font:600 15px/1.35 var(--body);text-align:center;cursor:pointer}
 .add button b,.add button span{display:block}
@@ -130,9 +180,10 @@ textarea.manual{width:100%;min-height:90px;margin-top:8px;font:12px/1.4 var(--bo
 #party .cpic{display:block;width:100%;max-width:150px;height:auto;margin:0 auto}
 #party .calm .card p{font-size:16px;line-height:1.65}
 #party .calm .card p.big{font-size:clamp(16.5px,4.6vw,19px);color:var(--accent);text-align:center}
-.out{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
-.out>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:6px 2px;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--mute);font:500 13px/1.35 var(--body);text-decoration:none;text-align:center;cursor:pointer}
-.out span{font-size:12px;font-weight:400}
+.out{display:flex;gap:4px;border-top:1px solid var(--line);padding-top:4px}
+.out>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:44px;padding:4px 2px;background:transparent;border:0;color:var(--mute);font:400 12px/1.3 var(--body);text-decoration:none;box-shadow:none}
+.out b{font-weight:600}
+.out span{font-size:11px;font-weight:400}
 .ask{display:inline-block;padding:10px 8px;font-size:14px}
 .rule{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;text-align:center}
 details ol{padding-left:20px;margin:6px 0 12px;font-size:14px}
@@ -151,7 +202,6 @@ details[open] summary{margin-bottom:8px}
 #party{position:fixed;inset:0;z-index:10;overflow-y:auto;display:flex;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:var(--sky),var(--bg)}
 #party .inner{margin:auto;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;text-align:center;position:relative}
 #party h2{font:600 clamp(21px,7vw,28px)/1.25 var(--head);color:var(--accent);text-wrap:balance}
-#party .inner>p:not(.small){font-size:18px;line-height:1.55;text-wrap:balance}
 #party button.sun{min-height:54px;font-size:17px;margin-top:8px}
 #party.tone1{background:radial-gradient(circle at 50% 28%,rgba(255,178,87,.38),transparent 62%),var(--bg)}
 #party.tone2{background:radial-gradient(circle at 50% 28%,rgba(99,181,82,.36),transparent 62%),var(--bg)}
@@ -849,7 +899,7 @@ function cleanState(o){ /* из ссылки берём только числа,
   if(k==='pick'||k==='res'){out[k]={};Object.keys(v||{}).forEach(function(i){if(word.test(i)&&ok(v[i])) out[k][i]=k==='pick'?Math.min(3,Math.floor(+v[i])||0):v[i]})}
   else if(ok(v)) out[k]=v;
  });
- [['d',1,5],['f',1,5],['m',1,4],['i',0,20]].forEach(function(r){if(r[0] in out) out[r[0]]=Math.min(r[2],Math.max(r[1],Math.floor(+out[r[0]])||r[1]))});
+ [['d',1,5],['f',1,5],['now',1,5],['m',1,4],['i',0,20]].forEach(function(r){if(r[0] in out) out[r[0]]=Math.min(r[2],Math.max(r[1],Math.floor(+out[r[0]])||r[1]))});
  ['water','meals','pr','wAt','fAt','t0'].forEach(function(k){if(k in out&&typeof out[k]!=='number') delete out[k]});
  return out;
 }
@@ -887,15 +937,17 @@ function variant(s,c){return s.id==='food'&&source()!=='home'?FOOD[source()].v[c
 function why(s,c){return s.id==='food'&&source()!=='home'?FOOD[source()].why[c]:WHY[s.id][c]}
 function doneCount(){return plan().filter(function(s){return st.res[s.id]==='done'}).length}
 function passed(){return plan().filter(function(s){return st.res[s.id]}).length}
+/* самочувствие сейчас: стартовое, пока на экранах не подвинули ползунок */
+function cur(){return st.now||st.f}
 function ratio(){var p=plan();return p.length?doneCount()/p.length:0}
 /* вид огурца: старт по самочувствию, дальше растёт с каждым шагом */
-function freshness(){var b=[0,.05,.15,.35,.55][st.f-1];return b+(1-b)*ratio()}
+function freshness(){var b=[0,.05,.15,.35,.55][cur()-1];return b+(1-b)*ratio()}
 
 /* ───── ОГУРЕЦ ───── */
 function mix(a,b,t){var r='#';for(var i=1;i<6;i+=2){var x=parseInt(a.substr(i,2),16),y=parseInt(b.substr(i,2),16);r+=('0'+Math.round(x+(y-x)*t).toString(16)).slice(-2)}return r}
 /* ощущения дают лицо и цвет, «вчера» следы праздника, режим — вещицу рядом.
    level: 0 пластом … 4 неожиданно бодро, 5 огурчик (все шаги) */
-function level(){var b=st.f-1;return b+(5-b)*ratio()}
+function level(){var b=cur()-1;return b+(5-b)*ratio()}
 function cuke(lvl,cls){
  var e=lvl>=5?5:Math.floor(lvl+.001), t=lvl/5, d=st.d, m=st.m;
  var body=mix('#a3a06a','#5fbf52',t), dark=mix('#6f6c40','#3a8a37',t), ink='#1c2a14';
@@ -1006,12 +1058,68 @@ function sos(){
 }
 function bg(){
  function item(g,x){return '<li><a href="'+g.url+encodeURIComponent(x[1])+'" target="_blank" rel="noopener">'+x[0]+'</a><p class="small">'+x[2]+'</p></li>'}
- var h='<h1>Сначала фон</h1>';
+ var h='<h1>Сначала фон</h1>'+nowBox(true);
  h+='<div class="drink"><p><b>И пару глотков.</b> Вода, а есть изотоник или рассол, то ещё лучше. При давлении и больных почках без солёного.</p></div>';
  h+='<section class="card"><ul class="picks">'+item(BG[0],BG[0].list[0])+item(BG[1],BG[1].list[0])+'</ul></section>';
  h+='<details class="card" data-k="more"'+(st.more?' open':'')+'><summary>Ещё музыка и сериалы</summary>'+BG.map(function(g){return '<h2>'+g.title+'</h2><ul class="picks">'+g.list.slice(1).map(function(x){return item(g,x)}).join('')+'</ul>'}).join('')+'</details>';
  h+='<div class="col actions"><button class="primary" data-bg="1">Фон есть, к плану</button></div><button class="link" data-bg="1">Побуду в тишине</button>';
  return h;
+}
+/* маленький ползунок на экранах после старта */
+function worse(){return cur()<st.f&&(cur()===1||cur()<=st.f-2)}
+function nowBox(face){
+ var v=cur(), q='Как ощущения сейчас?';
+ return '<div class="now rev">'+(face?'<div id="nowface">'+cuke(level(),'sm')+'</div>':'')+'<div class="grow"><p>'+q+' <b id="nowv">'+FEEL[v-1][0]+'</b></p><input type="range" id="now" min="1" max="5" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+FEEL[v-1][0]+'"></div></div>'+
+  '<div id="nowbad"'+(worse()?'':' hidden')+'><button class="link" data-go="check">Стало хуже? Проверить опасные признаки</button></div>';
+}
+function setNow(v){
+ st.now=v; save();
+ var b=document.getElementById('nowv'); b.textContent=tie(FEEL[v-1][0]);
+ document.getElementById('now').setAttribute('aria-valuetext',FEEL[v-1][0]);
+ document.getElementById('nowbad').hidden=!worse();
+ var f=document.getElementById('nowface'); if(f) f.innerHTML=cuke(level(),'sm');
+ var t=document.getElementById('top'); if(t){ t.innerHTML=topRow(); typo(t) }
+ var w=document.getElementById('was'); if(w){ w.innerHTML=wasNow(); typo(w) }
+ var p=document.getElementById('fin'); if(p) p.innerHTML=cuke(level(),'lg');
+}
+function split(id){return id==='water'||id==='food'}
+function topRow(){
+ var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], f=Math.round(freshness()*100);
+ return cuke(level(),'sm')+'<div class="grow col" style="gap:4px"><p class="small">Свежесть дня: '+f+'% · шаг '+(i+1)+' из '+p.length+'</p><div class="bar" role="progressbar" aria-label="Свежесть дня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+f+'"><i style="width:'+f+'%"></i></div></div>';
+}
+function wasNow(){
+ function one(cap,lvl,v){return '<figure>'+cuke(lvl,'sm')+'<figcaption><span class="small">'+cap+'</span><b>'+FEEL[v-1][0]+'</b></figcaption></figure>'}
+ return one('было',st.f-1,st.f)+'<i>→</i>'+one('стало',level(),cur());
+}
+
+/* ───── КАРТИНКИ-ОБЪЯСНЕНИЯ ───── */
+var IC={
+ drop:function(){return cpP('M40 6C58 32 66 44 66 54a26 26 0 0 1-52 0C14 44 22 32 40 6z','#8fd0f2','#4d84ad')+cpP('M28 56q2 10 12 12','','#fff',4)},
+ salt:function(){return cpP('M24 30h32l6 44H18z','#fff')+cpP('M22 30q0-18 18-18t18 18z','#b9c4d4')+cpC(33,22,2,'#3b4a33')+cpC(47,22,2,'#3b4a33')+cpC(40,17,2,'#3b4a33')+cpP('M32 52h16M40 44v16','','#8b96a8',3)},
+ bottle:function(){return cpR(30,4,20,12,3,'#ff9d45')+cpP('M28 16h24q0 10 6 16v38q0 8-8 8H30q-8 0-8-8V32q6-6 6-16z','#bfe9ff')+cpR(22,40,36,22,3,'#ffe36b')+cpP('M42 43l-7 10h6l-3 7 9-11h-6z','#ff9d45','#b9601a',2)},
+ jar:function(){return cpR(22,6,36,12,4,'#b9c4d4')+cpR(14,18,52,60,14,'#dcefc4')+cpP('M32 34q10-6 10 10t-4 26q-10 2-10-14t4-22z','#6ec55c','#3a8a37',3)+cpP('M50 40q10 4 6 30','','#3a8a37',7)+cpP('M22 30v30','','#fff',4)}
+};
+function icon(n){return '<svg viewBox="-12 -10 104 104" aria-hidden="true"><circle cx="40" cy="42" r="51" fill="#eef3df"/>'+(IC[n]||CP[n])()+'</svg>'}
+function flow(list,arrows){return '<div class="flow">'+list.map(function(x){return '<figure>'+icon(x[0])+'<figcaption>'+x[1]+'</figcaption></figure>'}).join(arrows===false?'':'<i aria-hidden="true">→</i>')+'</div>'}
+/* «почему это помогает» в три картинки */
+var PIC={
+ wake:[['pillow','не вскакивать'],['window','к свету'],['sun','доброе утро']],
+ water:[['moon','за ночь вода ушла'],['glass','пить по глоточку'],['heart','желудку легче']],
+ fresh:[['shower','вода'],['brush','свежий рот'],['sun','свежее']],
+ food:[['banana','что-то мягкое'],['soup','тепло и соль'],['heart','силы']],
+ rest:[['pillow','прилечь'],['phone','позвонить'],['heart','теплее']],
+ move:[['sneakers','пара шагов'],['window','воздух'],['sun','настроение']],
+ mind:[['brain','мысли шумят'],['cloud','долгий выдох'],['heart','тише']],
+ deed:[['mug','одна мелочь'],['notebook','галочка'],['rainbow','«я могу»']],
+ again:[['glass','снова вода'],['toast','снова еда'],['sun','день ровнее']],
+ night:[['phone','экран в сторону'],['moon','лечь пораньше'],['pillow','выспаться']]
+};
+function electro(){
+ return '<p class="flowcap">С алкоголем уходит</p>'+flow([['drop','вода'],['salt','натрий'],['banana','калий']],false)+
+  '<p class="flowcap">Вернуть помогут</p>'+flow([['bottle','изотоник'],['jar','рассол'],['soup','бульон']],false)+
+  sents('Алкоголь заставляет почки выводить больше жидкости. С водой уходит и часть солей: это и есть электролиты.')+
+  sents('Они помогают телу удерживать воду, а мышцам и нервам работать. Простая вода возвращает только воду, а изотоник, рассол и бульон добавляют соли.')+
+  sents('Похмелье это не лечит, зато помогает вернуть потерянное. При давлении, больных почках и сердце без солёного.');
 }
 function ago(t){var m=Math.floor((Date.now()-t)/60000);return m<1?'только что':m<60?m+' мин назад':Math.floor(m/60)+' ч назад'}
 function passedTwo(){return Object.keys(st.res).length>=2}
@@ -1051,46 +1159,71 @@ function paintFuel(){
  el.innerHTML=h; el.dataset.h=h; typo(el);
 }
 setInterval(function(){if(!document.hidden){paintFuel();paintRemind()}},20000);
+var BRINE='Лекарством рассол не назвать: исследований мало. Зато пара глотков часто заходит лучше пустой воды. Маринад с уксусом не считается. При давлении, больном сердце и почках лучше без солёного.';
 function step(){
- var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], c=choice(s), v=variant(s,c), f=freshness();
- var h='<div class="top">'+cuke(level(),'sm')+'<div class="grow col" style="gap:4px"><p class="small">Свежесть дня: '+Math.round(f*100)+'% · шаг '+(i+1)+' из '+p.length+'</p><div class="bar" role="progressbar" aria-label="Свежесть дня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(f*100)+'"><i style="width:'+Math.round(f*100)+'%"></i></div></div></div>';
+ var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], c=choice(s), v=variant(s,c);
+ var two=split(s.id)&&st.two===s.id, mood=cur();
+ var h='<div class="top" id="top">'+topRow()+'</div>'+nowBox(false);
  h+='<div class="fuel" id="fuel">'+fuel()+'</div>';
- h+='<section class="card"><span class="tag">'+s.tag+'</span><h1>'+s.name+'</h1><p class="lead">'+LEAD[s.id][st.d<=2?0:st.d===3?1:2]+'</p>';
- if(s.id==='food'){
-  h+='<p class="small">Откуда еда?</p><div class="chips three">';
-  SRC.forEach(function(x){h+='<button data-src="'+x[0]+'" aria-pressed="'+(x[0]===source())+'"'+'>'+x[1]+'</button>'});
-  h+='</div>';
-  if(source()==='store') h+='<p class="small">Только пешком, не за рулём.'+(st.f<=2?' Кружится голова? Тогда лучше доставка.':'')+'</p>';
+ function head(tag,name){return '<section class="card"><span class="tag">'+tag+'</span><h1>'+name+'</h1>'}
+ function lead(){return '<p class="lead">'+LEAD[s.id][st.d<=2?0:st.d===3?1:2]+'</p>'}
+ function fold(k,q,body){return '<details data-k="'+k+'"'+(st[k]?' open':'')+'><summary>'+q+'</summary>'+body+'</details>'}
+ function chips(){
+  var x='<p class="small">Вариант на сейчас:</p><div class="chips">';
+  for(var n=0;n<4;n++) x+='<button data-pick="'+n+'" aria-pressed="'+(n===c)+'"'+'>'+MODE[n][0]+'</button>';
+  x+='</div>';
+  if(hard(s.id,c)&&!(isStore(s.id)&&st.f<=2)) x+='<p class="small">Выбор ваш. Если закружится голова, лучше сесть и взять вариант полегче.</p>';
+  return x+'<p class="big">'+v[0]+'</p>'+sents(v[1]);
  }
- h+='<p class="small">Вариант на сейчас:</p><div class="chips">';
- for(var n=0;n<4;n++) h+='<button data-pick="'+n+'" aria-pressed="'+(n===c)+'"'+'>'+MODE[n][0]+'</button>';
- h+='</div>';
- if(hard(s.id,c)&&!(isStore(s.id)&&st.f<=2)) h+='<p class="small">Выбор ваш. Если закружится голова, лучше сесть и взять вариант полегче.</p>';
- h+='<p class="big">'+v[0]+'</p>'+sents(v[1]);
- if(s.id==='water'){
+ function doing(){
+  var x=v[2]?'<div class="timer"><b id="clock">'+clockText(s.id,c,v[2])+'</b><button data-timer="'+v[2]+'" id="tbtn">'+timerLabel(s.id,c)+'</button></div>':'';
+  if(mood!==3) x+='<p class="tip">'+TIP[s.id][mood<3?0:1]+'</p>';
+  return x+'<div class="hack"><h2>Лайфхаки</h2><ul>'+(s.id==='food'&&source()!=='home'?FOOD[source()].hack:HACK[s.id])[c].map(function(y){return '<li>'+y+'</li>'}).join('')+'</ul></div>';
+ }
+ function extra(){
+  var x=EXTRA[s.id];
+  return x?fold(x.k,x.q,sents(x.text.join(' '))+'<p class="verdict">'+x.verdict[mood<=2?0:mood===3?1:2]+'</p>'):'';
+ }
+ function reason(){return fold('why','Почему это помогает',flow(PIC[s.id])+sents(why(s,c)))}
+ var next='', choosing=false;
+ if(s.id==='water'&&!two){
+  h+=head(s.tag+' · 1 из 2',s.name)+lead()+chips()+doing();
+  next='<button class="sun" data-two="water" style="flex-grow:2">Дальше: зачем соль</button>';
+ } else if(s.id==='water'){
+  h+=head('Вода · 2 из 2','Электролиты: зачем они')+electro();
   h+='<div class="drink"><p><b>Одной воды мало.</b> Есть изотоник? Отлично. Нет? Тогда выручат рассол или солёный бульон.</p></div>';
-  h+='<details data-k="brine"'+(st.brine?' open':'')+'><summary>Почему рассол так клёво работает?</summary>'+sents('В нём вода и соль, а их сейчас как раз не хватает. Соль помогает телу не выпустить выпитое сразу. И от солёного хочется пить дальше, что сегодня только на пользу.')+'<p class="verdict">Лекарством рассол не назвать: исследований мало. Зато пара глотков часто заходит лучше пустой воды. Маринад с уксусом не считается. При давлении, больном сердце и почках лучше без солёного.</p></details>';
+  h+=fold('brine','Почему рассол так клёво работает?',flow([['jar','рассол'],['salt','соль держит воду'],['glass','хочется пить']])+sents('В нём вода и соль, а их сейчас как раз не хватает. Соль помогает телу не выпустить выпитое сразу. И от солёного хочется пить дальше, что сегодня только на пользу.')+'<p class="verdict">'+BRINE+'</p>');
+  h+=extra()+reason();
+ } else if(s.id==='food'&&!two){
+  var PICS={home:'toast',delivery:'delivery',store:'store'};
+  h+=head(s.tag+' · 1 из 2',s.name)+lead()+'<p class="big">Откуда еда?</p><div class="srcs">';
+  SRC.forEach(function(x){h+='<button data-src="'+x[0]+'" aria-pressed="'+(x[0]===source())+'">'+icon(PICS[x[0]])+'<span>'+x[1]+'</span></button>'});
+  h+='</div>';
+  choosing=true;
+ } else if(s.id==='food'){
+  var from=SRC.filter(function(x){return x[0]===source()})[0][1];
+  h+=head('Топливо · 2 из 2','Что съесть')+'<p class="small">Откуда еда: '+from+'. <button class="link inline" data-back="1">Сменить</button></p>';
+  if(source()==='store') h+='<p class="small">Только пешком, не за рулём.'+(st.f<=2?' Кружится голова? Тогда лучше доставка.':'')+'</p>';
+  h+=chips()+doing();
+  if(c===3) h+=fold('soup','Как сварить суп','<p>'+SOUP.need+'</p><ol>'+SOUP.steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="verdict">'+SOUP.safe+'</p>');
+  h+=fold('mac','Почему хочется бигмак?',sents(MAC.why.join(' '))+'<p class="verdict">'+MAC.verdict[mood<=2?0:mood===3?1:2]+'</p>')+reason();
+ } else {
+  h+=head(s.tag,s.name)+lead()+chips()+doing()+extra()+reason();
  }
- if(v[2]) h+='<div class="timer"><b id="clock">'+clockText(s.id,c,v[2])+'</b><button data-timer="'+v[2]+'" id="tbtn">'+timerLabel(s.id,c)+'</button></div>';
- if(st.f!==3) h+='<p class="tip">'+TIP[s.id][st.f<3?0:1]+'</p>';
- h+='<div class="hack"><h2>Лайфхаки</h2><ul>'+(s.id==='food'&&source()!=='home'?FOOD[source()].hack:HACK[s.id])[c].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
- if(s.id==='food'&&c===3) h+='<details data-k="soup"'+(st.soup?' open':'')+'><summary>Как сварить суп</summary><p>'+SOUP.need+'</p><ol>'+SOUP.steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="verdict">'+SOUP.safe+'</p></details>';
- if(s.id==='food') h+='<details data-k="mac"'+(st.mac?' open':'')+'><summary>Почему хочется бигмак?</summary>'+sents(MAC.why.join(' '))+'<p class="verdict">'+MAC.verdict[st.f<=2?0:st.f===3?1:2]+'</p></details>';
- var x=EXTRA[s.id];
- if(x) h+='<details data-k="'+x.k+'"'+(st[x.k]?' open':'')+'><summary>'+x.q+'</summary>'+sents(x.text.join(' '))+'<p class="verdict">'+x.verdict[st.f<=2?0:st.f===3?1:2]+'</p></details>';
- h+='<details data-k="why"'+(st.why?' open':'')+'><summary>Почему это помогает</summary>'+sents(why(s,c))+'</details></section>';
- h+='<div class="row actions"><button data-mark="skip" style="flex-grow:1">Пропустить</button><button class="sun" data-mark="done" style="flex-grow:2">Сделано</button></div>';
- if(s.note) h+='<p class="warn">'+s.note+'</p>';
+ h+='</section>';
+ h+='<div class="row actions"><button data-mark="skip" style="flex-grow:1">Пропустить</button>'+(choosing?'':next||'<button class="sun" data-mark="done" style="flex-grow:2">Сделано</button>')+'</div>';
+ if(s.note&&!two) h+='<p class="warn">'+s.note+'</p>';
  if(i===0&&st.d>=3) h+='<p class="warn">За руль сегодня лучше не садиться: алкоголь может оставаться в крови и наутро.</p>';
- h+='<div class="row nav">'+(i>0?'<button class="link" data-back="1">← Назад</button>':'')+'<button class="link" data-go="home">Ползунки</button><button class="link" data-go="bg">Фон</button><button class="link" data-go="sos">Мне хуже</button></div>';
+ h+='<div class="row nav">'+(i>0||two?'<button class="link" data-back="1">← Назад</button>':'')+'<button class="link" data-go="home">Ползунки</button><button class="link" data-go="bg">Фон</button><button class="link" data-go="sos">Мне хуже</button></div>';
  return h;
 }
 function title(){var f=ratio();return f>=1?'Вы огурчик!':f>=.6?'Почти огурчик':f>0?'Начало положено':'Сегодня день тюленя'}
 function finish(){
  var p=plan(), f=freshness();
- var h='<div class="pop">'+cuke(level(),'lg')+'</div><h1 class="center">'+title()+'</h1>';
+ var h='<div class="pop" id="fin">'+cuke(level(),'lg')+'</div><h1 class="center">'+title()+'</h1>';
  h+='<p class="center">Сделано шагов: '+doneCount()+' из '+p.length+'. '+(f>=1?'Это был красивый камбэк.':'Всё, что получилось, уже в плюс.')+'</p>';
- h+='<section class="card"><h2>До сна не забыть</h2>'+sents('Вода по паре глотков в течение дня. Еда каждые три-четыре часа, даже понемногу.')+'<p class="small" id="total">'+total()+'</p><div class="fuel" id="fuel">'+fuel()+'</div></section>';
+ h+='<section class="card"><div class="was" id="was">'+wasNow()+'</div>'+nowBox(false)+'</section>';
+ h+='<section class="card"><h2>До сна не забыть</h2>'+flow([['glass','вода по паре глотков'],['toast','еда раз в 3–4 часа'],['pillow','и поспать']],false)+'<p class="small" id="total">'+total()+'</p><div class="fuel" id="fuel">'+fuel()+'</div></section>';
  h+=addBox();
  h+='<section class="card"><h2>Завтра без похмелья, но с планом</h2>'+sents('«Лучше» помогает начинать день маленькими шажочками. Тот же принцип, только без рассола.')+'<a class="btn primary" href="'+CFG.lucky+'" target="_blank" rel="noopener">Открыть «Лучше»</a>';
  h+='</section>';
@@ -1151,10 +1284,10 @@ function celebrate(){
  for(var i=0;i<36;i++) bits+='<i style="left:'+(i*37%100)+'%;animation-delay:'+(i*53%90)/100+'s;animation-duration:'+(2+(i*29%14)/10)+'s;background:'+['#ffb257','#63b552','#f48b6a','#f3d26b','#8fc7e8'][(i+st.pr)%5]+'"></i>';
  party=document.createElement('div');
  party.id='party';party.className='tone'+(st.pr%4);party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-labelledby','praise');
- party.innerHTML='<div class="confetti" aria-hidden="true">'+bits+'</div><div class="inner"><div class="pop">'+cuke(level(),'lg')+'</div><h2 id="praise">'+x[0]+'</h2><p>'+x[1]+'</p>'+
+ party.innerHTML='<div class="confetti" aria-hidden="true">'+bits+'</div><div class="inner praise"><div class="first"><div class="pop">'+cuke(level(),'lg')+'</div><h2 id="praise">'+x[0]+'</h2><p>'+x[1]+'</p>'+
   '<div class="bar"><i style="width:'+f+'%"></i></div><p class="small">Свежесть дня: '+f+'%</p>'+
   
-  '<button class="sun" data-next="1">'+(last?'К финалу':'Дальше')+'</button>'+addBox()+fluidBox((st.pr-1)%FLUIDS.length)+'</div>';
+  '<button class="sun" data-next="1">'+(last?'К финалу':'Дальше')+'</button>'+addBox()+'<p class="small more">Ниже про жидкости ↓</p></div>'+fluidBox((st.pr-1)%FLUIDS.length)+'</div>';
  party.t=Date.now();
  document.body.appendChild(party);app.inert=true;typo(party);paintRemind();
  party.querySelector('[data-next]').focus({preventScroll:true});
@@ -1352,17 +1485,68 @@ function nextCalm(){
  calmQ={list:list,last:n}; try{localStorage.setItem(CALMKEY,JSON.stringify(calmQ))}catch(e){}
  return n;
 }
-function ground(){
- return '<div class="drink ground"><p><b>Заземлиться сейчас:</b> стопы на пол, три долгих выдоха, назвать три вещи вокруг.</p><a href="'+BG[0].url+encodeURIComponent(BG[0].list[0][1])+'" target="_blank" rel="noopener">Послушать «Wicked Game»</a></div>';
-}
+/* «Тревожусь»: мысль, три шага заземления с анимацией, музыка; отдельно паника и дыхание по квадрату */
+var calmTick=null;
+function calmSound(){return '<a class="btn" href="'+BG[0].url+encodeURIComponent(BG[0].list[0][1])+'" target="_blank" rel="noopener">Послушать «Wicked Game»</a>'}
 function calm(n){
  closeParty();
- var c=CALMS[n], k=CALMS.slice(0,n).filter(function(x){return x[0]===c[0]}).length;
- party=document.createElement('div');party.id='party';party.className='sheet';party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-label',c[1]);
- party.innerHTML='<div class="inner calm" data-n="'+n+'">'+calmPic(c[0],k)+'<h2>'+c[1]+'</h2>'+(view==='check'||view==='sos'?'<div class="warn">'+CALM_FIRST+'</div>':'')+ground()+'<section class="card">'+c.slice(2,-1).map(function(t){return '<p>'+t+'</p>'}).join('')+'<p class="big">'+c[c.length-1]+'</p></section><p class="small">'+CALM_SOS+'</p>'+addBox()+'<button class="sun" data-next="1">Ок, теперь не тревожусь</button></div>';
- party.t=Date.now();document.body.appendChild(party);app.inert=true;typo(party);
- var h=party.querySelector('h2'); if(h.scrollWidth>h.clientWidth) h.textContent=c[1]; /* длинный заголовок на узком экране */
- party.querySelector('h2').tabIndex=-1;party.querySelector('h2').focus({preventScroll:true});
+ party=document.createElement('div');party.id='party';party.className='sheet';party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-label',CALMS[n][1]);
+ party.n=n;party.t=Date.now();document.body.appendChild(party);app.inert=true;
+ calmStage('0');
+}
+function loop(el,fn){
+ clearInterval(calmTick);
+ var t0=Date.now(), still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ function run(){ if(!el.isConnected){ clearInterval(calmTick); return } fn((Date.now()-t0)/1000,still) }
+ run(); calmTick=setInterval(run,50);
+}
+function say(id,text){var e=document.getElementById(id); if(e&&e.textContent!==text) e.textContent=text}
+function calmStage(k){
+ var n=party.n, c=CALMS[n], seen=CALMS.slice(0,n).filter(function(x){return x[0]===c[0]}).length;
+ var panic='<button class="panic" data-calm="panic">Я в панике</button>';
+ var close='<button class="link" data-next="1">Ок, теперь не тревожусь</button>';
+ var sos='<p class="small">'+CALM_SOS+'</p>';
+ function dots(i){return '<p class="small">Шаг '+i+' из 3</p>'}
+ function next(to,label){return '<button class="sun" data-calm="'+to+'">'+label+'</button>'}
+ var h;
+ if(k==='0'){
+  h=calmPic(c[0],seen)+'<h2>'+c[1]+'</h2>'+(view==='check'||view==='sos'?'<div class="warn">'+CALM_FIRST+'</div>':'')+next('1','Заземлиться по шагам')+panic+'<section class="card">'+c.slice(2,-1).map(function(t){return '<p>'+t+'</p>'}).join('')+'<p class="big">'+c[c.length-1]+'</p></section>'+sos+close;
+ } else if(k==='1'){
+  h=dots(1)+'<h2>Стопы на пол</h2><svg class="ground feet" viewBox="0 0 240 180" aria-hidden="true"><g class="rip" fill="none" stroke="#6c9fc4" stroke-width="3"><ellipse cx="82" cy="104" rx="38" ry="56"/><ellipse cx="158" cy="104" rx="38" ry="56"/></g><g class="rip two" fill="none" stroke="#6c9fc4" stroke-width="3"><ellipse cx="82" cy="104" rx="38" ry="56"/><ellipse cx="158" cy="104" rx="38" ry="56"/></g><g fill="#6ec55c" stroke="#3a8a37" stroke-width="4"><ellipse cx="82" cy="112" rx="24" ry="40"/><ellipse cx="158" cy="112" rx="24" ry="40"/><circle cx="66" cy="62" r="7"/><circle cx="82" cy="57" r="8"/><circle cx="98" cy="62" r="7"/><circle cx="142" cy="62" r="7"/><circle cx="158" cy="57" r="8"/><circle cx="174" cy="62" r="7"/></g></svg><p class="big">Пол держит.</p><p>Почувствовать пятки и пальцы.</p>'+next('2','Дальше')+panic+close;
+ } else if(k==='2'){
+  h=dots(2)+'<h2>Три долгих выдоха</h2><div class="breath ground" aria-hidden="true"><i id="ball"></i></div><p class="big" id="bword" aria-live="polite">Вдох носом</p><p id="bcount">Выдох 1 из 3</p>'+next('3','Дальше')+panic+close;
+ } else if(k==='3'){
+  h=dots(3)+'<h2>Три вещи вокруг</h2><p>Найти взглядом, назвать и нажать кружок.</p><div class="things ground">'+[1,2,3].map(function(i){return '<button data-thing="'+i+'" aria-pressed="false" aria-label="Вещь '+i+' названа">'+i+'</button>'}).join('')+'</div><p class="big" id="found" aria-live="polite">Пока ни одной.</p>'+next('4','Дальше')+panic+close;
+ } else if(k==='4'){
+  h=calmPic('headphones',seen)+'<h2>Теперь музыка</h2><p>Лечь или сесть поудобнее и просто послушать.</p>'+calmSound()+'<button class="sun" data-next="1">Ок, теперь не тревожусь</button>'+panic+sos;
+ } else {
+  h='<h2>Дышим по квадрату</h2><p>Смотреть на точку и дышать вместе с огурцом.</p><div class="box ground"><svg viewBox="0 -12 240 264" aria-hidden="true"><rect x="30" y="30" width="180" height="180" rx="4" fill="none" stroke="#6c9fc4" stroke-width="6"/><g class="side"><text x="120" y="8">вдох</text><text x="120" y="120" transform="rotate(90 120 120) translate(0 -112)">пауза</text><text x="120" y="244">выдох</text><text x="120" y="120" transform="rotate(-90 120 120) translate(0 -112)">пауза</text></g><circle id="dot" cx="30" cy="30" r="12" fill="#ff9d45" stroke="#b9601a" stroke-width="3"/></svg><div id="bcuke">'+cuke(2)+'</div></div><p class="big" aria-live="polite"><span id="qword">Вдох</span> · <span id="qnum">4</span></p><p>Задерживать неприятно? Тогда просто долгий выдох.</p><div class="warn">Боль в груди, трудно дышать или сердце сбивается? Не пережидать, а звонить <a href="tel:112">112</a>.</div>'+next('1','Мне легче, дальше по шагам')+close;
+ }
+ var stage=k==='panic'?'panic':k;
+ party.innerHTML='<div class="inner calm" data-n="'+n+'" data-stage="'+stage+'">'+h+addBox()+'</div>';
+ typo(party);party.scrollTop=0;
+ var t=party.querySelector('h2'); if(k==='0'&&t.scrollWidth>t.clientWidth) t.textContent=c[1]; /* длинный заголовок на узком экране */
+ t.tabIndex=-1;t.focus({preventScroll:true});
+ clearInterval(calmTick);
+ if(k==='2') loop(document.getElementById('ball'),function(sec,still){
+  var done=sec>=30, t=sec%10, inhale=t<4, size=done?.55:inhale?.55+.45*t/4:1-.45*(t-4)/6;
+  document.getElementById('ball').style.transform='scale('+(still?.8:size.toFixed(3))+')';
+  say('bword',done?'Получилось.':inhale?'Вдох носом':'Выдох, не спеша');
+  say('bcount',done?'Три выдоха есть.':'Выдох '+(Math.floor(sec/10)+1)+' из 3');
+ });
+ if(k==='panic') loop(document.getElementById('dot'),function(sec,still){
+  var t=sec%16, side=Math.floor(t/4), q=still?0:(t%4)/4, dot=document.getElementById('dot');
+  var x=[30+180*q,210,210-180*q,30][side], y=[30,30+180*q,210,210-180*q][side];
+  dot.setAttribute('cx',x.toFixed(1));dot.setAttribute('cy',y.toFixed(1));
+  var size=[.8+.3*q,1.1,1.1-.3*q,.8][side];
+  document.getElementById('bcuke').style.transform='scale('+(still?1:size.toFixed(3))+')';
+  say('qword',['Вдох','Пауза','Выдох','Пауза'][side]); say('qnum',String(4-Math.floor(t%4)));
+ });
+}
+function thing(b){
+ b.setAttribute('aria-pressed','true');b.textContent='✓';
+ var n=party.querySelectorAll('[data-thing][aria-pressed="true"]').length;
+ say('found',['Одна есть.','Две есть.','Три есть. Вы здесь.'][n-1]);
 }
 /* инструкция «на экран Домой»: в отдельном окне, в тревожке и на экранах успеха */
 var OWN='Шаги и таймер переедут в значок вместе с вами. Дальше лучше играть уже из него: на айфоне значок и Safari после добавления живут каждый сам по себе.';
@@ -1410,7 +1594,7 @@ function soberTime(){
 function sober(){
  if(!since()&&st.started) setSince(st.t0||Date.now());
  if(!since()) return '';
- return '<div class="sober"><p>Не бухаю и становлюсь лучше уже</p><b id="sober">'+soberTime()+'</b><button data-brag="1">Поделиться в соцсетях</button><button class="link" data-relapse="1">Было дело. Начать заново</button></div>';
+ return '<div class="sober"><p>Не бухаю и становлюсь лучше уже <b id="sober">'+soberTime()+'</b></p><div class="two"><button class="link" data-brag="1">Поделиться в соцсетях</button><button class="link" data-relapse="1">Было дело. Начать заново</button></div></div>';
 }
 function paintSober(){var el=document.getElementById('sober');if(el&&el.textContent!==soberTime())el.textContent=soberTime()}
 setInterval(function(){if(!document.hidden)paintSober()},15000);
@@ -1474,7 +1658,10 @@ document.addEventListener('click',function(e){
  else if(d.go){ go(d.go); }
  else if(d.reset){ st=fresh(); T.key=null; clearInterval(T.h); save(); go('home'); }
  else if(d.pick){ st.pick[plan()[st.i].id]=+d.pick; save(); render(); var x=app.querySelector('[data-pick="'+d.pick+'"]'); if(x) x.focus({preventScroll:true}); }
- else if(d.src){ st.src=d.src; save(); render(); var y=app.querySelector('[data-src="'+d.src+'"]'); if(y) y.focus({preventScroll:true}); }
+ else if(d.src){ st.src=d.src; st.two='food'; save(); render(true); }
+ else if(d.two){ st.two=d.two; save(); render(true); }
+ else if(d.calm){ calmStage(d.calm); }
+ else if(d.thing){ thing(b); }
  else if(d.sip){ st.water=(st.water||0)+1; st.wAt=Date.now(); save(); paintFuel(); paintRemind(); var w=app.querySelector('[data-bite]'); if(w) w.focus({preventScroll:true}); }
  else if(d.bite){ st.meals=(st.meals||0)+1; st.fAt=Date.now(); save(); paintFuel(); paintRemind(); var m=app.querySelector('[data-sip]'); if(m) m.focus({preventScroll:true}); }
  else if(d.later){ st.snooze=Date.now()+15*60000; save(); paintRemind(); }
@@ -1482,6 +1669,7 @@ document.addEventListener('click',function(e){
  else if(d.mark){
   var p=plan(), s=p[st.i];
   var first=st.res[s.id]!=='done';
+  delete st.two;
   st.res[s.id]=d.mark;
   if(d.mark==='done'&&first){
    if(s.id==='water'){st.water=(st.water||0)+1;st.wAt=Date.now()}
@@ -1495,7 +1683,11 @@ document.addEventListener('click',function(e){
   if(st.i>=p.length-1){ save(); go('finish'); } else { st.i++; save(); render(true); }
   if(praised) celebrate();
  }
- else if(d.back){ if(view==='finish'){ st.i=plan().length-1; save(); go('step'); } else { st.i=Math.max(0,st.i-1); save(); render(true); } }
+ else if(d.back){
+  if(view==='finish'){ st.i=plan().length-1; delete st.two; save(); go('step'); }
+  else if(st.two===plan()[st.i].id){ delete st.two; save(); render(true); }
+  else { st.i=Math.max(0,st.i-1); delete st.two; save(); render(true); }
+ }
  else if(d.tell){ tell(b); }
  else if(d.install){ install(); }
  else if(d.copylink){ copyLink(b); }
@@ -1513,9 +1705,10 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS'&&e.target.isConnected&&e.target.dataset.k)st[e.target.dataset.k]=e.target.open},true);
 document.addEventListener('input',function(e){
- var t=e.target; if(t.id!=='d'&&t.id!=='f'&&t.id!=='m') return;
+ var t=e.target; if(t.id==='now'){ setNow(+t.value); return }
+ if(t.id!=='d'&&t.id!=='f'&&t.id!=='m') return;
  var v=+t.value, list={d:DRINK,f:FEEL,m:MODE}[t.id];
- if(t.id!=='m'){ if(v!==st[t.id]) st.checked=false; st[t.id]=v; }
+ if(t.id!=='m'){ if(v!==st[t.id]) st.checked=false; st[t.id]=v; if(t.id==='f') delete st.now; }
  else { if(v!==st.m) st.pick={}; st.m=v; }
  save();
  document.getElementById(t.id+'v').textContent=tie(list[v-1][0]);

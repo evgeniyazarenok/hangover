@@ -766,8 +766,33 @@ var KEY='ogurchik-v1';
 function today(){var d=new Date();d.setHours(d.getHours()-5);return d.toDateString()} /* новый день начинается в 5 утра */
 function fresh(){return {day:today(),d:3,f:3,m:2,i:0,pick:{},res:{},started:false,checked:false}}
 var st=fresh();
+var STANDALONE=navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+/* У значка на экране «Домой» на айфоне своя память: прогресс из Safari в неё сам не попадает.
+   Но cookie iOS копирует в значок один раз, при добавлении (17.2 и новее). Поэтому в Safari
+   держим копию прогресса в cookie, а значок при первом запуске забирает её и стирает. */
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function copyCookie(v,age){document.cookie='ogurchik-copy='+v+';path='+location.pathname.replace(/[^\/]*$/,'')+';max-age='+age+';SameSite=Lax'+(location.protocol==='https:'?';Secure':'')}
+function keepCopy(){
+ if(!IOS||STANDALONE) return;
+ try{copyCookie(encodeURIComponent(JSON.stringify({s:st,t:since()})),604800)}catch(e){}
+}
+function takeCopy(){
+ if(!STANDALONE) return false;
+ try{
+  var m=document.cookie.match(/(?:^|; )ogurchik-copy=([^;]*)/); if(!m) return false;
+  var got=false;
+  if(!localStorage.getItem(KEY)){
+   var c=JSON.parse(decodeURIComponent(m[1]));
+   if(c.s){localStorage.setItem(KEY,JSON.stringify(c.s));got=true}
+   if(c.t) localStorage.setItem('ogurchik-since',c.t);
+  }
+  copyCookie('',0);
+  return got;
+ }catch(e){return false}
+}
+var moved=takeCopy();
 try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.day===today())st=Object.assign(fresh(),saved)}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){} keepCopy()}
 
 function plan(){return STEPS.filter(function(s){return st.d>=s.from})}
 /* всё доступно всегда; hard только добавляет мягкую подсказку */
@@ -864,7 +889,6 @@ function steps(n){var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'шаг':a>=2&&
 
 /* ───── ЭКРАНЫ ───── */
 
-var STANDALONE=navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 
 function home(){
  var going=st.started&&passed()>0;
@@ -1224,7 +1248,7 @@ function calm(n){
  party.querySelector('h2').tabIndex=-1;party.querySelector('h2').focus({preventScroll:true});
 }
 /* инструкция «на экран Домой»: в отдельном окне, в тревожке и на экранах успеха */
-var OWN='На айфоне значок открывает игру заново: шаги и таймер из браузера туда не переезжают.';
+var OWN='Шаги и таймер переедут в значок вместе с вами. Дальше лучше играть уже из него: на айфоне значок и Safari после добавления живут каждый сам по себе.';
 var HOWTO='<h3>iPhone, Safari</h3><ol><li>Не видно меню Safari? Потянуть страницу вверх, и оно появится.</li><li>Нажать «•••», затем «Поделиться». На старых айфонах сразу квадратик со стрелкой.</li><li>Выбрать «На экран „Домой“» и нажать «Добавить».</li></ol><h3>Android, Chrome</h3><ol><li>Открыть меню «⋮».</li><li>Выбрать «Добавить на главный экран».</li></ol><p class="small">Игра открылась внутри Инстаграма? Сначала выбрать «Открыть в браузере».</p>';
 function addBox(){
  if(STANDALONE) return '';
@@ -1241,7 +1265,7 @@ function install(){
 /* отсчёт «не бухаю»: отдельно от прогресса дня, не стирается утром и кнопкой «Заново» */
 var SINCE='ogurchik-since', sinceMem=0;
 function since(){try{return +localStorage.getItem(SINCE)||sinceMem}catch(e){return sinceMem}}
-function setSince(t){sinceMem=t;try{localStorage.setItem(SINCE,t)}catch(e){}}
+function setSince(t){sinceMem=t;try{localStorage.setItem(SINCE,t)}catch(e){} keepCopy()}
 function plural(n,a,b,c){var d=n%10,h=n%100;return n+' '+(d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c)}
 function soberTime(){
  var m=Math.max(0,Math.floor((Date.now()-since())/60000)), d=Math.floor(m/1440), h=Math.floor(m%1440/60), r=[];
@@ -1285,6 +1309,8 @@ function tell(btn,make){
 /* ───── РОУТИНГ ───── */
 var app=document.getElementById('app');
 function route(){var r=location.hash.slice(1);if(r==='sos'||r==='check')return r;if((r==='bg'||r==='step'||r==='finish')&&st.started)return r;return 'home'}
+/* только что переехали в значок: открываем сразу то место, где остановились */
+if(moved&&st.started&&!location.hash){try{history.replaceState(null,'',passed()===plan().length?'#finish':'#step')}catch(e){}}
 var view=route();
 function go(v){view=v;try{if((location.hash.slice(1)||'home')!==v)history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}render(true)}
 function render(top){
@@ -1361,6 +1387,7 @@ window.addEventListener('popstate',function(){closeParty();view=route();render(t
 window.addEventListener('hashchange',function(){if(route()!==view){view=route();render(true)}});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){if(st.day!==today()){st=fresh();view='home';render(true)}else{tick();paintFuel();paintSober()}}});
 render(true);
+keepCopy(); /* тем, кто начал играть раньше */
 </script>
 </body>
 </html>

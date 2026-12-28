@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
 <style>
-:root{--calm-bg:#e3f0f8;--calm-line:#6c9fc4;--calm-fg:#1b4a69;--bg:#f4f4e4;--sky:linear-gradient(180deg,#e9f3df 0%,#f6f3e2 50%,#fdeeda 100%);--card:#fff;--fg:#1e2b1d;--mute:#53624e;--line:#d8e0cc;--accent:#2f7436;--on-accent:#fff;--sun:#ffb257;--on-sun:#33210c;--soft:#e4efd8;--warn:#6f4108;--warn-bg:#ffefc4;--head:'Unbounded',system-ui,sans-serif;--body:'Onest',system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--calm-bg:#1b3544;--calm-line:#6c9fc4;--calm-fg:#cbe7f8;--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}}
-:root[data-theme="dark"]{--calm-bg:#1b3544;--calm-line:#6c9fc4;--calm-fg:#cbe7f8;--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}
+:root{--calm-glass:rgba(227,240,248,.45);--calm-edge:rgba(108,159,196,.45);--calm-bg:#e3f0f8;--calm-line:#6c9fc4;--calm-fg:#1b4a69;--bg:#f4f4e4;--sky:linear-gradient(180deg,#e9f3df 0%,#f6f3e2 50%,#fdeeda 100%);--card:#fff;--fg:#1e2b1d;--mute:#53624e;--line:#d8e0cc;--accent:#2f7436;--on-accent:#fff;--sun:#ffb257;--on-sun:#33210c;--soft:#e4efd8;--warn:#6f4108;--warn-bg:#ffefc4;--head:'Unbounded',system-ui,sans-serif;--body:'Onest',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--calm-glass:rgba(27,53,68,.45);--calm-edge:rgba(108,159,196,.45);--calm-bg:#1b3544;--calm-line:#6c9fc4;--calm-fg:#cbe7f8;--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}}
+:root[data-theme="dark"]{--calm-glass:rgba(27,53,68,.45);--calm-edge:rgba(108,159,196,.45);--calm-bg:#1b3544;--calm-line:#6c9fc4;--calm-fg:#cbe7f8;--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--bg)}
@@ -46,7 +46,7 @@ a{color:var(--accent)}
 .row.actions,.actions.solo{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
 #app .row.actions{gap:6px}
 #app .row.actions button{min-height:46px}
-#app .row.actions .worry{min-height:44px;padding:8px 16px}
+#app .row.actions .worry{min-height:44px;padding:8px 16px;box-shadow:none}
 .actions button{box-shadow:0 6px 18px rgba(20,40,20,.16)}
 .cuke{display:block;margin:0 auto;width:132px;height:154px;overflow:visible}
 .cuke.sm{width:52px;height:61px;margin:0;flex:none}
@@ -87,7 +87,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #party.sheet h2{font-size:21px}
 #party.sheet .card{text-align:left}
 #party.sheet h3{font:600 17px/1.3 var(--head);margin:12px 0 4px}
-#app .worry{width:100%;flex:1 0 100%;min-height:50px;padding:10px 16px;border:2px solid var(--calm-line);border-radius:16px;background:var(--calm-bg);color:var(--calm-fg);font:600 18px/1.3 var(--head);cursor:pointer}
+#app .worry{width:100%;flex:1 0 100%;min-height:50px;padding:10px 16px;border:1.5px solid var(--calm-edge);border-radius:16px;background:var(--calm-glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--calm-fg);box-shadow:none;font:500 17px/1.3 var(--head);cursor:pointer}
 #app .row.actions{flex-wrap:wrap}
 .drink{background:var(--calm-bg);color:var(--calm-fg);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.65}
 .hero{display:flex;align-items:center;justify-content:center;gap:14px}

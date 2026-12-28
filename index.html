@@ -89,6 +89,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .add button b,.add button span{display:block}
 .add button span{font-weight:400;font-size:14px;color:var(--fg)}
 .add .how{margin-top:8px;text-align:left}
+#app button.copy,#party button.copy{display:block;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:14px;background:transparent;color:var(--accent);box-shadow:none;font:600 15px/1.35 var(--body);cursor:pointer}
+textarea.manual{width:100%;min-height:90px;margin-top:8px;font:12px/1.4 var(--body)}
 .add .how h3{font:600 17px/1.3 var(--head);margin:12px 0 4px}
 .add .how p{font-size:15px;line-height:1.65}
 .add .how ol{padding-left:20px;font-size:15px;line-height:1.65}
@@ -773,7 +775,7 @@ var STANDALONE=navigator.standalone===true||!!(window.matchMedia&&matchMedia('(d
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function copyCookie(v,age){document.cookie='ogurchik-copy='+v+';path='+location.pathname.replace(/[^\/]*$/,'')+';max-age='+age+';SameSite=Lax'+(location.protocol==='https:'?';Secure':'')}
 function keepCopy(){
- if(!IOS||STANDALONE) return;
+ if(!IOS||STANDALONE||INAPP) return;
  try{copyCookie(encodeURIComponent(JSON.stringify({s:st,t:since()})),604800)}catch(e){}
 }
 function takeCopy(){
@@ -790,7 +792,41 @@ function takeCopy(){
   return got;
  }catch(e){return false}
 }
+/* Из браузера внутри Инстаграма прогресс в Safari сам не переедет: кладём его в ссылку, после #. */
+var INAPP=/Instagram/.test(navigator.userAgent), SINCEKEY='ogurchik-since';
+function cleanState(o){ /* из ссылки берём только числа, да/нет и короткие латинские слова */
+ var word=/^[a-z]{1,12}$/, out={};
+ function ok(v){return typeof v==='boolean'||(typeof v==='number'&&isFinite(v)&&v>=0)||(typeof v==='string'&&word.test(v))}
+ Object.keys(o||{}).forEach(function(k){
+  var v=o[k]; if(!/^[a-zA-Z0-9]{1,12}$/.test(k)) return;
+  if(k==='pick'||k==='res'){out[k]={};Object.keys(v||{}).forEach(function(i){if(word.test(i)&&ok(v[i])) out[k][i]=k==='pick'?Math.min(3,Math.floor(+v[i])||0):v[i]})}
+  else if(ok(v)) out[k]=v;
+ });
+ [['d',1,5],['f',1,5],['m',1,4],['i',0,20]].forEach(function(r){if(r[0] in out) out[r[0]]=Math.min(r[2],Math.max(r[1],Math.floor(+out[r[0]])||r[1]))});
+ ['water','meals','pr','wAt','fAt','t0'].forEach(function(k){if(k in out&&typeof out[k]!=='number') delete out[k]});
+ return out;
+}
+function takeLink(){
+ if(location.hash.indexOf('#p=')!==0) return false;
+ var raw=location.hash.slice(3), got=false;
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ try{
+  var c=JSON.parse(decodeURIComponent(raw)), n=function(x){return Object.keys(x&&x.res||{}).length};
+  if(c.s&&c.s.day===today()){
+   var mine=null; try{mine=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+   var next=cleanState(c.s); next.day=today();
+   /* свой более дальний прогресс старая ссылка не затирает */
+   if(!mine||mine.day!==today()||!mine.started||n(next)>=n(mine)){localStorage.setItem(KEY,JSON.stringify(next));got=true}
+  }
+  if(+c.t>0&&!localStorage.getItem(SINCEKEY)) localStorage.setItem(SINCEKEY,+c.t);
+ }catch(e){}
+ return got;
+}
+function progressLink(){return location.origin+location.pathname+'#p='+encodeURIComponent(JSON.stringify({s:st,t:since()}))}
+function putLink(){try{history.replaceState(null,'',progressLink())}catch(e){}}
+function dropLink(){if(location.hash.indexOf('#p=')===0) try{history.replaceState(null,'',view==='home'?location.pathname+location.search:'#'+view)}catch(e){}}
 var moved=takeCopy();
+if(takeLink()) moved=true;
 try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.day===today())st=Object.assign(fresh(),saved)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){} keepCopy()}
 
@@ -1025,9 +1061,9 @@ function startMetrika(){
  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
  window.ym.l=1*new Date();
  var t=document.createElement('script');t.async=true;t.src='https://mc.yandex.ru/metrika/tag.js?id='+CFG.metrika;document.head.appendChild(t);
- ym(CFG.metrika,'init',{ssr:true,referrer:document.referrer,url:location.href,clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+ ym(CFG.metrika,'init',{ssr:true,referrer:document.referrer,url:location.href.split('#p=')[0],clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});
 }
-function goal(name){if(CFG.metrika&&window.ym) ym(CFG.metrika,'reachGoal',name)}
+function goal(name){dropLink();if(CFG.metrika&&window.ym) ym(CFG.metrika,'reachGoal',name)}
 startMetrika();
 /* праздник за шаг: поверх следующего экрана */
 var party=null;
@@ -1046,7 +1082,7 @@ function celebrate(sip){
  party.querySelector('[data-next]').focus({preventScroll:true});
  if(navigator.vibrate)navigator.vibrate(60);
 }
-function closeParty(){if(party){party.remove();party=null;app.inert=false}}
+function closeParty(){if(party){party.remove();party=null;app.inert=false;dropLink()}}
 document.addEventListener('click',function(e){if(e.target.closest('a[href*="instagram.com"]')) goal('author')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeParty()});
 /* на экран «Домой»: на Android системное окно, на айфоне инструкция */
@@ -1249,18 +1285,34 @@ function calm(n){
 }
 /* инструкция «на экран Домой»: в отдельном окне, в тревожке и на экранах успеха */
 var OWN='Шаги и таймер переедут в значок вместе с вами. Дальше лучше играть уже из него: на айфоне значок и Safari после добавления живут каждый сам по себе.';
-var HOWTO='<h3>iPhone, Safari</h3><ol><li>Не видно меню Safari? Потянуть страницу вверх, и оно появится.</li><li>Нажать «•••», затем «Поделиться». На старых айфонах сразу квадратик со стрелкой.</li><li>Выбрать «На экран „Домой“» и нажать «Добавить».</li></ol><h3>Android, Chrome</h3><ol><li>Открыть меню «⋮».</li><li>Выбрать «Добавить на главный экран».</li></ol><p class="small">Игра открылась внутри Инстаграма? Сначала выбрать «Открыть в браузере».</p>';
+var HOWTO='<h3>iPhone, Safari</h3><ol><li>Не видно меню Safari? Потянуть страницу вверх, и оно появится.</li><li>Нажать «•••», затем «Поделиться». На старых айфонах сразу квадратик со стрелкой.</li><li>Выбрать «На экран „Домой“» и нажать «Добавить». Не видно такого пункта? Прокрутить список вниз или нажать «Ещё».</li></ol><h3>Android, Chrome</h3><ol><li>Открыть меню «⋮».</li><li>Выбрать «Добавить на главный экран».</li></ol><p class="small">Меню браузера нет? Значит, игра открыта внутри другого приложения: найти «⋯» и «Открыть в браузере».</p>';
+/* внутри Инстаграма меню Safari нет: сначала выйти в браузер */
+var INSTA_HOW='<p>Сейчас игра открыта внутри Инстаграма. Меню Safari здесь нет, и значок отсюда не добавить: сначала нужно перейти в браузер.</p><h3>Сначала выйти из Инстаграма</h3><ol><li>Не закрывая эту инструкцию, нажать «⋯» вверху справа (в некоторых версиях это значок компаса).</li><li>Выбрать «Открыть во внешнем браузере». Название может чуть отличаться: «в браузере» или «в Safari».</li></ol><h3>Потом добавить значок</h3>'+(IOS?
+ '<ol><li>Не видно меню Safari? Потянуть страницу вверх, и оно появится.</li><li>Нажать «•••», затем «Поделиться». На старых айфонах сразу квадратик со стрелкой.</li><li>Выбрать «На экран „Домой“» и нажать «Добавить». Не видно такого пункта? Прокрутить список вниз или нажать «Ещё».</li></ol>':
+ '<ol><li>В Chrome открыть меню «⋮».</li><li>Выбрать «Добавить на главный экран».</li></ol>')+
+ '<p>Шаги и таймер переедут вместе с вами.</p><p>Нет такого пункта в меню Инстаграма? Тогда скопировать ссылку и вставить её в '+(IOS?'Safari':'Chrome')+'.</p><button class="copy" data-copylink="1">Скопировать ссылку с прогрессом</button>';
+function howTo(){return INAPP?INSTA_HOW:'<p>'+OWN+'</p>'+HOWTO}
+function copyLink(btn){
+ var url=progressLink(), done=function(){btn.textContent='Скопировано. Теперь вставить в браузер'};
+ function old(){
+  var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');btn.parentNode.insertBefore(t,btn.nextSibling);t.select();t.setSelectionRange(0,url.length);
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  if(ok){t.remove();done()} else {t.className='manual';btn.textContent='Выделить и скопировать ссылку ниже'}
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done,old); else old();
+}
 function addBox(){
  if(STANDALONE) return '';
- return '<div class="add"><button data-add="1" aria-expanded="false"><b>Добавить на экран «Домой»</b><span>Огурчик будет рядом с вами и поможет</span></button><div class="card how" hidden><p>'+OWN+'</p>'+HOWTO+'</div></div>';
+ return '<div class="add"><button data-add="1" aria-expanded="false"><b>Добавить на экран «Домой»</b><span>Огурчик будет рядом с вами и поможет</span></button><div class="card how" hidden>'+howTo()+'</div></div>';
 }
 function install(){
  if(installEvent){var e=installEvent;installEvent=null;e.prompt();return}
  closeParty();
  party=document.createElement('div');party.id='party';party.className='sheet';party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-label','Добавить на экран «Домой»');
- party.innerHTML='<div class="inner"><h2>Добавить на экран «Домой»</h2><section class="card"><p>Огурчик будет рядом с вами и поможет: игра под рукой, как обычное приложение. '+OWN+'</p>'+HOWTO+'</section><button class="sun" data-next="1">Понятно</button></div>';
+ party.innerHTML='<div class="inner"><h2>Добавить на экран «Домой»</h2><section class="card"><p>Огурчик будет рядом с вами и поможет: игра под рукой, как обычное приложение.</p>'+howTo()+'</section><button class="sun" data-next="1">Понятно</button></div>';
  party.t=Date.now();document.body.appendChild(party);app.inert=true;typo(party);
  party.querySelector('[data-next]').focus({preventScroll:true});
+ if(INAPP) putLink();
 }
 /* отсчёт «не бухаю»: отдельно от прогресса дня, не стирается утром и кнопкой «Заново» */
 var SINCE='ogurchik-since', sinceMem=0;
@@ -1312,7 +1364,7 @@ function route(){var r=location.hash.slice(1);if(r==='sos'||r==='check')return r
 /* только что переехали в значок: открываем сразу то место, где остановились */
 if(moved&&st.started&&!location.hash){try{history.replaceState(null,'',passed()===plan().length?'#finish':'#step')}catch(e){}}
 var view=route();
-function go(v){view=v;try{if((location.hash.slice(1)||'home')!==v)history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}render(true)}
+function go(v){dropLink();view=v;try{if((location.hash.slice(1)||'home')!==v)history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}render(true)}
 function render(top){
  var V={bg:bg,home:home,check:check,sos:sos,step:step,finish:finish};
  app.innerHTML=V[view]()+'<button class="link worry" data-worry="1">Тревожусь</button>'+(view==='sos'||view==='check'?'':footer());
@@ -1360,9 +1412,11 @@ document.addEventListener('click',function(e){
  else if(d.back){ if(view==='finish'){ st.i=plan().length-1; save(); go('step'); } else { st.i=Math.max(0,st.i-1); save(); render(true); } }
  else if(d.tell){ tell(b); }
  else if(d.install){ install(); }
+ else if(d.copylink){ copyLink(b); }
  else if(d.add){
   if(installEvent){ install(); return }
   var how=b.nextElementSibling; how.hidden=!how.hidden; b.setAttribute('aria-expanded',!how.hidden);
+  if(INAPP){ if(how.hidden) dropLink(); else putLink(); }
   if(!how.hidden){ typo(how); how.scrollIntoView({block:'nearest'}) }
  }
  else if(d.brag){ tell(b,bragText); }

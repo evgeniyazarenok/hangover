@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
 <style>
-:root{--bg:#f4f4e4;--sky:linear-gradient(180deg,#e9f3df 0%,#f6f3e2 50%,#fdeeda 100%);--card:#fff;--fg:#1e2b1d;--mute:#53624e;--line:#d8e0cc;--accent:#2f7436;--on-accent:#fff;--sun:#ffb257;--on-sun:#33210c;--soft:#e4efd8;--warn:#6f4108;--warn-bg:#ffefc4;--head:'Unbounded',system-ui,sans-serif;--body:'Onest',system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}
+:root{--calm-bg:#e3f0f8;--calm-line:#6c9fc4;--calm-fg:#1b4a69;--bg:#f4f4e4;--sky:linear-gradient(180deg,#e9f3df 0%,#f6f3e2 50%,#fdeeda 100%);--card:#fff;--fg:#1e2b1d;--mute:#53624e;--line:#d8e0cc;--accent:#2f7436;--on-accent:#fff;--sun:#ffb257;--on-sun:#33210c;--soft:#e4efd8;--warn:#6f4108;--warn-bg:#ffefc4;--head:'Unbounded',system-ui,sans-serif;--body:'Onest',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--calm-bg:#1b3544;--calm-line:#6c9fc4;--calm-fg:#cbe7f8;--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}}
+:root[data-theme="dark"]{--calm-bg:#1b3544;--calm-line:#6c9fc4;--calm-fg:#cbe7f8;--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--bg)}
@@ -43,7 +43,10 @@ a{color:var(--accent)}
 .col{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;gap:8px}
 .row>*{flex:1 1 0;min-width:0}
-.actions{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
+.row.actions,.actions.solo{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
+#app .row.actions{gap:6px}
+#app .row.actions button{min-height:46px}
+#app .row.actions .worry{min-height:44px;padding:8px 16px}
 .actions button{box-shadow:0 6px 18px rgba(20,40,20,.16)}
 .cuke{display:block;margin:0 auto;width:132px;height:154px;overflow:visible}
 .cuke.sm{width:52px;height:61px;margin:0;flex:none}
@@ -84,7 +87,29 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #party.sheet h2{font-size:21px}
 #party.sheet .card{text-align:left}
 #party.sheet h3{font:600 17px/1.3 var(--head);margin:12px 0 4px}
-#app .worry{align-self:center;width:auto;min-height:44px;padding:6px 18px;background:transparent;border:0;box-shadow:none;color:var(--mute);font:400 14px/1.35 var(--body);text-decoration:underline;cursor:pointer}
+#app .worry{width:100%;flex:1 0 100%;min-height:50px;padding:10px 16px;border:2px solid var(--calm-line);border-radius:16px;background:var(--calm-bg);color:var(--calm-fg);font:600 18px/1.3 var(--head);cursor:pointer}
+#app .row.actions{flex-wrap:wrap}
+.drink{background:var(--calm-bg);color:var(--calm-fg);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.65}
+.hero{display:flex;align-items:center;justify-content:center;gap:14px}
+#face svg{display:block;width:56px;height:auto}
+#app .card.sliders{padding:14px 20px;gap:8px}
+#app .card.sliders .slider+.slider{padding-top:8px}
+#app .card.sliders input[type=range]{height:34px}
+#app .card.sliders h2{font-size:16px}
+details.card{display:block;padding:12px 16px}
+details.card summary{min-height:24px}
+details.card h2{margin:8px 0}
+#remind{position:fixed;z-index:5;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));max-width:416px;margin:0 auto;background:var(--card);border:2px solid var(--calm-line);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(20,40,20,.22);display:flex;flex-direction:column;gap:10px}
+#remind p{font-size:15px;line-height:1.5}
+#remind button{flex:1;min-height:44px}
+#party:not(.sheet) .add button{border-style:solid;background:var(--accent);color:var(--on-accent)}
+#party:not(.sheet) .add button span{color:var(--on-accent)}
+#party .drink{text-align:left}
+#party .inner>.drink p{font-size:14px;line-height:1.65}
+#party .ground{text-align:left}
+#party .inner .ground p{font-size:15px;line-height:1.65;text-wrap:pretty}
+#party .ground a{display:inline-block;padding:8px 0 2px;font-weight:600;color:inherit}
+@media (max-height:600px){.hero .small{display:none}#app .rule{padding:8px 12px}#app .card.sliders{padding:10px 16px}}
 #app .add button,#party .add button{display:block;width:100%;min-height:58px;padding:9px 14px;border:1.5px dashed var(--accent);border-radius:16px;background:var(--soft);color:var(--accent);box-shadow:none;font:600 15px/1.35 var(--body);text-align:center;cursor:pointer}
 .add button b,.add button span{display:block}
 .add button span{font-weight:400;font-size:14px;color:var(--fg)}
@@ -94,7 +119,7 @@ textarea.manual{width:100%;min-height:90px;margin-top:8px;font:12px/1.4 var(--bo
 .add .how h3{font:600 17px/1.3 var(--head);margin:12px 0 4px}
 .add .how p{font-size:15px;line-height:1.65}
 .add .how ol{padding-left:20px;font-size:15px;line-height:1.65}
-#party .cpic{display:block;width:100%;max-width:240px;height:auto;margin:0 auto}
+#party .cpic{display:block;width:100%;max-width:150px;height:auto;margin:0 auto}
 #party .calm .card p{font-size:16px;line-height:1.65}
 #party .calm .card p.big{font-size:clamp(16.5px,4.6vw,19px);color:var(--accent);text-align:center}
 .out{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
@@ -180,10 +205,10 @@ var STEPS=[
  {id:'water',from:1,tag:'Вода',name:'Попить воды',
   note:'«Опохмел» только откладывает расплату. Сегодня без него.',
   v:[
-   ['Стакан у кровати','Выпить стакан воды маленькими глотками, не залпом.'],
+   ['Стакан у кровати','Выпить стакан воды маленькими глотками, не залпом. Есть изотоник или рассол? Пара глотков тоже кстати.'],
    ['Что-то солёное','Выпить воды, а следом тёплого бульона или несколько глотков рассола. Если есть давление или болят почки, лучше без солёного.'],
-   ['Электролиты','Развести электролиты строго по инструкции на упаковке и пить не спеша.'],
-   ['Бутылка на виду','Поставить рядом бутылку воды на полдня и пить по паре глотков после каждого шага.']
+   ['Изотоник','Открыть изотоник или развести электролиты по инструкции на упаковке и пить не спеша.'],
+   ['Бутылка на виду','Поставить рядом бутылку воды на полдня и пить по паре глотков после каждого шага. Изотоник можно чередовать с водой.']
   ]},
  {id:'fresh',from:2,tag:'Свежесть',name:'Смыть вчерашнее',
   note:'Без бани, сауны и ледяной воды: после алкоголя они бьют по сосудам и сердцу.',
@@ -240,7 +265,7 @@ var WHY={
  ],
  "water": [
   "За ночь тело потеряло воду. Маленькие глотки желудку принять легче, чем стакан залпом.",
-  "Вместе с водой уходит и соль. Про рассол учёные ещё спорят, а бабушки давно всё решили.",
+  "Тёплое и солёное желудок нередко принимает охотнее холодной воды. Про рассол учёные ещё спорят, а бабушки давно всё решили.",
   "Это соли в правильной пропорции. Не волшебство, зато ничего не нужно придумывать самому.",
   "Что стоит перед глазами, то и пьётся. Бутылка воды на столе напомнит лучше любых мыслей."
  ],
@@ -438,6 +463,11 @@ var BG=[
   "url": "https://music.yandex.ru/search?text=",
   "list": [
    [
+    "Chris Isaak, «Wicked Game»",
+    "Chris Isaak Wicked Game",
+    "Медленный и тягучий. Под него хорошо просто лежать и дышать."
+   ],
+   [
     "Brian Eno, Music for Airports",
     "Brian Eno Music for Airports",
     "Спокойный эмбиент без слов. Больной голове то что надо."
@@ -504,7 +534,7 @@ var HACK={
   ],
   [
    "Бульон из кубика тоже подойдёт: залить кипятком и чуть остудить.",
-   "Любимая кружка: мелочь, а пить приятнее."
+   "Красивый стакан: мелочь, а пить приятнее."
   ],
   [
    "Раствор из прохладной воды многим пить легче.",
@@ -655,11 +685,20 @@ var MAC={
   "Один бигмак можно спокойно и без чувства вины. Второй уже лишний."
  ]
 };
-var SIPS=[
- "Теперь пара глотков воды.",
- "Стакан воды рядом? Самое время отпить.",
- "Заодно немного воды.",
- "Вода тоже ждёт внимания."
+var FLUIDS=[
+ 'Алкоголь приглушает гормон, который бережёт воду. Поэтому вчера так часто хотелось в туалет.',
+ 'Вместе с водой уходят натрий и другие соли. Изотоник возвращает и то и другое.',
+ 'Изотоник, это вода, соли и немного сахара. Сахар помогает им всасываться.',
+ 'Рассол, это вода и соль уже в готовой пропорции от бабушки. Пара глотков, и пить хочется дальше.',
+ 'Нужен рассол от солёных огурцов. Уксусный маринад, это совсем другое.',
+ 'Рассол очень солёный, поэтому хватит пары глотков, а не банки. При давлении и больных почках лучше без него.',
+ 'Соль помогает телу удержать выпитое. Поэтому бульон и вода работают хорошей командой.',
+ 'Изотоник и энергетик, это разные вещи. Энергетику сегодня лучше остаться на полке.',
+ 'Мутит? Маленькие частые глотки заходят куда лучше, чем стакан залпом.',
+ 'Тёплый бульон тоже считается: это вода, соль и немного сил в одной чашке.',
+ 'Потряхивает? Сладкий некрепкий чай или сок могут помочь. При диабете с сахаром осторожнее.',
+ 'Простая подсказка: чем светлее моча, тем лучше дела с водой.',
+ 'Кофе воду не заменит. Сначала несколько глотков воды, а кофе потом.'
 ];
 STEPS.splice(STEPS.map(function(x){return x.id}).indexOf('night'),0,{
  "id": "again",
@@ -761,7 +800,7 @@ var PRAISE=[
  ['Хорошо идёт!','Пусть с каждым шагом будет легче.'],
  ['Супер!','Приятно смотреть, как бережно вы к себе.']
 ];
-var FLAGS=['спутанность, невнятная речь, не получается встать или идти','человека трудно разбудить или он без сознания','редкое или неровное дыхание','судороги','бледная или синеватая, холодная кожа','рвота не прекращается, не удерживается даже вода, или в ней кровь','боль в груди, сердце колотится или сбивается','сильная дрожь или видится и слышится то, чего нет'];
+var FLAGS=['путаются сознание или речь, не получается встать','трудно разбудить или человек без сознания','редкое или неровное дыхание','судороги','кожа холодная, бледная или синеватая','рвота не проходит, не держится даже вода, или в ней кровь','боль в груди, сердце колотится или сбивается','сильная дрожь, видится или слышится то, чего нет'];
 
 /* ───── СОСТОЯНИЕ ───── */
 var KEY='ogurchik-v1';
@@ -928,25 +967,26 @@ function steps(n){var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'шаг':a>=2&&
 
 function home(){
  var going=st.started&&passed()>0;
- var h='<div class="center col" style="gap:6px"><h1>От солёного к свежему</h1><p class="small">Три ползунка, и план на сегодня готов.</p></div>';
- h+='<div class="rule"><p><b>Правило игры: не похмеляемся.</b></p><p>Позвать друзей и разлить всем игристое тоже можно. Но тогда «Огурчик» переезжает на завтра.</p></div>';
- h+='<div id="face">'+cuke(st.f-1)+'</div>';
- h+='<section class="card">'+slider('d','Как было вчера?',DRINK,st.d)+slider('f','Как ощущения сейчас?',FEEL,st.f,'rev')+slider('m','Как восстанавливаемся?',MODE,st.m)+'</section>';
+ var h='<div class="hero"><div id="face">'+cuke(st.f-1)+'</div><div><h1>От солёного<br>к свежему</h1><p class="small">Три ползунка, и план готов.</p></div></div>';
+ h+='<div class="rule"><p><b>Правило игры: не похмеляемся.</b> С игристым игра переезжает на завтра.</p></div>';
+ h+='<section class="card sliders">'+slider('d','Как было вчера?',DRINK,st.d)+slider('f','Как ощущения сейчас?',FEEL,st.f,'rev')+slider('m','Как восстанавливаемся?',MODE,st.m)+'</section>';
  h+='<div class="col actions"><button class="primary" data-start="1" id="go">'+goLabel()+'</button></div>';
  if(going) h+='<button class="link" data-reset="1">Начать день заново</button>';
  h+='<button class="link" data-go="sos">Мне совсем нехорошо</button>';
- h+='<p class="small center">18+. Это игрушка-помощник, а не врач. Похмелье она не лечит: надёжного средства от него наука пока не нашла.</p>';
- if(CFG.metrika) h+='<p class="small center">Посещения считает Яндекс Метрика. Ваши ползунки туда не передаются.</p>';
- h+='<section class="card"><h2>Что это за игра</h2>'+sents('«Огурчик» помогает прожить этот день как можно комфортнее.')+sents('Он идёт с вами весь день: подстраивается под ваши ползунки, ведёт маленькими шагами и напоминает про воду и еду.')+sents('С каждым шагом огурец становится свежее. И вы тоже приходите в себя.')+'</section>';
+ h+='<details class="card" data-k="about"'+(st.about?' open':'')+'><summary>Что это за игра</summary>'+sents('«Огурчик» помогает прожить этот день как можно комфортнее.')+sents('Он идёт с вами весь день: подстраивается под ваши ползунки, ведёт маленькими шагами и напоминает про воду и еду.')+sents('С каждым шагом огурец становится свежее. И вы тоже приходите в себя.');
+ h+=sents('Позвать друзей и разлить всем игристое тоже можно. Но тогда «Огурчик» переезжает на завтра.');
+ if(CFG.metrika) h+='<p class="small">Посещения считает Яндекс Метрика. Ваши ползунки туда не передаются.</p>';
+ h+='</details>';
+ h+='<p class="small center">18+. Это игра-помощник, а не врач. Похмелье она не лечит.</p>';
  return h;
 }
 function slider(id,q,list,v,cls){
- return '<div class="slider '+(cls||'')+'"><h2>'+q+'</h2><p class="val" id="'+id+'v">'+list[v-1][0]+'</p><input type="range" id="'+id+'" min="1" max="'+list.length+'" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+list[v-1][0]+'"><p class="small" id="'+id+'h">'+list[v-1][1]+'</p></div>';
+ return '<div class="slider '+(cls||'')+'"><h2>'+q+'</h2><p class="val" id="'+id+'v">'+list[v-1][0]+'</p><input type="range" id="'+id+'" min="1" max="'+list.length+'" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+list[v-1][0]+'"></div>';
 }
 function goLabel(){var n=plan().length;return st.started&&passed()===n?'Посмотреть результат':(st.started&&passed()>0?'Продолжить':'Начать')+' · '+steps(n)}
 
 function check(){
- var h='<h1>Сначала главное</h1><p>Есть что-то из этого у вас или у того, кто рядом?</p><section class="card"><ul>'+FLAGS.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul></section>';
+ var h='<h1>Сначала главное</h1><p>Есть такое у вас или у того, кто рядом?</p><section class="card"><ul>'+FLAGS.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul></section>';
  h+='<div class="col"><button class="primary" data-ok="1">Ничего из этого нет</button><button data-go="sos">Что-то есть</button><button class="link" data-go="home">Назад</button></div>';
  return h;
 }
@@ -957,22 +997,43 @@ function sos(){
  return h;
 }
 function bg(){
- var h='<h1>Сначала фон</h1><p>Тихая музыка или знакомый сериал, чтобы не слушать гул в голове. Нажатие на название открывает поиск.</p>';
- BG.forEach(function(g){
-  h+='<section class="card"><h2>'+g.title+'</h2><ul class="picks">'+g.list.map(function(x){return '<li><a href="'+g.url+encodeURIComponent(x[1])+'" target="_blank" rel="noopener">'+x[0]+'</a><p class="small">'+x[2]+'</p></li>'}).join('')+'</ul></section>';
- });
- h+='<p class="small center">Звук потише: это фон, а не концерт.</p>';
+ function item(g,x){return '<li><a href="'+g.url+encodeURIComponent(x[1])+'" target="_blank" rel="noopener">'+x[0]+'</a><p class="small">'+x[2]+'</p></li>'}
+ var h='<h1>Сначала фон</h1>';
+ h+='<div class="drink"><p><b>И пару глотков.</b> Вода, а есть изотоник или рассол, то ещё лучше. При давлении и больных почках без солёного.</p></div>';
+ h+='<section class="card"><ul class="picks">'+item(BG[0],BG[0].list[0])+item(BG[1],BG[1].list[0])+'</ul></section>';
+ h+='<details class="card" data-k="more"'+(st.more?' open':'')+'><summary>Ещё музыка и сериалы</summary>'+BG.map(function(g){return '<h2>'+g.title+'</h2><ul class="picks">'+g.list.slice(1).map(function(x){return item(g,x)}).join('')+'</ul>'}).join('')+'</details>';
  h+='<div class="col actions"><button class="primary" data-bg="1">Фон есть, к плану</button></div><button class="link" data-bg="1">Побуду в тишине</button>';
  return h;
 }
 function ago(t){var m=Math.floor((Date.now()-t)/60000);return m<1?'только что':m<60?m+' мин назад':Math.floor(m/60)+' ч назад'}
+function passedTwo(){return Object.keys(st.res).length>=2}
 function fuel(){
+ if(!passedTwo()) return '';
  var now=Date.now(), t0=st.t0||now;
  function btn(attr,label,n,t){return '<button '+attr+'="1"><b>'+label+'</b><span>'+(n?'уже '+n+', '+ago(t):'ещё не было')+'</span></button>'}
  var h=(!st.wAt||now-st.wAt>=40*60000?btn('data-sip','Вода +1',st.water||0,st.wAt):'')+(!st.fAt||now-st.fAt>=3*3600000?btn('data-bite','Еда +1',st.meals||0,st.fAt):'');
- if(now-(st.wAt||t0)>=40*60000) h+='<p class="nudge" role="status">Пора пару глотков воды.</p>';
- if(st.fAt?now-st.fAt>=3*3600000:now-t0>=90*60000) h+='<p class="nudge" role="status">'+(st.fAt?'С еды прошло уже три часа. Пора снова что-то съесть.':'Еды ещё не было. Хотя бы тост или банан.')+'</p>';
  return h;
+}
+/* напоминания приходят по таймеру отдельной плашкой: вода раз в 40 минут, еда раз в три часа */
+function due(){
+ if(!st.started||!passedTwo()||(st.snooze&&Date.now()<st.snooze)) return '';
+ var now=Date.now(), t0=st.t0||now;
+ if(now-(st.wAt||t0)>=40*60000) return 'sip';
+ if(st.fAt?now-st.fAt>=3*3600000:now-t0>=90*60000) return 'bite';
+ return '';
+}
+function paintRemind(){
+ var el=document.getElementById('remind');
+ var k=(document.getElementById('party')||view==='check'||view==='sos')?'':due();
+ if(el&&el.dataset.k===k) return;
+ if(el) el.remove();
+ if(!k) return;
+ var x=k==='sip'?['Пора пару глотков.','Вода, изотоник или рассол: что есть под рукой.','Отпить получилось']
+  :['Пора что-то съесть.',st.fAt?'С еды прошло уже три часа.':'Хотя бы тост или банан.','Поесть получилось'];
+ el=document.createElement('div');el.id='remind';el.dataset.k=k;el.setAttribute('role','status');
+ el.innerHTML='<p><b>'+x[0]+'</b> '+x[1]+'</p><div class="row"><button class="sun" data-'+k+'="1">'+x[2]+'</button><button data-later="1">Позже</button></div>';
+ document.body.appendChild(el);typo(el);
+ if(navigator.vibrate)navigator.vibrate(80);
 }
 function total(){return 'За сегодня отмечено: вода '+(st.water||0)+', еда '+(st.meals||0)+'.'}
 function paintFuel(){
@@ -981,7 +1042,7 @@ function paintFuel(){
  var h=fuel(); if(el.dataset.h===h) return;
  el.innerHTML=h; el.dataset.h=h; typo(el);
 }
-setInterval(function(){if(!document.hidden)paintFuel()},30000);
+setInterval(function(){if(!document.hidden){paintFuel();paintRemind()}},20000);
 function step(){
  var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], c=choice(s), v=variant(s,c), f=freshness();
  var h='<div class="top">'+cuke(level(),'sm')+'<div class="grow col" style="gap:4px"><p class="small">Свежесть дня: '+Math.round(f*100)+'% · шаг '+(i+1)+' из '+p.length+'</p><div class="bar" role="progressbar" aria-label="Свежесть дня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(f*100)+'"><i style="width:'+Math.round(f*100)+'%"></i></div></div></div>';
@@ -998,6 +1059,10 @@ function step(){
  h+='</div>';
  if(hard(s.id,c)&&!(isStore(s.id)&&st.f<=2)) h+='<p class="small">Выбор ваш. Если закружится голова, лучше сесть и взять вариант полегче.</p>';
  h+='<p class="big">'+v[0]+'</p>'+sents(v[1]);
+ if(s.id==='water'){
+  h+='<div class="drink"><p><b>Одной воды мало.</b> Есть изотоник? Отлично. Нет? Тогда выручат рассол или солёный бульон.</p></div>';
+  h+='<details data-k="brine"'+(st.brine?' open':'')+'><summary>Почему рассол так клёво работает?</summary>'+sents('В нём вода и соль, а их сейчас как раз не хватает. Соль помогает телу не выпустить выпитое сразу. И от солёного хочется пить дальше, что сегодня только на пользу.')+'<p class="verdict">Лекарством рассол не назвать: исследований мало. Зато пара глотков часто заходит лучше пустой воды. Маринад с уксусом не считается. При давлении, больном сердце и почках лучше без солёного.</p></details>';
+ }
  if(v[2]) h+='<div class="timer"><b id="clock">'+clockText(s.id,c,v[2])+'</b><button data-timer="'+v[2]+'" id="tbtn">'+timerLabel(s.id,c)+'</button></div>';
  if(st.f!==3) h+='<p class="tip">'+TIP[s.id][st.f<3?0:1]+'</p>';
  h+='<div class="hack"><h2>Лайфхаки</h2><ul>'+(s.id==='food'&&source()!=='home'?FOOD[source()].hack:HACK[s.id])[c].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
@@ -1067,22 +1132,22 @@ function goal(name){dropLink();if(CFG.metrika&&window.ym) ym(CFG.metrika,'reachG
 startMetrika();
 /* праздник за шаг: поверх следующего экрана */
 var party=null;
-function celebrate(sip){
+function celebrate(){
  closeParty();
  var x=PRAISE[(st.pr-1)%PRAISE.length], f=Math.round(freshness()*100), last=view==='finish', bits='';
  for(var i=0;i<36;i++) bits+='<i style="left:'+(i*37%100)+'%;animation-delay:'+(i*53%90)/100+'s;animation-duration:'+(2+(i*29%14)/10)+'s;background:'+['#ffb257','#63b552','#f48b6a','#f3d26b','#8fc7e8'][(i+st.pr)%5]+'"></i>';
  party=document.createElement('div');
  party.id='party';party.className='tone'+(st.pr%4);party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-labelledby','praise');
  party.innerHTML='<div class="confetti" aria-hidden="true">'+bits+'</div><div class="inner"><div class="pop">'+cuke(level(),'lg')+'</div><h2 id="praise">'+x[0]+'</h2><p>'+x[1]+'</p>'+
-  '<div class="bar"><i style="width:'+f+'%"></i></div><p class="small">Свежесть дня: '+f+'%</p>'+(sip?'<p class="small">'+sip+'</p>':'')+
+  '<div class="bar"><i style="width:'+f+'%"></i></div><p class="small">Свежесть дня: '+f+'%</p>'+
   
-  '<button class="sun" data-next="1">'+(last?'К финалу':'Дальше')+'</button><button class="link" data-tell="1">Поделиться успехом</button>'+addBox()+'</div>';
+  '<button class="sun" data-next="1">'+(last?'К финалу':'Дальше')+'</button>'+addBox()+'<div class="drink"><p><b>Про жидкости.</b> '+FLUIDS[(st.pr-1)%FLUIDS.length]+'</p></div><button class="link" data-tell="1">Поделиться успехом</button></div>';
  party.t=Date.now();
- document.body.appendChild(party);app.inert=true;typo(party);
+ document.body.appendChild(party);app.inert=true;typo(party);paintRemind();
  party.querySelector('[data-next]').focus({preventScroll:true});
  if(navigator.vibrate)navigator.vibrate(60);
 }
-function closeParty(){if(party){party.remove();party=null;app.inert=false;dropLink()}}
+function closeParty(){if(party){party.remove();party=null;app.inert=false;dropLink();paintRemind()}}
 document.addEventListener('click',function(e){if(e.target.closest('a[href*="instagram.com"]')) goal('author')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeParty()});
 /* на экран «Домой»: на Android системное окно, на айфоне инструкция */
@@ -1245,7 +1310,7 @@ var CALMS=[
 ["notebook", "Письмо, которое не уйдёт", "Хочется объясниться перед всеми разом. С похмелья объяснения выходят длинными и странными.", "Написать всё в заметки, никому не отправляя. Через день будет видно, нужно ли хоть что-то.", "Заметки умеют хранить тайны."],
 ["sneakers", "Ногами в реальность", "Голова улетела в «а вдруг», и тело за ней не поспевает. Вернуться проще всего через движение.", "Пройтись по квартире босиком или на месте, чувствуя каждую стопу. Две минуты, и хватит.", "Пол твёрдый, вы здесь."],
 ["cat", "Разрешено ничего", "Кажется, что порядочный человек сейчас бы всё убрал и ответил всем. Этот воображаемый человек тоже вчера не пил.", "Свериться с котиком: по расписанию еда, сон, поглаживания. Уборка не значится.", "Норма на сегодня уже выполнена."],
-["mug", "Согреть ладони", "Холодные руки и внутренний озноб держат в напряжении. Тепло в ладонях подсказывает обратное.", "Обхватить кружку с тёплым питьём и не спешить. Смотреть на пар, пока не кончится.", "Тепло в руках, тише внутри."],
+["mug", "Согреть ладони", "Холодные руки и внутренний озноб держат в напряжении. Тепло в ладонях подсказывает обратное.", "Обхватить чашку с тёплым питьём и не спешить. Смотреть на пар, пока не кончится.", "Тепло в руках, тише внутри."],
 ["banana", "Второй заход на еду", "Через несколько часов тревога умеет возвращаться вместе с голодом. Совпадение неслучайное, топливо кончается.", "Йогурт, фрукт или крекеры из-под пледа. Кнопка «Еда +1» тоже будет довольна.", "Подзаправились, летим спокойнее."],
 ["balloon", "Выдох в шарик", "Грудь будто поджата, вдохи короткие. От такого дыхания мозг решает, что впереди экзамен.", "Представить шарик и долго, мягко надувать его выдохом. Пять шариков разных цветов.", "Экзамен отменён, шарики ваши."],
 ["headphones", "Песня из хорошего дня", "Память сейчас подсовывает только неловкое. Ей можно подсказать другое.", "Включить песню, под которую когда-то было по-настоящему спокойно. Подпевать необязательно.", "В архиве есть и солнечные плёнки."],
@@ -1274,11 +1339,14 @@ function nextCalm(){
  calmQ={list:list,last:n}; try{localStorage.setItem(CALMKEY,JSON.stringify(calmQ))}catch(e){}
  return n;
 }
+function ground(){
+ return '<div class="drink ground"><p><b>Заземлиться сейчас:</b> стопы на пол, три долгих выдоха, назвать три вещи вокруг.</p><a href="'+BG[0].url+encodeURIComponent(BG[0].list[0][1])+'" target="_blank" rel="noopener">Послушать «Wicked Game»</a></div>';
+}
 function calm(n){
  closeParty();
  var c=CALMS[n], k=CALMS.slice(0,n).filter(function(x){return x[0]===c[0]}).length;
  party=document.createElement('div');party.id='party';party.className='sheet';party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-label',c[1]);
- party.innerHTML='<div class="inner calm" data-n="'+n+'">'+calmPic(c[0],k)+'<h2>'+c[1]+'</h2>'+(view==='check'||view==='sos'?'<div class="warn">'+CALM_FIRST+'</div>':'')+'<section class="card">'+c.slice(2,-1).map(function(t){return '<p>'+t+'</p>'}).join('')+'<p class="big">'+c[c.length-1]+'</p></section><p class="small">'+CALM_SOS+'</p>'+addBox()+'<button class="sun" data-next="1">Ок, теперь не тревожусь</button></div>';
+ party.innerHTML='<div class="inner calm" data-n="'+n+'">'+calmPic(c[0],k)+'<h2>'+c[1]+'</h2>'+(view==='check'||view==='sos'?'<div class="warn">'+CALM_FIRST+'</div>':'')+ground()+'<section class="card">'+c.slice(2,-1).map(function(t){return '<p>'+t+'</p>'}).join('')+'<p class="big">'+c[c.length-1]+'</p></section><p class="small">'+CALM_SOS+'</p>'+addBox()+'<button class="sun" data-next="1">Ок, теперь не тревожусь</button></div>';
  party.t=Date.now();document.body.appendChild(party);app.inert=true;typo(party);
  var h=party.querySelector('h2'); if(h.scrollWidth>h.clientWidth) h.textContent=c[1]; /* длинный заголовок на узком экране */
  party.querySelector('h2').tabIndex=-1;party.querySelector('h2').focus({preventScroll:true});
@@ -1367,8 +1435,12 @@ var view=route();
 function go(v){dropLink();view=v;try{if((location.hash.slice(1)||'home')!==v)history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}render(true)}
 function render(top){
  var V={bg:bg,home:home,check:check,sos:sos,step:step,finish:finish};
- app.innerHTML=V[view]()+'<button class="link worry" data-worry="1">Тревожусь</button>'+(view==='sos'||view==='check'?'':footer());
- typo(app);
+ app.innerHTML=V[view]()+(view==='sos'||view==='check'?'':footer());
+ var w=document.createElement('button');w.className='worry';w.setAttribute('data-worry','1');w.textContent='Тревожусь';
+ var dock=app.querySelector('.actions');
+ if(!dock&&view!=='sos'){dock=document.createElement('div');dock.className='col actions'+(view==='finish'?' solo':'');app.insertBefore(dock,app.querySelector('.out'))}
+ if(dock) dock.appendChild(w); else app.appendChild(w);
+ typo(app);paintRemind();
  if(top) window.scrollTo(0,0);
 }
 function enterPlan(){
@@ -1390,8 +1462,9 @@ document.addEventListener('click',function(e){
  else if(d.reset){ st=fresh(); T.key=null; clearInterval(T.h); save(); go('home'); }
  else if(d.pick){ st.pick[plan()[st.i].id]=+d.pick; save(); render(); var x=app.querySelector('[data-pick="'+d.pick+'"]'); if(x) x.focus({preventScroll:true}); }
  else if(d.src){ st.src=d.src; save(); render(); var y=app.querySelector('[data-src="'+d.src+'"]'); if(y) y.focus({preventScroll:true}); }
- else if(d.sip){ st.water=(st.water||0)+1; st.wAt=Date.now(); save(); paintFuel(); var w=app.querySelector('[data-bite]'); if(w) w.focus({preventScroll:true}); }
- else if(d.bite){ st.meals=(st.meals||0)+1; st.fAt=Date.now(); save(); paintFuel(); var m=app.querySelector('[data-sip]'); if(m) m.focus({preventScroll:true}); }
+ else if(d.sip){ st.water=(st.water||0)+1; st.wAt=Date.now(); save(); paintFuel(); paintRemind(); var w=app.querySelector('[data-bite]'); if(w) w.focus({preventScroll:true}); }
+ else if(d.bite){ st.meals=(st.meals||0)+1; st.fAt=Date.now(); save(); paintFuel(); paintRemind(); var m=app.querySelector('[data-sip]'); if(m) m.focus({preventScroll:true}); }
+ else if(d.later){ st.snooze=Date.now()+15*60000; save(); paintRemind(); }
  else if(d.timer){ toggleTimer(+d.timer); }
  else if(d.mark){
   var p=plan(), s=p[st.i];
@@ -1401,13 +1474,13 @@ document.addEventListener('click',function(e){
    if(s.id==='water'){st.water=(st.water||0)+1;st.wAt=Date.now()}
    if(s.id==='food'||s.id==='again'){st.meals=(st.meals||0)+1;st.fAt=Date.now()}
   }
-  var praised=d.mark==='done', sip='';
+  var praised=d.mark==='done';
   if(praised) goal('step');
   if(st.i>=p.length-1) goal('finish');
-  if(praised){ st.pr=(st.pr||0)+1; if(s.id!=='water'&&doneCount()%2===0) sip=SIPS[(doneCount()/2-1)%SIPS.length]; }
+  if(praised) st.pr=(st.pr||0)+1;
   clearInterval(T.h); T.key=null; T.on=false;
   if(st.i>=p.length-1){ save(); go('finish'); } else { st.i++; save(); render(true); }
-  if(praised) celebrate(sip);
+  if(praised) celebrate();
  }
  else if(d.back){ if(view==='finish'){ st.i=plan().length-1; save(); go('step'); } else { st.i=Math.max(0,st.i-1); save(); render(true); } }
  else if(d.tell){ tell(b); }
@@ -1432,14 +1505,13 @@ document.addEventListener('input',function(e){
  else { if(v!==st.m) st.pick={}; st.m=v; }
  save();
  document.getElementById(t.id+'v').textContent=tie(list[v-1][0]);
- document.getElementById(t.id+'h').textContent=tie(list[v-1][1]);
  t.setAttribute('aria-valuetext',list[v-1][0]);
  document.getElementById('go').textContent=tie(goLabel());
  document.getElementById('face').innerHTML=cuke(st.f-1);
 });
 window.addEventListener('popstate',function(){closeParty();view=route();render(true)});
 window.addEventListener('hashchange',function(){if(route()!==view){view=route();render(true)}});
-document.addEventListener('visibilitychange',function(){if(!document.hidden){if(st.day!==today()){st=fresh();view='home';render(true)}else{tick();paintFuel();paintSober()}}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){if(st.day!==today()){st=fresh();view='home';render(true)}else{tick();paintFuel();paintRemind();paintSober()}}});
 render(true);
 keepCopy(); /* тем, кто начал играть раньше */
 </script>

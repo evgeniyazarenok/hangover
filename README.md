@@ -29,3 +29,6 @@
 - NHS, отравление алкоголем: https://www.nhs.uk/conditions/alcohol-poisoning/
 - Обзор средств от похмелья (Addiction, 2022): https://pubmed.ncbi.nlm.nih.gov/34972259/
 - Алкоголь и сауна, давление: https://pubmed.ncbi.nlm.nih.gov/1588256/
+
+- `PRAISE`, `celebrate`: праздничный экран после каждого «Сделано».
+- Все варианты доступны всегда; `hard` только добавляет мягкую подсказку.

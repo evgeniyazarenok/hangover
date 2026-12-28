@@ -91,7 +91,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #app .row.actions{flex-wrap:wrap}
 .drink{background:var(--calm-bg);color:var(--calm-fg);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.65}
 .hero{display:flex;align-items:center;justify-content:center;gap:14px}
-#face svg{display:block;width:56px;height:auto}
+#face svg{display:block;width:124px;height:auto}
 #app .card.sliders{padding:14px 20px;gap:8px}
 #app .card.sliders .slider+.slider{padding-top:8px}
 #app .card.sliders input[type=range]{height:34px}
@@ -127,6 +127,12 @@ details.card h2{margin:8px 0}
 .now input[type=range]::-moz-range-track{height:8px;border-radius:4px}
 .now input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-9px}
 .now input[type=range]::-moz-range-thumb{width:20px;height:20px}
+.cuke.side{width:132px;height:154px;margin:0;flex:none}
+.now.stage{padding:10px 14px 6px 6px;gap:12px}
+.now .top{display:block;margin-bottom:10px}
+.now .top .bar{margin-top:4px}
+.now .top p{font-variant-numeric:tabular-nums}
+@media (max-width:359px){.cuke.side{width:108px;height:126px}.now.stage{gap:8px;padding-right:10px}#face svg{width:96px}}
 #nowbad{text-align:center}
 #nowbad .link{color:var(--warn);font-weight:600}
 /* картинки-объяснения */
@@ -135,6 +141,17 @@ details.card h2{margin:8px 0}
 .flow svg{width:100%;max-width:66px;height:auto}
 .flow>i{font-style:normal;color:var(--mute);margin-top:18px}
 .flowcap{font-size:13px;font-weight:600;color:var(--mute);text-align:center}
+.hero h1{font-size:25px}
+#app .card.sliders .slider{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px}
+#app .card.sliders .slider h2{font:500 14px/1.4 var(--body);color:var(--mute)}
+#app .card.sliders .slider .val{text-align:right}
+#app .card.sliders .slider input{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles a{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:16px 6px;color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;text-align:center}
+.tiles svg{width:64px;height:64px}
+.sip{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--calm-bg);color:var(--calm-fg);border-radius:14px;padding:10px 14px}
+.sip svg{width:40px;height:40px;flex:none}
+.hack details{margin:0}
 .srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .srcs button{flex-direction:column;gap:8px;padding:12px 4px;font-size:14px}
 .srcs svg{width:56px;height:56px}
@@ -143,7 +160,8 @@ button.link.inline{min-height:44px;padding:0 6px;font-size:13px}
 .was{display:flex;align-items:center;justify-content:center;gap:12px}
 .was figure{margin:0;display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0;justify-content:center}
 .was figcaption{display:flex;flex-direction:column;font-size:13px;line-height:1.35}
-.was .cuke.sm{width:40px;height:47px}
+.was .cuke.sm{width:64px;height:75px}
+@media (max-width:359px){.was .cuke.sm{width:48px;height:56px}}
 .was>i{font-style:normal;color:var(--mute)}
 /* поздравляшка: жидкости начинаются ниже первого экрана */
 #party .inner>.first{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:calc(100vh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
@@ -407,39 +425,147 @@ var LEAD={
   "Впереди главный помощник: подушка."
  ]
 };
-/* Подсказка зависит от самочувствия: плохо, хорошо */
+/* Подсказка своя на каждый шаг, вариант и самочувствие: [плохо, бодро] × 4 режима */
 var TIP={
  "wake": [
-  "Кружится? Можно посидеть ещё, спешить некуда.",
-  "Есть силы? Можно сразу открыть окно."
+  [
+   "Крутит и гудит? Можно ещё полежать с закрытыми глазами.",
+   "Кружится? Можно посидеть ещё, спешить некуда.",
+   "Ноги ватные? Сначала сесть, шторы подождут минуту.",
+   "Повело в сторону? Сесть обратно: «Мягкий подъём» тоже победа."
+  ],
+  [
+   "Даже бодрым иногда хочется поваляться. Можно.",
+   "Есть силы? Можно сразу открыть окно.",
+   "Отличный момент для любимой песни.",
+   "Заряда много? Взбить подушку тоже засчитывается."
+  ]
  ],
  "water": [
-  "Мутит? Глоток, пауза, глоток.",
-  "Даже когда бодро, вода всё равно нужна."
+  [
+   "Мутит? Глоток, пауза, глоток.",
+   "Бульон не лезет? Хватит и пары ложек.",
+   "Сладкое не идёт? Изотоник можно пить по чуть-чуть.",
+   "Гнаться за литрами не нужно: по глотку, но часто."
+  ],
+  [
+   "Даже когда бодро, вода всё равно нужна.",
+   "Аппетит есть? К бульону подойдёт сухарик.",
+   "Бодрость это отлично. Жидкость поможет её сохранить.",
+   "Красивая бутылка делает воду интереснее."
+  ]
  ],
  "fresh": [
-  "Стоять тяжело? Умыться сидя тоже считается.",
-  "Можно включить любимую песню."
+  [
+   "Стоять тяжело? Умыться сидя тоже считается.",
+   "Кружится в душе? Выключить воду и присесть.",
+   "Знобит? Тогда без прохлады, только тепло.",
+   "Всё и сразу не идёт? Зубов и чистой футболки хватит."
+  ],
+  [
+   "Быстро и свежо, как раз на один припев.",
+   "Можно включить любимую песню.",
+   "Душистый гель сегодня в самый раз.",
+   "Нарядиться без повода тоже можно."
+  ]
  ],
  "food": [
-  "Не лезет? Пара крекеров уже неплохо.",
-  "Аппетит на месте: отличный знак."
+  [
+   "Не лезет? Пара крекеров уже неплохо.",
+   "Мутит от запахов? Немного остудить и есть ложечкой.",
+   "Половина порции тоже победа.",
+   "Стоять у плиты тяжело? Есть вариант попроще."
+  ],
+  [
+   "Аппетит на месте: отличный знак.",
+   "Вкусно? Значит, дела идут на лад.",
+   "Можно накрыть стол красиво, хоть и для себя.",
+   "Есть силы: сварить с запасом на вечер."
+  ]
+ ],
+ "rest": [
+  [
+   "Совсем тяжко? Лечь на бок и поставить воду поближе.",
+   "Нет сил говорить? Голосовое тоже считается.",
+   "Голова гудит? Разбор вечера коротко и негромко.",
+   "Нет сил на гостей? Чай легко перенести на завтра."
+  ],
+  [
+   "Бодро? Тогда просто полежать в своё удовольствие.",
+   "Бодрости хватает? Тогда можно и по видеосвязи.",
+   "Заодно можно собрать лучшие шутки вечера.",
+   "С настолкой или кино чай ещё уютнее."
+  ]
  ],
  "move": [
-  "Сил нет? Достаточно пошевелить руками и ногами.",
-  "Есть порох: можно позвать кого-то с собой."
+  [
+   "Сил нет? Достаточно пошевелить руками и ногами.",
+   "Кружится у окна? Сесть рядом, воздух долетит.",
+   "Шатает? Тогда без улицы, хватит открытого окна.",
+   "Далеко сегодня не стоит. До угла и обратно уже много."
+  ],
+  [
+   "Размялись? Можно потянуться и сидя.",
+   "Хорошо идёт? Можно помахать соседям.",
+   "Есть порох: можно позвать кого-то с собой.",
+   "Подкаст в уши, и можно дойти до красивого места."
+  ]
  ],
  "mind": [
-  "Когда плохо телу, мысли мрачнее обычного.",
-  "Голова ясная: хороший момент разобрать мысли."
+  [
+   "Когда плохо телу, мысли мрачнее обычного.",
+   "Тянет всё перечитать? Телефон можно унести в другую комнату.",
+   "Буквы пляшут? Хватит трёх слов на листке.",
+   "Писать сложно? Хватит смайлика с сердцем."
+  ],
+  [
+   "Голова ясная? Выдох закрепит это чувство.",
+   "Спокойно и так? Пауза всё равно приятная.",
+   "Голова ясная: хороший момент разобрать мысли.",
+   "Настроение доброе? Им приятно поделиться."
+  ]
  ],
  "deed": [
-  "Отдых сегодня засчитывается как дело.",
-  "Силы есть, но большие решения лучше завтра."
+  [
+   "Отдых сегодня засчитывается как дело.",
+   "Даже это много? Выбросить один фантик тоже дело.",
+   "Остановиться через пять минут тоже нормально.",
+   "Голова не варит? «Две минуты» вполне хватит."
+  ],
+  [
+   "Силы есть, а отдыхать всё равно можно.",
+   "Разогнались? Можно прихватить и вторую мелочь.",
+   "Идёт легко? Ещё десять минут по желанию.",
+   "Силы есть, но большие решения лучше завтра."
+  ]
  ],
  "night": [
-  "Если к вечеру не легче, а хуже, стоит связаться с врачом.",
-  "Даже бодрому ранний сон пойдёт на пользу."
+  [
+   "Если к вечеру не легче, а хуже, стоит связаться с врачом.",
+   "Стало хуже, чем утром? Это повод набрать врача.",
+   "Режим подождёт. Если становится хуже, нужен врач.",
+   "Нет сил на сборы? Сразу спать, а станет хуже, звонить врачу."
+  ],
+  [
+   "Даже бодрому ранний сон пойдёт на пользу.",
+   "Тихий вечер можно разделить с кем-то своим.",
+   "Бодрость обманчива, а подушка всё равно ждёт.",
+   "Отличный финал для такого камбэка."
+  ]
+ ],
+ "again": [
+  [
+   "Всё ещё мутит? Пара ложек тоже считается.",
+   "Бульон без гущи тоже подойдёт.",
+   "Тяжело? Жареное сегодня лучше отложить.",
+   "Сил на ужин нет? Бутерброд тоже ужин."
+  ],
+  [
+   "Можно выбрать самое любимое.",
+   "Аппетит вернулся? Порция может быть побольше, но без марафона.",
+   "Овощи похрустят, и станет ещё бодрее.",
+   "Можно зажечь свечу: вы это заслужили."
+  ]
  ]
 };
 var FEEL=[
@@ -454,7 +580,6 @@ var FEEL=[
 STEPS.splice(STEPS.map(function(x){return x.id}).indexOf('food')+1,0,{"id": "rest", "from": 1, "tag": "Законная пауза", "name": "Полежать и пострадать", "v": [["Страдать молча", "Лечь поудобнее, укрыться и честно пострадать десять минут.", 10], ["Позвонить подруге", "Набрать подругу, не вставая, и пожаловаться в своё удовольствие."], ["Разбор вчерашнего", "Позвонить подруге и вместе вспомнить вечер. Только смешное и доброе."], ["Позвать на чай", "Позвать подругу или друга на чай с чем-нибудь вкусным. Игристое сегодня отдыхает."]]});
 WHY.rest=["Отдых без чувства вины тоже часть восстановления.", "Когда есть кому посочувствовать, утро кажется не таким суровым.", "Вместе вспоминать веселее, а неловкое оказывается не таким уж страшным.", "Свой человек рядом и горячий чай: день сразу теплеет."];
 LEAD.rest=["Пострадать можно и после лёгкого вечера, для атмосферы.", "Середина дня, самое время драматично прилечь.", "После такой ночи на это есть все права."];
-TIP.rest=["Нет сил говорить? Голосовое тоже считается.", "Бодрости хватает? Тогда можно и по видеосвязи."];
 var FOOD={
  "delivery": {
   "name": "Доставка",
@@ -793,10 +918,6 @@ LEAD.again=[
  "Тело всё ещё чинится и просит топлива.",
  "После такой ночи одного перекуса точно мало."
 ];
-TIP.again=[
- "Всё ещё мутит? Пара ложек тоже считается.",
- "Аппетит вернулся? Порция может быть побольше, но без марафона."
-];
 /* Раскрывашки про курение и секс: по ощущениям меняется вывод */
 var EXTRA={
  "water": {
@@ -1027,17 +1148,16 @@ function steps(n){var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'шаг':a>=2&&
 
 function home(){
  var going=st.started&&passed()>0;
- var h='<div class="hero"><div id="face">'+cuke(st.f-1)+'</div><div><h1>От солёного<br>к свежему</h1><p class="small">Три ползунка, и план готов.</p></div></div>';
- h+='<div class="rule"><p><b>Правило игры: не похмеляемся.</b> С игристым игра переезжает на завтра.</p></div>';
- h+='<section class="card sliders">'+slider('d','Как было вчера?',DRINK,st.d)+slider('f','Как ощущения сейчас?',FEEL,st.f,'rev')+slider('m','Как восстанавливаемся?',MODE,st.m)+'</section>';
+ var h='<div class="hero"><div id="face">'+cuke(st.f-1)+'</div><h1>От солёного<br>к свежему</h1></div>';
+ h+='<p class="rule"><b>Правило игры: не похмеляемся.</b></p>';
+ h+='<section class="card sliders">'+slider('d','Вчера',DRINK,st.d)+slider('f','Сейчас',FEEL,st.f,'rev')+slider('m','Режим',MODE,st.m)+'</section>';
  h+='<div class="col actions"><button class="primary" data-start="1" id="go">'+goLabel()+'</button></div>';
  if(going) h+='<button class="link" data-reset="1">Начать день заново</button>';
  h+='<button class="link" data-go="sos">Мне совсем нехорошо</button>';
- h+='<details class="card" data-k="about"'+(st.about?' open':'')+'><summary>Что это за игра</summary>'+sents('«Огурчик» помогает прожить этот день как можно комфортнее.')+sents('Он идёт с вами весь день: подстраивается под ваши ползунки, ведёт маленькими шагами и напоминает про воду и еду.')+sents('С каждым шагом огурец становится свежее. И вы тоже приходите в себя.');
- h+=sents('Позвать друзей и разлить всем игристое тоже можно. Но тогда «Огурчик» переезжает на завтра.');
+ h+='<details class="card" data-k="about"'+(st.about?' open':'')+'><summary>Что это за игра</summary>'+sents('«Огурчик» помогает прожить этот день как можно комфортнее.')+sents('Он идёт с вами весь день: подстраивается под ваши ползунки, ведёт маленькими шагами и напоминает про воду и еду.')+sents('С каждым шагом огурец становится свежее. И вы тоже приходите в себя.')+sents('Позвать друзей и разлить всем игристое тоже можно. Но тогда «Огурчик» переезжает на завтра.')+sents('Похмелье игра не лечит: надёжного средства от него наука пока не нашла.');
  if(CFG.metrika) h+='<p class="small">Посещения считает Яндекс Метрика. Ваши ползунки туда не передаются.</p>';
  h+='</details>';
- h+='<p class="small center">18+. Это игра-помощник, а не врач. Похмелье она не лечит.</p>';
+ h+='<p class="small center">18+. Это игрушка-помощник, а не врач.</p>';
  return h;
 }
 function slider(id,q,list,v,cls){
@@ -1058,18 +1178,19 @@ function sos(){
 }
 function bg(){
  function item(g,x){return '<li><a href="'+g.url+encodeURIComponent(x[1])+'" target="_blank" rel="noopener">'+x[0]+'</a><p class="small">'+x[2]+'</p></li>'}
+ function tile(g,pic,name){return '<a href="'+g.url+encodeURIComponent(g.list[0][1])+'" target="_blank" rel="noopener">'+icon(pic)+'<span>'+name+'</span></a>'}
  var h='<h1>Сначала фон</h1>'+nowBox(true);
- h+='<div class="drink"><p><b>И пару глотков.</b> Вода, а есть изотоник или рассол, то ещё лучше. При давлении и больных почках без солёного.</p></div>';
- h+='<section class="card"><ul class="picks">'+item(BG[0],BG[0].list[0])+item(BG[1],BG[1].list[0])+'</ul></section>';
- h+='<details class="card" data-k="more"'+(st.more?' open':'')+'><summary>Ещё музыка и сериалы</summary>'+BG.map(function(g){return '<h2>'+g.title+'</h2><ul class="picks">'+g.list.slice(1).map(function(x){return item(g,x)}).join('')+'</ul>'}).join('')+'</details>';
+ h+='<div class="tiles">'+tile(BG[0],'note','Wicked Game')+tile(BG[1],'tv','«Друзья»')+'</div>';
+ h+='<div class="sip">'+icon('glass')+'<p><b>И пару глотков.</b></p></div>';
+ h+='<details class="card" data-k="more"'+(st.more?' open':'')+'><summary>Ещё музыка и сериалы</summary>'+BG.map(function(g){return '<h2>'+g.title+'</h2><ul class="picks">'+g.list.map(function(x){return item(g,x)}).join('')+'</ul>'}).join('')+'</details>';
  h+='<div class="col actions"><button class="primary" data-bg="1">Фон есть, к плану</button></div><button class="link" data-bg="1">Побуду в тишине</button>';
  return h;
 }
 /* маленький ползунок на экранах после старта */
 function worse(){return cur()<st.f&&(cur()===1||cur()<=st.f-2)}
-function nowBox(face){
+function nowBox(face,top){
  var v=cur(), q='Как ощущения сейчас?';
- return '<div class="now rev">'+(face?'<div id="nowface">'+cuke(level(),'sm')+'</div>':'')+'<div class="grow"><p>'+q+' <b id="nowv">'+FEEL[v-1][0]+'</b></p><input type="range" id="now" min="1" max="5" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+FEEL[v-1][0]+'"></div></div>'+
+ return '<div class="now rev'+(face?' stage':'')+'">'+(face?'<div id="nowface">'+cuke(level(),'side')+'</div>':'')+'<div class="grow">'+(top?'<div class="top" id="top">'+topRow()+'</div>':'')+'<p>'+q+' <b id="nowv">'+FEEL[v-1][0]+'</b></p><input type="range" id="now" min="1" max="5" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+FEEL[v-1][0]+'"></div></div>'+
   '<div id="nowbad"'+(worse()?'':' hidden')+'><button class="link" data-go="check">Стало хуже? Проверить опасные признаки</button></div>';
 }
 function setNow(v){
@@ -1077,15 +1198,17 @@ function setNow(v){
  var b=document.getElementById('nowv'); b.textContent=tie(FEEL[v-1][0]);
  document.getElementById('now').setAttribute('aria-valuetext',FEEL[v-1][0]);
  document.getElementById('nowbad').hidden=!worse();
- var f=document.getElementById('nowface'); if(f) f.innerHTML=cuke(level(),'sm');
+ var f=document.getElementById('nowface'); if(f) f.innerHTML=cuke(level(),'side');
  var t=document.getElementById('top'); if(t){ t.innerHTML=topRow(); typo(t) }
  var w=document.getElementById('was'); if(w){ w.innerHTML=wasNow(); typo(w) }
  var p=document.getElementById('fin'); if(p) p.innerHTML=cuke(level(),'lg');
+ var tip=document.getElementById('tip');
+ if(tip){ var pl=plan(), s=pl[Math.min(st.i,pl.length-1)]; tip.textContent=tipText(s,choice(s)); tip.hidden=v===3; typo(tip.parentNode) }
 }
 function split(id){return id==='water'||id==='food'}
 function topRow(){
  var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], f=Math.round(freshness()*100);
- return cuke(level(),'sm')+'<div class="grow col" style="gap:4px"><p class="small">Свежесть дня: '+f+'% · шаг '+(i+1)+' из '+p.length+'</p><div class="bar" role="progressbar" aria-label="Свежесть дня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+f+'"><i style="width:'+f+'%"></i></div></div>';
+ return '<p class="small">Свежесть дня: '+f+'% · шаг '+(i+1)+' из '+p.length+'</p><div class="bar" role="progressbar" aria-label="Свежесть дня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+f+'"><i style="width:'+f+'%"></i></div>';
 }
 function wasNow(){
  function one(cap,lvl,v){return '<figure>'+cuke(lvl,'sm')+'<figcaption><span class="small">'+cap+'</span><b>'+FEEL[v-1][0]+'</b></figcaption></figure>'}
@@ -1094,6 +1217,8 @@ function wasNow(){
 
 /* ───── КАРТИНКИ-ОБЪЯСНЕНИЯ ───── */
 var IC={
+ note:function(){return cpP('M32 58V18l34-8v40','','#3b4a33',5)+cpP('M32 24l34-8','','#3b4a33',5)+cpC(23,59,10,'#e8609a')+cpC(57,51,10,'#e8609a')},
+ tv:function(){return cpP('M28 8l12 16L54 6','','#3b4a33',4)+cpR(10,24,60,46,10,'#8fa8e0')+cpR(18,31,36,32,6,'#fff3d6')+cpC(62,37,3,'#3b4a33')+cpC(62,49,3,'#3b4a33')+cpP('M28 50q8 8 16 0','','#3b4a33',3)+cpC(29,42,2.5,'#3b4a33')+cpC(43,42,2.5,'#3b4a33')},
  drop:function(){return cpP('M40 6C58 32 66 44 66 54a26 26 0 0 1-52 0C14 44 22 32 40 6z','#8fd0f2','#4d84ad')+cpP('M28 56q2 10 12 12','','#fff',4)},
  salt:function(){return cpP('M24 30h32l6 44H18z','#fff')+cpP('M22 30q0-18 18-18t18 18z','#b9c4d4')+cpC(33,22,2,'#3b4a33')+cpC(47,22,2,'#3b4a33')+cpC(40,17,2,'#3b4a33')+cpP('M32 52h16M40 44v16','','#8b96a8',3)},
  bottle:function(){return cpR(30,4,20,12,3,'#ff9d45')+cpP('M28 16h24q0 10 6 16v38q0 8-8 8H30q-8 0-8-8V32q6-6 6-16z','#bfe9ff')+cpR(22,40,36,22,3,'#ffe36b')+cpP('M42 43l-7 10h6l-3 7 9-11h-6z','#ff9d45','#b9601a',2)},
@@ -1160,25 +1285,27 @@ function paintFuel(){
 }
 setInterval(function(){if(!document.hidden){paintFuel();paintRemind()}},20000);
 var BRINE='Лекарством рассол не назвать: исследований мало. Зато пара глотков часто заходит лучше пустой воды. Маринад с уксусом не считается. При давлении, больном сердце и почках лучше без солёного.';
+function tipText(s,c){return TIP[s.id][cur()<=3?0:1][c]}
 function step(){
  var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], c=choice(s), v=variant(s,c);
  var two=split(s.id)&&st.two===s.id, mood=cur();
- var h='<div class="top" id="top">'+topRow()+'</div>'+nowBox(false);
+ var h=nowBox(true,true);
  h+='<div class="fuel" id="fuel">'+fuel()+'</div>';
  function head(tag,name){return '<section class="card"><span class="tag">'+tag+'</span><h1>'+name+'</h1>'}
- function lead(){return '<p class="lead">'+LEAD[s.id][st.d<=2?0:st.d===3?1:2]+'</p>'}
+ function lead(){return i===0?'':'<p class="lead">'+LEAD[s.id][st.d<=2?0:st.d===3?1:2]+'</p>'}
  function fold(k,q,body){return '<details data-k="'+k+'"'+(st[k]?' open':'')+'><summary>'+q+'</summary>'+body+'</details>'}
  function chips(){
-  var x='<p class="small">Вариант на сейчас:</p><div class="chips">';
+  var x=(i===0?'':'<p class="small">Вариант на сейчас:</p>')+'<div class="chips">';
   for(var n=0;n<4;n++) x+='<button data-pick="'+n+'" aria-pressed="'+(n===c)+'"'+'>'+MODE[n][0]+'</button>';
   x+='</div>';
-  if(hard(s.id,c)&&!(isStore(s.id)&&st.f<=2)) x+='<p class="small">Выбор ваш. Если закружится голова, лучше сесть и взять вариант полегче.</p>';
+  if(i>0&&hard(s.id,c)&&!(isStore(s.id)&&st.f<=2)) x+='<p class="small">Выбор ваш. Если закружится голова, лучше сесть и взять вариант полегче.</p>';
   return x+'<p class="big">'+v[0]+'</p>'+sents(v[1]);
  }
  function doing(){
   var x=v[2]?'<div class="timer"><b id="clock">'+clockText(s.id,c,v[2])+'</b><button data-timer="'+v[2]+'" id="tbtn">'+timerLabel(s.id,c)+'</button></div>':'';
-  if(mood!==3) x+='<p class="tip">'+TIP[s.id][mood<3?0:1]+'</p>';
-  return x+'<div class="hack"><h2>Лайфхаки</h2><ul>'+(s.id==='food'&&source()!=='home'?FOOD[source()].hack:HACK[s.id])[c].map(function(y){return '<li>'+y+'</li>'}).join('')+'</ul></div>';
+  x+='<p class="tip" id="tip"'+(mood===3?' hidden':'')+'>'+tipText(s,c)+'</p>';
+  var list='<ul>'+(s.id==='food'&&source()!=='home'?FOOD[source()].hack:HACK[s.id])[c].map(function(y){return '<li>'+y+'</li>'}).join('')+'</ul>';
+  return x+(i===0?'<div class="hack">'+fold('hack','Лайфхаки',list)+'</div>':'<div class="hack"><h2>Лайфхаки</h2>'+list+'</div>');
  }
  function extra(){
   var x=EXTRA[s.id];

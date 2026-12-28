@@ -83,6 +83,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #party.sheet{background:var(--bg)}
 #party.sheet h2{font-size:21px}
 #party.sheet .card{text-align:left}
+#app .worry,.worry{align-self:flex-end;width:auto;min-height:36px;margin-bottom:-6px;padding:4px 16px;border-radius:999px;border:1px solid var(--accent);background:var(--soft);color:var(--accent);font:600 14px/1.35 var(--body);box-shadow:none;cursor:pointer}
+#party .calm .card p{font-size:16px;line-height:1.65}
+#party .calm .card p.big{font-size:19px;color:var(--accent);text-align:center}
 .out{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .out>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:6px 2px;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--mute);font:500 13px/1.35 var(--body);text-decoration:none;text-align:center;cursor:pointer}
 .out span{font-size:12px;font-weight:400}
@@ -1016,6 +1019,24 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeParty()
 var installEvent=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvent=e});
 window.addEventListener('appinstalled',function(){installEvent=null;closeParty()});
+/* успокояшка: кнопка «Тревожусь» есть на каждом экране */
+var CALM=['То, что сейчас так беспокойно, очень обычная история на следующий день после праздника.',
+ 'Пока алкоголь выветривается, нервная система какое-то время работает на повышенной громкости. Отсюда чувство, будто что-то не так.',
+ 'Чувство настоящее, но это ещё не факт. Скорее всего, ничего страшного не случилось.',
+ 'Неловкая фраза или лишний тост? Другие помнят это куда меньше, чем кажется. Многие сегодня заняты своими такими же мыслями.',
+ 'Сегодня можно ничего не решать, не выяснять и не перечитывать переписку. Всё подождёт.',
+ 'Это временно. Обычно к вечеру становится легче, а после сна ещё легче.',
+ 'Можно прямо сейчас: вдох на четыре счёта, выдох на шесть. И так три раза, никуда не торопясь.'];
+var CALM_END='Вы в порядке. Вы уже о себе заботитесь. Всё будет хорошо.';
+var CALM_SOS='Боль в груди, трудно дышать, путается сознание или рвота не прекращается? Это уже не тревога, тут нужен 112. И если на душе совсем тяжело, лучше не оставаться с этим в одиночку: позвонить близкому или в 112.';
+var CALM_FIRST='Сначала признаки на этом экране: если есть хоть один, звонить 112.';
+function calm(){
+ closeParty();
+ party=document.createElement('div');party.id='party';party.className='sheet';party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-label','Всё хорошо');
+ party.innerHTML='<div class="inner calm"><h2>Всё хорошо. Это просто тревога</h2>'+(view==='check'||view==='sos'?'<div class="warn">'+CALM_FIRST+'</div>':'')+'<section class="card">'+CALM.map(function(t){return '<p>'+t+'</p>'}).join('')+'<p class="big">'+CALM_END+'</p></section><p class="small">'+CALM_SOS+'</p><button class="sun" data-next="1">Ок, теперь не тревожусь</button></div>';
+ party.t=Date.now();document.body.appendChild(party);app.inert=true;typo(party);
+ party.querySelector('h2').tabIndex=-1;party.querySelector('h2').focus({preventScroll:true});
+}
 function install(){
  if(installEvent){var e=installEvent;installEvent=null;e.prompt();return}
  closeParty();
@@ -1075,7 +1096,7 @@ var view=route();
 function go(v){view=v;try{if((location.hash.slice(1)||'home')!==v)history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}render(true)}
 function render(top){
  var V={bg:bg,home:home,check:check,sos:sos,step:step,finish:finish};
- app.innerHTML=V[view]()+(view==='sos'||view==='check'?'':footer());
+ app.innerHTML='<button class="worry" data-worry="1">Тревожусь</button>'+V[view]()+(view==='sos'||view==='check'?'':footer());
  typo(app);
  if(top) window.scrollTo(0,0);
 }
@@ -1122,6 +1143,7 @@ document.addEventListener('click',function(e){
  else if(d.install){ install(); }
  else if(d.brag){ tell(b,bragText); }
  else if(d.relapse){ if(b.dataset.sure){ setSince(Date.now()); render(); } else { b.dataset.sure=1; b.textContent='Точно? Нажать ещё раз'; } }
+ else if(d.worry){ calm(); }
  else if(d.next){ if(Date.now()-party.t>350) closeParty(); }
 });
 document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS'&&e.target.isConnected&&e.target.dataset.k)st[e.target.dataset.k]=e.target.open},true);

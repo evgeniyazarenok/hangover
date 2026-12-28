@@ -76,6 +76,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .out{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .out>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:6px 4px;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--mute);font:500 13px/1.35 var(--body);text-decoration:none;text-align:center;cursor:pointer}
 .out span{font-size:12px;font-weight:400}
+.ask{display:inline-block;padding:10px 8px;font-size:14px}
 .rule{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;text-align:center}
 details ol{padding-left:20px;margin:6px 0 12px;font-size:14px}
 details h2{font-size:15px;margin-top:12px}
@@ -108,7 +109,6 @@ details[open] summary{margin-bottom:8px}
 .timer button{flex:1}
 ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .sos{font:600 44px/1.1 var(--head);text-align:center}
-.story{width:100%;max-width:260px;align-self:center;border-radius:16px;border:1px solid var(--line)}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.75) rotate(-10deg)}}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-height:700px){.cuke{width:92px;height:108px}.cuke.sm{width:44px;height:51px}.cuke.lg{width:150px;height:175px}.card{padding:16px}main{gap:12px}}
@@ -122,6 +122,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 /* Настройки, которые меняются без правки остального кода */
 var CFG={
  insta:'azarenokk',   /* ник в Instagram без @ */
+ metrika:0,           /* номер счётчика Яндекс Метрики; 0 значит выключена */
  lucky:'https://evgeniyazarenok.github.io/protokolist/'
 };
 
@@ -339,6 +340,11 @@ var FEEL=[
  ['Неожиданно бодро','Кажется, пронесло.']
 ];
 /* Еда: дома ли она, неизвестно, поэтому три источника. «Дома» берёт варианты из STEPS и WHY */
+/* пауза на пострадать и позвонить */
+STEPS.splice(STEPS.map(function(x){return x.id}).indexOf('food')+1,0,{"id": "rest", "from": 1, "tag": "Законная пауза", "name": "Полежать и пострадать", "v": [["Страдать молча", "Лечь поудобнее, укрыться и честно пострадать десять минут.", 10], ["Позвонить подруге", "Набрать подругу, не вставая, и пожаловаться в своё удовольствие."], ["Разбор вчерашнего", "Позвонить подруге и вместе вспомнить вечер. Только смешное и доброе."], ["Позвать на чай", "Позвать подругу или друга на чай с чем-нибудь вкусным. Игристое сегодня отдыхает."]]});
+WHY.rest=["Отдых без чувства вины тоже часть восстановления.", "Когда есть кому посочувствовать, утро кажется не таким суровым.", "Вместе вспоминать веселее, а неловкое оказывается не таким уж страшным.", "Свой человек рядом и горячий чай: день сразу теплеет."];
+LEAD.rest=["Пострадать можно и после лёгкого вечера, для атмосферы.", "Середина дня, самое время драматично прилечь.", "После такой ночи на это есть все права."];
+TIP.rest=["Нет сил говорить? Голосовое тоже считается.", "Бодрости хватает? Тогда можно и по видеосвязи."];
 var FOOD={
  "delivery": {
   "name": "Доставка",
@@ -609,6 +615,7 @@ var HACK={
   ]
  ]
 };
+HACK.rest=[["Шторы прикрыть, чтобы свет не мешал трагедии.", "Перевернуть подушку прохладной стороной: маленькое счастье."], ["Громкая связь или наушники: рука не устанет.", "Предупредить сразу, что звонок жалобный."], ["Фото с вечера смотреть вместе: половина загадок разгадается.", "Чужие смешные кадры никуда не слать без спроса."], ["Попросить захватить мандарины.", "Уборку не затевать: свои люди поймут."]];
 var MAC={
  "why": [
   "После выпитого сахар в крови может скакать, и тело требует топлива побыстрее.",
@@ -739,7 +746,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 
 function plan(){return STEPS.filter(function(s){return st.d>=s.from})}
 /* всё доступно всегда; hard только добавляет мягкую подсказку */
-function hard(id,c){return c===3&&(st.f<=2&&['water','mind','night'].indexOf(id)<0||id==='move'&&st.d>=4)}
+function hard(id,c){return c===3&&(st.f<=2&&['water','mind','night','rest'].indexOf(id)<0||id==='move'&&st.d>=4)}
 function source(){return st.src||(st.m===1||(st.m===4&&st.f<=2)?'delivery':st.m===4?'store':'home')}
 function isStore(id){return id==='food'&&source()==='store'}
 function choice(s){var c=st.pick[s.id];return c===undefined?st.m-1:c}
@@ -844,6 +851,7 @@ function home(){
  if(going) h+='<button class="link" data-reset="1">Начать день заново</button>';
  h+='<button class="link" data-go="sos">Мне совсем нехорошо</button>';
  h+='<p class="small center">18+. Это игрушка-помощник, а не врач. Похмелье она не лечит: надёжного средства от него наука пока не нашла.</p>';
+ if(CFG.metrika) h+='<p class="small center">Посещения считает Яндекс Метрика. Ваши ползунки туда не передаются.</p>';
  h+='<section class="card"><h2>Что это за игра</h2>'+sents('«Огурчик» помогает прожить этот день как можно комфортнее.')+sents('Он идёт с вами весь день: подстраивается под ваши ползунки, ведёт маленькими шагами и напоминает про воду и еду. Напоминания можно добавить и в календарь телефона.')+sents('С каждым шагом огурец становится свежее. И вы тоже приходите в себя.')+'</section>';
  if(!STANDALONE) h+='<section class="card"><details data-k="inst"'+(st.inst?' open':'')+'><summary>Добавить на экран «Домой»</summary><p>Тогда игра будет под рукой, как обычное приложение. Лучше добавить до старта: прогресс из браузера туда не переедет.</p><h2>iPhone, Safari</h2><ol><li>Не видно меню Safari? Потянуть страницу вверх, и оно появится.</li><li>Нажать «•••», затем «Поделиться». На старых айфонах сразу квадратик со стрелкой.</li><li>Выбрать «На экран „Домой“» и нажать «Добавить».</li></ol><h2>Android, Chrome</h2><ol><li>Открыть меню «⋮».</li><li>Выбрать «Добавить на главный экран».</li></ol><p class="small">Игра открылась внутри Инстаграма? Сначала выбрать «Открыть в браузере».</p></details></section>';
  return h;
@@ -971,11 +979,11 @@ function finish(){
  var h='<div class="pop">'+cuke(level(),'lg')+'</div><h1 class="center">'+title()+'</h1>';
  h+='<p class="center">Сделано шагов: '+doneCount()+' из '+p.length+'. '+(f>=1?'Это был красивый камбэк.':'Всё, что получилось, уже в плюс.')+'</p>';
  h+='<section class="card"><h2>До сна не забыть</h2>'+sents('Вода по паре глотков в течение дня. Еда каждые три-четыре часа, даже понемногу.')+'<div class="fuel" id="fuel">'+fuel()+'</div>'+calBlock()+'</section>';
- h+='<section class="card"><h2>Картинка для сторис</h2><button class="sun" data-story="1">Сделать картинку</button><img class="story" id="story" alt="Картинка с вашим результатом" hidden><p class="small center" id="shint" hidden>Чтобы сохранить, можно удерживать картинку пальцем.</p><button data-share="1" id="sharebtn">Скопировать подпись и ссылку</button></section>';
  h+='<section class="card"><h2>Завтра без похмелья, но с планом</h2>'+sents('«Лучше» помогает начинать день маленькими шажочками. Тот же принцип, только без рассола.')+'<a class="btn primary" href="'+CFG.lucky+'" target="_blank" rel="noopener">Открыть «Лучше»</a>';
  h+='</section>';
  h+='<p class="small center">Если такие утра случаются чаще, чем хотелось бы, это нормальный повод поговорить с врачом. Особенно если пить приходится каждый день: бросать резко тогда бывает опасно.</p>';
  h+='<div class="row"><button class="link" data-back="1">← Назад</button><button class="link" data-go="home">Ползунки</button><button class="link" data-reset="1">Заново</button></div>';
+ if(CFG.insta) h+='<p class="center small"><a class="ask" href="https://instagram.com/'+CFG.insta+'" target="_blank" rel="noopener">или просто напиши автору, он шарит</a></p>';
  return h;
 }
 
@@ -1000,13 +1008,23 @@ function toggleTimer(min){
  document.getElementById('tbtn').textContent=timerLabel(s.id,choice(s));tick();
 }
 
-/* ───── СТОРИС И ПОДЕЛИТЬСЯ ───── */
+/* ───── ПОДЕЛИТЬСЯ ───── */
 function caption(){
  var url=location.protocol==='https:'&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:'';
  return 'Вчера: «'+DRINK[st.d-1][0]+'». Режим: «'+MODE[st.m-1][0]+'». Сегодня я огурчик на '+Math.round(freshness()*100)+'%.'+byline()+(url?' '+url:'');
 }
 function siteUrl(){return location.protocol==='https:'&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:''}
 function byline(){return CFG.insta?' Автор: @'+CFG.insta+'.':''}
+/* Яндекс Метрика: считаем посещения и цели, без вебвизора и без значений ползунков */
+function startMetrika(){
+ if(!CFG.metrika||location.protocol!=='https:') return;
+ window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
+ window.ym.l=1*new Date();
+ var t=document.createElement('script');t.async=true;t.src='https://mc.yandex.ru/metrika/tag.js';document.head.appendChild(t);
+ ym(CFG.metrika,'init',{clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+}
+function goal(name){if(CFG.metrika&&window.ym) ym(CFG.metrika,'reachGoal',name)}
+startMetrika();
 /* праздник за шаг: поверх следующего экрана */
 var party=null;
 function celebrate(sip){
@@ -1024,6 +1042,7 @@ function celebrate(sip){
  if(navigator.vibrate)navigator.vibrate(60);
 }
 function closeParty(){if(party){party.remove();party=null;app.inert=false}}
+document.addEventListener('click',function(e){if(e.target.closest('a[href*="instagram.com"]')) goal('author')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeParty()});
 function footer(){
  var h='<div class="out"><button data-tell="1"><b>Поделиться</b><span>'+(doneCount()?'прогрессом':'игрой')+'</span></button>';
@@ -1037,6 +1056,7 @@ function tellText(){
  return t+byline()+(siteUrl()?' '+siteUrl():'');
 }
 function tell(btn){
+ goal('share');
  var label=btn.querySelector('b')||btn;
  function copy(){
   var fail=function(){label.textContent='Не вышло'};
@@ -1046,59 +1066,6 @@ function tell(btn){
  if(navigator.share) navigator.share({text:tellText()}).catch(function(e){if(e.name!=='AbortError')copy()});
  else copy();
 }
-var storyBlob=null;
-function makeStory(){
- var btn=app.querySelector('[data-story]'), done=false;
- btn.textContent='Рисую…'; btn.disabled=true;
- var W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
- var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#e3f1d5');g.addColorStop(.6,'#f7f1dc');g.addColorStop(1,'#ffe3bd');x.fillStyle=g;x.fillRect(0,0,W,H);
- var svg=cuke(level()).replace('<svg ','<svg width="600" height="702" ').replace('viewBox="0 0 200 234"','viewBox="0 -22 200 256"');
- var img=new Image();
- var fonts=document.fonts?Promise.all([document.fonts.load('600 80px Unbounded','Вы огурчик'),document.fonts.load('500 46px Onest','Вчера')]).catch(function(){}):Promise.resolve();
- /* шрифты могут не загрузиться, ждём их недолго */
- fonts=Promise.race([fonts,new Promise(function(r){setTimeout(r,1200)})]);
- function draw(pic){
-  if(done) return; done=true;
-  try{
-  x.textAlign='center';
-  x.fillStyle='#53624e';x.font='500 46px Onest, system-ui, sans-serif';x.fillText('Мой статус на сегодня',W/2,250);
-  x.fillStyle='#1e2b1d';x.font='600 80px Unbounded, system-ui, sans-serif';
-  var t=title().replace('Вы огурчик!','Я огурчик!').replace('Сегодня день тюленя','Мой день тюленя'); while(x.measureText(t).width>W-120){x.font='600 '+(parseInt(x.font.match(/(\d+)px/)[1],10)-4)+'px Unbounded, system-ui, sans-serif'} x.fillText(t,W/2,370);
-  if(pic) x.drawImage(pic,240,450);
-  function pill(y,label,value){x.fillStyle='#fff';x.beginPath();if(x.roundRect)x.roundRect(100,y,880,150,40);else x.rect(100,y,880,150);x.fill();x.fillStyle='#53624e';x.font='500 36px Onest, system-ui, sans-serif';x.fillText(label,W/2,y+58);x.fillStyle='#2f7436';x.font='600 44px Unbounded, system-ui, sans-serif';x.fillText(value,W/2,y+118)}
-  pill(1220,'вчера',DRINK[st.d-1][0]);
-  pill(1395,'восстановление',MODE[st.m-1][0]+' · '+Math.round(freshness()*100)+'%');
-  x.fillStyle='#53624e';x.font='500 36px Onest, system-ui, sans-serif';
-  x.fillText('«Огурчик»: от солёного к свежему · 18+',W/2,1700);
-  if(CFG.insta)x.fillText('@'+CFG.insta,W/2,1760);
-  var out=document.getElementById('story');if(!out)return;
-  out.src=c.toDataURL('image/png');out.hidden=false;document.getElementById('shint').hidden=false;
-  btn.textContent='Картинка готова'; btn.disabled=false;
-  if(out.scrollIntoView) out.scrollIntoView({block:'nearest',behavior:'smooth'});
-  c.toBlob(function(b){
-   storyBlob=b;
-   var btn=document.getElementById('sharebtn');
-   if(btn&&canShareFile()) btn.textContent='Поделиться картинкой';
-  },'image/png');
-  }catch(e){btn.textContent='Не получилось. Ещё раз?';btn.disabled=false}
- }
- img.onload=function(){fonts.then(function(){draw(img)})};
- img.onerror=function(){fonts.then(function(){draw(null)})};
- setTimeout(function(){draw(img.complete&&img.naturalWidth?img:null)},3000);
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-}
-function storyFile(){return new File([storyBlob],'ogurchik.png',{type:'image/png'})}
-function canShareFile(){try{return !!(storyBlob&&navigator.canShare&&navigator.canShare({files:[storyFile()]}))}catch(e){return false}}
-function share(btn){
- function copy(){
-  var fail=function(){btn.textContent='Не получилось скопировать'};
-  if(!navigator.clipboard)return fail();
-  navigator.clipboard.writeText(caption()).then(function(){btn.textContent='Скопировано'},fail);
- }
- if(canShareFile()) navigator.share({files:[storyFile()],text:caption()}).catch(function(e){if(e.name!=='AbortError')copy()});
- else copy();
-}
-
 /* ───── РОУТИНГ ───── */
 var app=document.getElementById('app');
 function route(){var r=location.hash.slice(1);if(r==='sos'||r==='check')return r;if((r==='bg'||r==='step'||r==='finish')&&st.started)return r;return 'home'}
@@ -1109,7 +1076,6 @@ function render(top){
  app.innerHTML=V[view]()+(view==='sos'||view==='check'?'':footer());
  typo(app);
  if(top) window.scrollTo(0,0);
- if(view==='finish') storyBlob=null;
 }
 function enterPlan(){
  st.started=true;
@@ -1122,7 +1088,7 @@ function enterPlan(){
 document.addEventListener('click',function(e){
  var b=e.target.closest('button'); if(!b||b.disabled) return;
  var d=b.dataset;
- if(d.start){ if((st.d>=4||st.f===1)&&!st.checked) go('check'); else enterPlan(); }
+ if(d.start){ goal('start'); if((st.d>=4||st.f===1)&&!st.checked) go('check'); else enterPlan(); }
  else if(d.bg){ st.bgSeen=true; save(); go(passed()>=plan().length?'finish':'step'); }
  else if(d.ok){ st.checked=true; enterPlan(); }
  else if(d.go){ go(d.go); }
@@ -1142,14 +1108,14 @@ document.addEventListener('click',function(e){
    if(s.id==='food'||s.id==='again'){st.meals=(st.meals||0)+1;st.fAt=Date.now()}
   }
   var praised=d.mark==='done', sip='';
+  if(praised) goal('step');
+  if(st.i>=p.length-1) goal('finish');
   if(praised){ st.pr=(st.pr||0)+1; if(s.id!=='water'&&doneCount()%2===0) sip=SIPS[(doneCount()/2-1)%SIPS.length]; }
   clearInterval(T.h); T.key=null; T.on=false;
   if(st.i>=p.length-1){ save(); go('finish'); } else { st.i++; save(); render(true); }
   if(praised) celebrate(sip);
  }
  else if(d.back){ if(view==='finish'){ st.i=plan().length-1; save(); go('step'); } else { st.i=Math.max(0,st.i-1); save(); render(true); } }
- else if(d.story){ makeStory(); }
- else if(d.share){ share(b); }
  else if(d.tell){ tell(b); }
  else if(d.next){ if(Date.now()-party.t>350) closeParty(); }
 });

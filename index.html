@@ -105,6 +105,14 @@ details.card h2{margin:8px 0}
 #party:not(.sheet) .add button{border-style:solid;background:var(--accent);color:var(--on-accent)}
 #party:not(.sheet) .add button span{color:var(--on-accent)}
 #party .drink{text-align:left}
+#party .inner>.drink.fluid{padding:20px;border-radius:18px;display:flex;flex-direction:column;gap:12px}
+#party .fluid h3{margin:0;font:600 17px/1.3 var(--head)}
+#party .inner>.drink.fluid p{font-size:16px;line-height:1.65;margin:0;color:var(--fg);text-wrap:pretty}
+#party .fluid .sents{display:flex;flex-direction:column;gap:12px}
+#party .fluid button,#party .fluid .btn{min-height:48px;padding:8px 10px;box-shadow:none;font-size:15px}
+#party .fluid .friend{background:var(--card);border:1.5px solid var(--calm-line);color:var(--calm-fg);font-weight:600}
+#party .fluid .pair{display:flex;gap:8px}
+#party .fluid .pair>*{flex:1;background:var(--card)}
 #party .inner>.drink p{font-size:14px;line-height:1.65}
 #party .ground{text-align:left}
 #party .inner .ground p{font-size:15px;line-height:1.65;text-wrap:pretty}
@@ -688,12 +696,12 @@ var MAC={
 var FLUIDS=[
  'Алкоголь приглушает гормон, который бережёт воду. Поэтому вчера так часто хотелось в туалет.',
  'Вместе с водой уходят натрий и другие соли. Изотоник возвращает и то и другое.',
- 'Изотоник, это вода, соли и немного сахара. Сахар помогает им всасываться.',
- 'Рассол, это вода и соль уже в готовой пропорции от бабушки. Пара глотков, и пить хочется дальше.',
- 'Нужен рассол от солёных огурцов. Уксусный маринад, это совсем другое.',
+ 'Изотоник — это вода, соли и немного сахара. Сахар помогает им всасываться.',
+ 'Рассол — это вода и соль, готовый набор с бабушкиной кухни. После пары глотков хочется пить дальше.',
+ 'Нужен рассол от солёных огурцов. Уксусный маринад — совсем другое.',
  'Рассол очень солёный, поэтому хватит пары глотков, а не банки. При давлении и больных почках лучше без него.',
- 'Соль помогает телу удержать выпитое. Поэтому бульон и вода работают хорошей командой.',
- 'Изотоник и энергетик, это разные вещи. Энергетику сегодня лучше остаться на полке.',
+ 'Соль помогает телу удержать выпитое. Поэтому бульон и вода — хорошая команда.',
+ 'Изотоник и энергетик — разные вещи. Энергетику сегодня лучше остаться на полке.',
  'Мутит? Маленькие частые глотки заходят куда лучше, чем стакан залпом.',
  'Тёплый бульон тоже считается: это вода, соль и немного сил в одной чашке.',
  'Потряхивает? Сладкий некрепкий чай или сок могут помочь. При диабете с сахаром осторожнее.',
@@ -1132,6 +1140,11 @@ function goal(name){dropLink();if(CFG.metrika&&window.ym) ym(CFG.metrika,'reachG
 startMetrika();
 /* праздник за шаг: поверх следующего экрана */
 var party=null;
+/* факт про жидкости на поздравляшке: свой абзац и три кнопки */
+function fluidBox(n){
+ return '<div class="drink fluid"><h3>Про жидкости:</h3>'+sents(FLUIDS[n])+'<button class="friend" data-friend="'+n+'">Скинь другу</button><div class="pair"><button data-tell="1">Поделиться в соцсетях</button>'+(CFG.insta?'<a class="btn" href="https://instagram.com/'+CFG.insta+'" target="_blank" rel="noopener">Написать автору</a>':'')+'</div></div>';
+}
+function friendText(n){return 'Про жидкости с похмелья: '+FLUIDS[n]+(siteUrl()?' «Огурчик»: '+siteUrl():' «Огурчик».')+byline()}
 function celebrate(){
  closeParty();
  var x=PRAISE[(st.pr-1)%PRAISE.length], f=Math.round(freshness()*100), last=view==='finish', bits='';
@@ -1141,7 +1154,7 @@ function celebrate(){
  party.innerHTML='<div class="confetti" aria-hidden="true">'+bits+'</div><div class="inner"><div class="pop">'+cuke(level(),'lg')+'</div><h2 id="praise">'+x[0]+'</h2><p>'+x[1]+'</p>'+
   '<div class="bar"><i style="width:'+f+'%"></i></div><p class="small">Свежесть дня: '+f+'%</p>'+
   
-  '<button class="sun" data-next="1">'+(last?'К финалу':'Дальше')+'</button>'+addBox()+'<div class="drink"><p><b>Про жидкости.</b> '+FLUIDS[(st.pr-1)%FLUIDS.length]+'</p></div><button class="link" data-tell="1">Поделиться успехом</button></div>';
+  '<button class="sun" data-next="1">'+(last?'К финалу':'Дальше')+'</button>'+addBox()+fluidBox((st.pr-1)%FLUIDS.length)+'</div>';
  party.t=Date.now();
  document.body.appendChild(party);app.inert=true;typo(party);paintRemind();
  party.querySelector('[data-next]').focus({preventScroll:true});
@@ -1492,6 +1505,7 @@ document.addEventListener('click',function(e){
   if(how.hidden) dropLink(); else putLink();
   if(!how.hidden){ typo(how); how.scrollIntoView({block:'nearest'}) }
  }
+ else if(d.friend){ var fn=+d.friend; tell(b,function(){return friendText(fn)}); }
  else if(d.brag){ tell(b,bragText); }
  else if(d.relapse){ if(b.dataset.sure){ setSince(Date.now()); render(); } else { b.dataset.sure=1; b.textContent='Точно? Нажать ещё раз'; } }
  else if(d.worry){ calm(nextCalm()); }

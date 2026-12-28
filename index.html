@@ -86,7 +86,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .out{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .out>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:6px 2px;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--mute);font:500 13px/1.35 var(--body);text-decoration:none;text-align:center;cursor:pointer}
 .out span{font-size:12px;font-weight:400}
-.offer{padding:14px;gap:8px}
 .ask{display:inline-block;padding:10px 8px;font-size:14px}
 .rule{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;text-align:center}
 details ol{padding-left:20px;margin:6px 0 12px;font-size:14px}
@@ -911,52 +910,6 @@ function paintFuel(){
  el.innerHTML=h; el.dataset.h=h; typo(el);
 }
 setInterval(function(){if(!document.hidden)paintFuel()},30000);
-/* напоминания в календарь телефона: работают и при закрытой игре, сервер не нужен */
-var CAL_WATER=['пара глотков воды','вода уже скучает','глоток за свежесть','кружка ждёт','ещё немного воды'];
-var CAL_FOOD=['пора перекусить','второй заход на еду','что-нибудь тёплое и простое','лёгкий ужин'];
-function calEvents(){
- var now=new Date(), list=[];
- function at(h){var d=new Date(now);d.setHours(h,0,0,0);return d}
- var start=new Date(Math.max(now.getTime()+3600000,at(9).getTime()));
- start.setMinutes(Math.ceil(start.getMinutes()/5)*5,0,0);
- function series(kind,names,first,every,last){
-  for(var t=first,n=0;t<=last.getTime();t+=every*3600000,n++) list.push({id:kind+n,t:new Date(t),title:'Огурчик: '+names[n%names.length]});
- }
- series('water',CAL_WATER,start.getTime(),2,at(22));
- series('food',CAL_FOOD,start.getTime()+2.5*3600000,4,at(21));
- return list.sort(function(a,b){return a.t-b.t});
-}
-function calText(){
- function p2(n){return ('0'+n).slice(-2)}
- function local(d){return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00'}
- function utc(d){return d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'}
- function fold(line){ /* не длиннее 75 байт, буквы не разрезаются */
-  var out='', n=0, enc=new TextEncoder();
-  Array.from(line).forEach(function(ch){var k=enc.encode(ch).length;if(n+k>74){out+='\r\n ';n=1}out+=ch;n+=k});
-  return out;
- }
- var url=location.protocol==='https:'&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:'';
- var now=new Date(), L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ogurchik//RU','CALSCALE:GREGORIAN'];
- calEvents().forEach(function(e){
-  L.push('BEGIN:VEVENT','UID:ogurchik-'+local(now).slice(0,8)+'-'+e.id,'DTSTAMP:'+utc(now),'DTSTART:'+local(e.t),'DTEND:'+local(new Date(e.t.getTime()+600000)),'SUMMARY:'+e.title);
-  if(url) L.push('URL:'+url);
-  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e.title,'TRIGGER:PT0M','END:VALARM','END:VEVENT');
- });
- L.push('END:VCALENDAR');
- return L.map(fold).join('\r\n')+'\r\n';
-}
-function calBlock(){
- if(!calEvents().length) return '<p class="small">Для напоминаний в календаре на сегодня уже поздно.</p>';
- return '<button data-cal="1">Добавить напоминания в календарь</button><p class="small" data-calnote="1">Телефон напомнит про воду и еду, даже если игра закрыта. Только сегодня, до вечера.</p>';
-}
-function calAdd(){
- var a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([calText()],{type:'text/calendar;charset=utf-8'}));
- a.download='ogurchik.ics'; document.body.appendChild(a); a.click(); a.remove();
- setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
- var n=(party||app).querySelector('[data-calnote]');
- if(n){n.textContent='Теперь открыть скачанный файл и выбрать «Добавить все». Не открылся? Попробовать из Safari или Chrome.';typo(n)}
-}
 function step(){
  var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], c=choice(s), v=variant(s,c), f=freshness();
  var h='<div class="top">'+cuke(level(),'sm')+'<div class="grow col" style="gap:4px"><p class="small">Свежесть дня: '+Math.round(f*100)+'% · шаг '+(i+1)+' из '+p.length+'</p><div class="bar" role="progressbar" aria-label="Свежесть дня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(f*100)+'"><i style="width:'+Math.round(f*100)+'%"></i></div></div></div>';
@@ -992,7 +945,7 @@ function finish(){
  var p=plan(), f=freshness();
  var h='<div class="pop">'+cuke(level(),'lg')+'</div><h1 class="center">'+title()+'</h1>';
  h+='<p class="center">Сделано шагов: '+doneCount()+' из '+p.length+'. '+(f>=1?'Это был красивый камбэк.':'Всё, что получилось, уже в плюс.')+'</p>';
- h+='<section class="card"><h2>До сна не забыть</h2>'+sents('Вода по паре глотков в течение дня. Еда каждые три-четыре часа, даже понемногу.')+'<p class="small" id="total">'+total()+'</p><div class="fuel" id="fuel">'+fuel()+'</div>'+calBlock()+'</section>';
+ h+='<section class="card"><h2>До сна не забыть</h2>'+sents('Вода по паре глотков в течение дня. Еда каждые три-четыре часа, даже понемногу.')+'<p class="small" id="total">'+total()+'</p><div class="fuel" id="fuel">'+fuel()+'</div></section>';
  h+='<section class="card"><h2>Завтра без похмелья, но с планом</h2>'+sents('«Лучше» помогает начинать день маленькими шажочками. Тот же принцип, только без рассола.')+'<a class="btn primary" href="'+CFG.lucky+'" target="_blank" rel="noopener">Открыть «Лучше»</a>';
  h+='</section>';
  h+='<p class="small center">Если такие утра случаются чаще, чем хотелось бы, это нормальный повод поговорить с врачом. Особенно если пить приходится каждый день: бросать резко тогда бывает опасно.</p>';
@@ -1049,7 +1002,7 @@ function celebrate(sip){
  party.id='party';party.className='tone'+(st.pr%4);party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-labelledby','praise');
  party.innerHTML='<div class="confetti" aria-hidden="true">'+bits+'</div><div class="inner"><div class="pop">'+cuke(level(),'lg')+'</div><h2 id="praise">'+x[0]+'</h2><p>'+x[1]+'</p>'+
   '<div class="bar"><i style="width:'+f+'%"></i></div><p class="small">Свежесть дня: '+f+'%</p>'+(sip?'<p class="small">'+sip+'</p>':'')+
-  (st.pr===1&&!last&&calEvents().length?'<section class="card offer">'+calBlock()+'</section>':'')+
+  
   '<button class="sun" data-next="1">'+(last?'К финалу':'Дальше')+'</button><button class="link" data-tell="1">Поделиться успехом</button></div>';
  party.t=Date.now();
  document.body.appendChild(party);app.inert=true;typo(party);
@@ -1145,7 +1098,6 @@ document.addEventListener('click',function(e){
  else if(d.reset){ st=fresh(); T.key=null; clearInterval(T.h); save(); go('home'); }
  else if(d.pick){ st.pick[plan()[st.i].id]=+d.pick; save(); render(); var x=app.querySelector('[data-pick="'+d.pick+'"]'); if(x) x.focus({preventScroll:true}); }
  else if(d.src){ st.src=d.src; save(); render(); var y=app.querySelector('[data-src="'+d.src+'"]'); if(y) y.focus({preventScroll:true}); }
- else if(d.cal){ calAdd(); }
  else if(d.sip){ st.water=(st.water||0)+1; st.wAt=Date.now(); save(); paintFuel(); var w=app.querySelector('[data-bite]'); if(w) w.focus({preventScroll:true}); }
  else if(d.bite){ st.meals=(st.meals||0)+1; st.fAt=Date.now(); save(); paintFuel(); var m=app.querySelector('[data-sip]'); if(m) m.focus({preventScroll:true}); }
  else if(d.timer){ toggleTimer(+d.timer); }

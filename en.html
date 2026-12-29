@@ -1,0 +1,1872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cuke: a plan for the day after</title>
+<meta name="claude:search" content="A helper toy for the morning after a party. Three sliders, a short plan and small steps from pickled to fresh.">
+<meta name="description" content="Three sliders, a short plan for the day and a path from pickled to fresh. 18+">
+<meta property="og:title" content="Cuke: from pickled to fresh">
+<meta property="og:description" content="How was last night? Let’s make a plan for today. 18+">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest-en.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Cuke">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#e9f3df" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11201a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%92%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<style>
+:root{--calm-glass:rgba(227,240,248,.45);--calm-edge:rgba(108,159,196,.45);--calm-bg:#e3f0f8;--calm-line:#6c9fc4;--calm-fg:#1b4a69;--bg:#f4f4e4;--sky:linear-gradient(180deg,#e9f3df 0%,#f6f3e2 50%,#fdeeda 100%);--card:#fff;--fg:#1e2b1d;--mute:#53624e;--line:#d8e0cc;--accent:#2f7436;--on-accent:#fff;--sun:#ffb257;--on-sun:#33210c;--soft:#e4efd8;--warn:#6f4108;--warn-bg:#ffefc4;--head:'Unbounded',system-ui,sans-serif;--body:'Onest',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--calm-glass:rgba(27,53,68,.45);--calm-edge:rgba(108,159,196,.45);--calm-bg:#1b3544;--calm-line:#6c9fc4;--calm-fg:#cbe7f8;--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}}
+:root[data-theme="dark"]{--calm-glass:rgba(27,53,68,.45);--calm-edge:rgba(108,159,196,.45);--calm-bg:#1b3544;--calm-line:#6c9fc4;--calm-fg:#cbe7f8;--bg:#11201a;--sky:linear-gradient(180deg,#11201a 0%,#172a20 55%,#2a261a 100%);--card:#1c2f25;--fg:#eef6e8;--mute:#b4c6ad;--line:#35503f;--accent:#a5dc8c;--on-accent:#112211;--sun:#ffc27a;--on-sun:#33210c;--soft:#27402f;--warn:#ffdca0;--warn-bg:#43330f;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color:var(--fg);font:16px/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--sky)}
+main{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
+h1{font:600 22px/1.3 var(--head);margin:0;text-wrap:balance}
+h2{font:500 15px/1.45 var(--head);margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.center{text-align:center}
+.small{font-size:13px;line-height:1.6;color:var(--mute)}
+.card{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.sents{display:flex;flex-direction:column;gap:12px}
+button,.btn{font:500 15px/1.25 var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:48px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+button.sun{background:var(--sun);border-color:var(--sun);color:var(--on-sun);font-weight:600}
+button.link{background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.col{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px}
+.row>*{flex:1 1 0;min-width:0}
+.row.actions,.actions.solo{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:2}
+#app .row.actions{gap:6px}
+#app .row.actions button{min-height:46px}
+#app .row.actions .worry{min-height:44px;padding:8px 16px;box-shadow:none}
+.actions button{box-shadow:0 6px 18px rgba(20,40,20,.16)}
+.cuke{display:block;margin:0 auto;width:132px;height:154px;overflow:visible}
+.cuke.sm{width:52px;height:61px;margin:0;flex:none}
+.cuke.lg{width:180px;height:210px}
+.slider{display:flex;flex-direction:column;gap:2px}
+.slider+.slider{border-top:1px solid var(--line);padding-top:12px}
+.rev input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ee8f5a,#f3d26b,#b5dc7a)}
+.rev input[type=range]::-moz-range-track{background:linear-gradient(90deg,#ee8f5a,#f3d26b,#b5dc7a)}
+.lead{font-size:14px;color:var(--accent);font-weight:500}
+.tip,.verdict{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}
+.val{font:600 18px/1.35 var(--head);color:var(--accent);text-wrap:balance}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,#b5dc7a,#f3d26b,#ee8f5a)}
+input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,#b5dc7a,#f3d26b,#ee8f5a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--accent)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.top{display:flex;gap:12px;align-items:center}
+.grow{flex:1;min-width:0}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#d9c85a,#63b552);transition:width .5s}
+.tag{align-self:flex-start;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fuel{display:flex;flex-wrap:wrap;gap:8px}
+.fuel:empty{display:none}
+.fuel .nudge{flex-basis:100%}
+.fuel button{flex:1 1 130px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-height:52px}
+.fuel span{font-size:12px;font-weight:400;color:var(--mute)}
+.nudge{grid-column:1/-1;background:var(--soft);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+.hack{border-top:1px solid var(--line);padding-top:12px}
+.hack h2{font-size:15px}
+.hack ul{font-size:14px;margin-top:6px}
+.sober{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--mute);font-size:12px;line-height:1.5}
+.sober b{font:600 13px/1.5 var(--head);color:var(--accent)}
+.sober .two{display:flex;flex-wrap:wrap;justify-content:center;column-gap:16px}
+.sober button.link{min-height:44px;padding:4px;font-size:12px;font-weight:400}
+#party.sheet{background:var(--bg)}
+#party.sheet h2{font-size:21px}
+#party.sheet .card{text-align:left}
+#party.sheet h3{font:600 17px/1.3 var(--head);margin:12px 0 4px}
+#app .worry{width:100%;flex:1 0 100%;min-height:50px;padding:10px 16px;border:1.5px solid var(--calm-edge);border-radius:16px;background:var(--calm-glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--calm-fg);box-shadow:none;font:500 17px/1.3 var(--head);cursor:pointer}
+#app .row.actions{flex-wrap:wrap}
+.drink{background:var(--calm-bg);color:var(--calm-fg);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.65}
+.hero{display:flex;align-items:center;justify-content:center;gap:14px}
+#face svg{display:block;width:124px;height:auto}
+#app .card.sliders{padding:14px 20px;gap:8px}
+#app .card.sliders .slider+.slider{padding-top:8px}
+#app .card.sliders input[type=range]{height:34px}
+#app .card.sliders h2{font-size:16px}
+details.card{display:block;padding:12px 16px}
+details.card summary{min-height:24px}
+details.card h2{margin:8px 0}
+#remind{position:fixed;z-index:5;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));max-width:416px;margin:0 auto;background:var(--card);border:2px solid var(--calm-line);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(20,40,20,.22);display:flex;flex-direction:column;gap:10px}
+#remind p{font-size:15px;line-height:1.5}
+#remind button{flex:1;min-height:44px}
+#party:not(.sheet) .add button{border-style:solid;background:var(--accent);color:var(--on-accent)}
+#party:not(.sheet) .add button span{color:var(--on-accent)}
+#party .drink{text-align:left}
+#party .inner>.drink.fluid{padding:20px;border-radius:18px;display:flex;flex-direction:column;gap:12px}
+#party .fluid h3{margin:0;font:600 17px/1.3 var(--head)}
+#party .inner>.drink.fluid p{font-size:16px;line-height:1.65;margin:0;color:var(--fg);text-wrap:pretty}
+#party .fluid .sents{display:flex;flex-direction:column;gap:12px}
+#party .fluid button,#party .fluid .btn{min-height:48px;padding:8px 10px;box-shadow:none;font-size:15px}
+#party .fluid .friend{background:var(--card);border:1.5px solid var(--calm-line);color:var(--calm-fg);font-weight:600}
+#party .fluid .pair{display:flex;gap:8px}
+#party .fluid .pair>*{flex:1;background:var(--card)}
+#party .inner>.drink p{font-size:14px;line-height:1.65}
+#party .ground{text-align:left}
+#party .inner .ground p{font-size:15px;line-height:1.65;text-wrap:pretty}
+#party .ground a{display:inline-block;padding:8px 0 2px;font-weight:600;color:inherit}
+/* ползунок «сейчас» */
+.now{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px 16px 4px}
+.card .now{padding:0;background:none}
+.now p{font-size:13px;line-height:1.5;color:var(--mute)}
+.now b{color:var(--accent);font-weight:600}
+.now input[type=range]{display:block;height:30px}
+.now input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px}
+.now input[type=range]::-moz-range-track{height:8px;border-radius:4px}
+.now input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-9px}
+.now input[type=range]::-moz-range-thumb{width:20px;height:20px}
+.cuke.side{width:132px;height:154px;margin:0;flex:none}
+.now.stage{padding:10px 14px 6px 6px;gap:12px}
+.now .top{display:block;margin-bottom:10px}
+.now .top .bar{margin-top:4px}
+.now .top p{font-variant-numeric:tabular-nums}
+@media (max-width:359px){.cuke.side{width:108px;height:126px}.now.stage{gap:8px;padding-right:10px}#face svg{width:96px}}
+#nowbad{text-align:center}
+#nowbad .link{color:var(--warn);font-weight:600}
+/* картинки-объяснения */
+.flow{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin:4px 0 14px}
+.flow figure{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.35;overflow-wrap:break-word}
+.flow svg{width:100%;max-width:66px;height:auto}
+.flow>i{font-style:normal;color:var(--mute);margin-top:18px}
+.flowcap{font-size:13px;font-weight:600;color:var(--mute);text-align:center}
+.hero h1{font-size:25px}
+#app .card.sliders .slider{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px}
+#app .card.sliders .slider h2{font:500 14px/1.4 var(--body);color:var(--mute)}
+#app .card.sliders .slider .val{text-align:right}
+#app .card.sliders .slider input{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles a{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:16px 6px;color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;text-align:center}
+.tiles svg{width:64px;height:64px}
+.sip{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--calm-bg);color:var(--calm-fg);border-radius:14px;padding:10px 14px}
+.sip svg{width:40px;height:40px;flex:none}
+.hack details{margin:0}
+.srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.srcs button{flex-direction:column;gap:8px;padding:12px 4px;font-size:14px}
+.srcs svg{width:56px;height:56px}
+.srcs button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+button.link.inline{min-height:44px;padding:0 6px;font-size:13px}
+.was{display:flex;align-items:center;justify-content:center;gap:12px}
+.was figure{margin:0;display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0;justify-content:center}
+.was figcaption{display:flex;flex-direction:column;font-size:13px;line-height:1.35}
+.was .cuke.sm{width:64px;height:75px}
+@media (max-width:359px){.was .cuke.sm{width:48px;height:56px}}
+.was>i{font-style:normal;color:var(--mute)}
+/* поздравляшка: жидкости начинаются ниже первого экрана */
+#party .inner>.first{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:calc(100vh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#party .first>p:not(.small){font-size:18px;line-height:1.55;text-wrap:balance}
+@media (max-height:740px){#party .inner>.first{gap:8px}}
+/* «Тревожусь» по шагам */
+#party.sheet .calm>p{text-align:center}
+#party button.panic{min-height:52px;border:1.5px solid #e0735a;background:rgba(244,139,106,.16);color:var(--fg);font-weight:600;font-size:17px}
+svg.feet{display:block;width:100%;max-width:240px;height:auto;margin:0 auto}
+.rip{transform-origin:center;transform-box:fill-box;animation:rip 3s ease-out infinite;opacity:0}
+.rip.two{animation-delay:1.5s}
+@keyframes rip{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.15);opacity:0}}
+.breath{height:200px;display:flex;align-items:center;justify-content:center}
+.breath i{display:block;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,var(--calm-bg),#6c9fc4);border:3px solid var(--calm-line)}
+.things{display:flex;justify-content:center;gap:14px}
+#party .things button{width:74px;height:74px;border-radius:50%;font-size:22px;border:2px dashed var(--calm-line)}
+#party .things button[aria-pressed="true"]{border-style:solid;background:var(--accent);border-color:var(--accent);color:var(--on-accent);animation:pop .4s}
+.box{position:relative;width:100%;max-width:250px;margin:0 auto}
+.box svg{display:block;width:100%;height:auto}
+.box .side text{font:500 15px var(--body);fill:var(--mute);text-anchor:middle}
+#bcuke{position:absolute;inset:26% 30%;display:flex;align-items:center;justify-content:center}
+#bcuke svg{width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.rip{animation:none;opacity:.5}}
+@media (max-height:600px){.hero .small{display:none}#app .rule{padding:8px 12px}#app .card.sliders{padding:10px 16px}}
+#app .add button,#party .add button{display:block;width:100%;min-height:58px;padding:9px 14px;border:1.5px dashed var(--accent);border-radius:16px;background:var(--soft);color:var(--accent);box-shadow:none;font:600 15px/1.35 var(--body);text-align:center;cursor:pointer}
+.add button b,.add button span{display:block}
+.add button span{font-weight:400;font-size:14px;color:var(--fg)}
+.add .how{margin-top:8px;text-align:left}
+#app button.copy,#party button.copy{display:block;width:100%;min-height:48px;margin-top:8px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:14px;background:transparent;color:var(--accent);box-shadow:none;font:600 15px/1.35 var(--body);cursor:pointer}
+textarea.manual{width:100%;min-height:90px;margin-top:8px;font:12px/1.4 var(--body)}
+.add .how h3{font:600 17px/1.3 var(--head);margin:12px 0 4px}
+.add .how p{font-size:15px;line-height:1.65}
+.add .how ol{padding-left:20px;font-size:15px;line-height:1.65}
+#party .cpic{display:block;width:100%;max-width:150px;height:auto;margin:0 auto}
+#party .calm .card p{font-size:16px;line-height:1.65}
+#party .calm .card p.big{font-size:clamp(16.5px,4.6vw,19px);color:var(--accent);text-align:center}
+.out{display:flex;gap:4px;border-top:1px solid var(--line);padding-top:4px}
+.out>*{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:44px;padding:4px 2px;background:transparent;border:0;color:var(--mute);font:400 12px/1.3 var(--body);text-decoration:none;box-shadow:none}
+.out b{font-weight:600}
+.out span{font-size:11px;font-weight:400}
+.ask{display:inline-block;padding:10px 8px;font-size:14px}
+.rule{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;text-align:center}
+details ol{padding-left:20px;margin:6px 0 12px;font-size:14px}
+details h2{font-size:15px;margin-top:12px}
+.nav{gap:4px;justify-content:space-between}
+.nav>*{flex:0 1 auto;white-space:nowrap;padding-left:2px;padding-right:2px}
+.picks{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.picks a{display:inline-block;padding:4px 0;font-weight:600}
+.chips.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips button{font-size:12px;padding:8px 2px;min-height:44px;background:transparent}
+.chips button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.big{font:500 19px/1.5 var(--head);text-wrap:balance}
+details summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:32px}
+details[open] summary{margin-bottom:8px}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:16px;padding:14px 16px;font-size:14px}
+#party{position:fixed;inset:0;z-index:10;overflow-y:auto;display:flex;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:var(--sky),var(--bg)}
+#party .inner{margin:auto;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;text-align:center;position:relative}
+#party h2{font:600 clamp(21px,7vw,28px)/1.25 var(--head);color:var(--accent);text-wrap:balance}
+#party button.sun{min-height:54px;font-size:17px;margin-top:8px}
+#party.tone1{background:radial-gradient(circle at 50% 28%,rgba(255,178,87,.38),transparent 62%),var(--bg)}
+#party.tone2{background:radial-gradient(circle at 50% 28%,rgba(99,181,82,.36),transparent 62%),var(--bg)}
+#party.tone3{background:radial-gradient(circle at 50% 28%,rgba(244,139,106,.34),transparent 62%),var(--bg)}
+#party.tone0{background:radial-gradient(circle at 50% 28%,rgba(243,210,107,.46),transparent 62%),var(--bg)}
+#party .inner>*{flex:none}
+@media (max-height:740px){#party .inner{gap:8px}#party .pop svg{width:96px;height:auto}}
+@media (max-height:600px){#party .pop svg{width:64px}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;animation:fall linear both}
+@keyframes fall{to{transform:translate3d(24px,105vh,0) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+.timer{display:flex;align-items:center;gap:12px}
+.timer b{font:600 26px var(--head);font-variant-numeric:tabular-nums;min-width:96px}
+.timer button{flex:1}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.sos{font:600 44px/1.1 var(--head);text-align:center}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.75) rotate(-10deg)}}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-height:700px){.cuke{width:92px;height:108px}.cuke.sm{width:44px;height:51px}.cuke.lg{width:150px;height:175px}.card{padding:16px}main{gap:12px}}
+.lang{display:flex;justify-content:center;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--mute)}
+.lang button{width:auto;min-height:44px;margin:0;padding:4px 8px;font-size:13px}
+#langpick{display:none}
+@media (max-width:359px){html[lang=en] .hero h1{font-size:21px}html[lang=en] #app .card.sliders .val{font-size:15px}}
+html.pick main{display:none}
+html.pick #langpick{display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:360px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:24px 16px;text-align:center}
+#langpick .big-cuke{font-size:72px;line-height:1.2;margin:0}
+#langpick p{margin:0 0 12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript><p style="padding:24px">Please turn on JavaScript to build your plan.</p></noscript>
+
+<script>
+var LANG='en'; /* английская страница en.html собирается из этой: node i18n/build.js */
+/* Настройки, которые меняются без правки остального кода */
+var CFG={
+ insta:'azarenokk',   /* ник в Instagram без @ */
+ metrika:116061850,   /* номер счётчика Яндекс Метрики; 0 значит выключена */
+ lucky:'https://evgeniyazarenok.github.io/protokolist/'
+};
+
+/* ───── КОНТЕНТ ───── */
+var DRINK=[
+ ["A couple of glasses","Head is mostly in place."],
+ ["A long evening","Been fresher."],
+ ["A big night","The body begs for mercy."],
+ ["Total wipeout","Everything in small doses today."],
+ ["What happened?!","First, a check that all is well."]
+];
+var MODE=[
+ ["Seal","Lying down, surviving gently."],
+ ["Kitten","Softly, no heroics."],
+ ["Trooper","Getting back in shape."],
+ ["Beast","Taking all the day has to give, safely."]
+];
+/* Шаги. from: с какой «вчерашней» отметки шаг попадает в план.
+   v: четыре варианта по режимам [название, что сделать, минуты таймера]. */
+var STEPS=[
+ {id:'wake',from:2,tag:"Start",name:"Wake up",
+  v:[
+   ["Staying in bed","Roll onto your side and take a calm look around. No feeds or chats yet."],
+   ["Soft lift-off","Sit up on the bed for a minute. Then stand up slowly."],
+   ["Curtains open","Get up and let in some light and fresh air."],
+   ["On the count of five","Count to five, stand up and make the bed right away."]
+  ]},
+ {id:'water',from:1,tag:"Water",name:"Drink some water",
+  note:"A “hair of the dog” only delays the bill. None today.",
+  v:[
+   ["A glass by the bed","Drink a glass of water in small sips, no gulping. Got an isotonic or pickle brine? A couple of sips help too."],
+   ["Something salty","Drink some water, then warm broth or a few sips of pickle brine. With high blood pressure or bad kidneys, skip the salt."],
+   ["Isotonic","Open an isotonic or mix electrolytes as the pack says, and sip slowly."],
+   ["Bottle in sight","Keep a bottle of water nearby for half the day and take a couple of sips after each step. Alternate with an isotonic if you like."]
+  ]},
+ {id:'fresh',from:2,tag:"Freshness",name:"Wash off yesterday",
+  note:"No sauna, steam room or ice water: after alcohol they strain the heart and blood vessels.",
+  v:[
+   ["Splash your face","Wash with cool water and brush your teeth."],
+   ["Warm shower","Stand under a warm shower. If you feel dizzy, put it off or sit down."],
+   ["Cool finish","Take a warm shower and turn it cool at the end, nothing extreme."],
+   ["The full works","Shower, teeth and clean clothes you could open the door in."]
+  ]},
+ {id:'food',from:1,tag:"Fuel",name:"Eat",
+  v:[
+   ["Whatever goes down","A banana, toast or a few crackers. In small bites."],
+   ["A bowl of soup","Have warm soup or broth with bread."],
+   ["A real breakfast","Eggs, toast and something fresh. Go easy on greasy stuff."],
+   ["Head chef","Cook yourself a soup and eat at the table, phone away. Recipe below."]
+  ]},
+ {id:'move',from:1,tag:"Body",name:"Move a little",
+  note:"Workouts and weights take the day off.",
+  v:[
+   ["Stretch in bed","Stretch your whole body, circle your feet and hands.",1],
+   ["By the window","Open the window, stand there and gently loosen your neck and shoulders.",3],
+   ["A walk","Go out for an easy 15-minute walk and take water with you.",15],
+   ["A long walk","Walk for half an hour at a comfy pace. If you feel worse, turn back home.",30]
+  ]},
+ {id:'mind',from:3,tag:"Head",name:"Calm the jitters",
+  v:[
+   ["A long exhale","Breathe in through your nose for four. Out for six. Keep going for two minutes.",2],
+   ["Chats can wait","Don’t reread last night’s chats or delete anything in a rush. Put the phone away for half an hour.",30],
+   ["Put it on paper","Write down everything spinning in your head and mark it “today” or “later”.",5],
+   ["A kind word","Send something nice to one person from last night: “Thanks for the evening”."]
+  ]},
+ {id:'deed',from:1,tag:"Task",name:"One thing for today",
+  v:[
+   ["Official rest","Today’s job: pick a film and rest, guilt-free."],
+   ["Two minutes","Do one tiny two-minute thing: wash a mug or unpack a bag.",2],
+   ["Ten minutes","Pick one small piece of a task and do only that.",10],
+   ["Focus","Put the phone away and stick to one task for 25 minutes. Big decisions and emails to the boss can wait till tomorrow.",25]
+  ]},
+ {id:'night',from:1,tag:"Finish",name:"End the day nicely",
+  v:[
+   ["Early night","Go to bed whenever you feel like it. Put water by the bed."],
+   ["Quiet evening","A light dinner, warm tea and no alcohol at all."],
+   ["Bedtime by the clock","Pick a bedtime and put screens away half an hour before."],
+   ["A gift to yourself","Lay out tomorrow’s clothes and jot down three things. Go to bed in time for at least 7 hours of sleep."]
+  ]}
+];
+/* Своё «почему» на каждый вариант, по порядку режимов */
+var WHY={
+ "wake": [
+  "Five minutes lying still helps you work out how you feel. Other people’s parties in your feed can wait.",
+  "Jumping up fast can make things go dark. A minute sitting helps prevent that.",
+  "Daylight is a soft and reliable alarm. Your body gets that it’s morning.",
+  "Counting makes it harder to bargain for more lying down. And a made bed is a shame to climb back into."
+ ],
+ "water": [
+  "You lost water overnight. Small sips are easier on the stomach than a gulped glass.",
+  "A stomach often takes warm and salty better than cold water. Science still argues about pickle brine; grandmas settled it long ago.",
+  "Salts in the right mix. No magic, but nothing to invent yourself.",
+  "What’s in front of your eyes gets drunk. A bottle on the table reminds you better than any intention."
+ ],
+ "fresh": [
+  "Cool water and mint toothpaste: the simplest way to feel fresher.",
+  "Warm water relaxes your neck and shoulders. It takes the party smell with it.",
+  "A little cool at the end wakes you up. No ice water though: your vessels have enough to deal with.",
+  "Clean clothes change your mood faster than you’d think."
+ ],
+ "food": [
+  "When queasy, a little beats nothing. Bananas have potassium and need no cooking.",
+  "Soup brings water, salt and warmth in one go. And hardly any chewing.",
+  "Eggs and toast fill you up, something fresh cheers you up. Your stomach may not love grease today.",
+  "While your hands are busy cooking, your head rests from last night. And you get fed at the end."
+ ],
+ "move": [
+  "Your body went stiff overnight. A couple of stretches and it gets easier.",
+  "Fresh air freshens both the room and your head. And you don’t have to go anywhere.",
+  "Outdoors there are things to look at, so your head switches over by itself.",
+  "Walking won’t clear alcohol any faster, but it will lift your mood."
+ ],
+ "mind": [
+  "A long exhale calms you: it tells the body all is well.",
+  "Right now any “ok” can read like a disaster. In half an hour it all looks calmer.",
+  "In your head, thoughts seem huge. On paper they’re just lines.",
+  "“Thank you” instead of “sorry for everything”: easier on you, nicer for them."
+ ],
+ "deed": [
+  "Planned rest doesn’t mean a wasted day. You chose it, and that’s fine.",
+  "A clean mug is a small thing, but the “I can” feeling is real.",
+  "Starting is harder than continuing. And ten minutes is easy to agree to.",
+  "One timer, one task, no extra tabs. Today that’s a record."
+ ],
+ "night": [
+  "Sleep after drinking is shallow, so there’s catching up to do. Early to bed, early to cuke.",
+  "An evening “just a little one” only moves all this to tomorrow. Tea won’t.",
+  "The screen always has one more video. A time picked in advance helps you stop.",
+  "You’ll wake up and it’s all ready. It’s nice to be looked after."
+ ]
+};
+/* Вступление зависит от вчерашнего: лёгкий, средний, тяжёлый вечер */
+var LEAD={
+ "wake": [
+  "Easy case: eyes open almost right away.",
+  "Last night was fun, so we get up without sudden moves.",
+  "After a night like that, just waking up is a win."
+ ],
+ "water": [
+  "Even a couple of glasses leave you thirsty.",
+  "You’re running low on water, time to top up.",
+  "It’s a desert in there. Golden rule: little and often."
+ ],
+ "fresh": [
+  "Freshen up like it never happened.",
+  "The evening was a success, now time to freshen up.",
+  "No heroics here: if you’re wobbly, sit down or skip it."
+ ],
+ "food": [
+  "A normal breakfast is well within reach.",
+  "Appetite may be fussy, so we start small.",
+  "Your stomach is offended. We make peace one bite at a time."
+ ],
+ "move": [
+  "You’re nearly back, a stroll is on the cards.",
+  "No records: we move only for the fun of it.",
+  "Making it to the window counts today."
+ ],
+ "mind": [
+  "If it all hits at once, we’ll sort it out.",
+  "“What exactly did I say?” We’ll sort it out calmly.",
+  "Cringing and anxious? Everything is louder in the morning. It passes."
+ ],
+ "deed": [
+  "The day is still mostly here, room for something nice.",
+  "One thing done and your conscience is clear.",
+  "The bar is low today, and that’s only fair."
+ ],
+ "night": [
+  "The evening is yours, and sleep won’t hurt anyway.",
+  "Tonight we go to bed without heroics.",
+  "Your best helper is waiting: the pillow."
+ ]
+};
+/* Подсказка своя на каждый шаг, вариант и самочувствие: [плохо, бодро] × 4 режима */
+var TIP={
+ "wake": [
+  [
+   "Spinning and buzzing? Lie a bit longer with your eyes closed.",
+   "Dizzy? Sit a while longer, there’s no rush.",
+   "Legs like jelly? Sit first, the curtains can wait a minute.",
+   "Swaying? Sit back down: “Soft lift-off” is a win too."
+  ],
+  [
+   "Even the fresh ones want a lie-in sometimes. Go ahead.",
+   "Feeling up to it? Open the window right away.",
+   "A great moment for a favourite song.",
+   "Full of charge? Fluffing the pillow counts too."
+  ]
+ ],
+ "water": [
+  [
+   "Queasy? Sip, pause, sip.",
+   "Broth not going down? A couple of spoons will do.",
+   "Sweet stuff not appealing? Take the isotonic bit by bit.",
+   "No need to chase litres: a sip at a time, but often."
+  ],
+  [
+   "Even when you feel fresh, you still need water.",
+   "Got an appetite? A crouton goes well with broth.",
+   "Feeling fresh is great. Fluids help keep it that way.",
+   "A nice bottle makes water more interesting."
+  ]
+ ],
+ "fresh": [
+  [
+   "Hard to stand? Washing up sitting down counts.",
+   "Dizzy in the shower? Turn it off and sit down.",
+   "Shivery? Then skip the cool, warm only.",
+   "Full works not happening? Teeth and a clean T-shirt are enough."
+  ],
+  [
+   "Quick and fresh, about one chorus long.",
+   "Put on your favourite song.",
+   "The fragrant shower gel is just right today.",
+   "Dressing up for no reason is allowed."
+  ]
+ ],
+ "food": [
+  [
+   "Nothing going down? A few crackers is a good start.",
+   "Smells turning your stomach? Let it cool a bit and use a small spoon.",
+   "Half a portion is a win.",
+   "Too hard to stand at the stove? There’s a simpler option."
+  ],
+  [
+   "Appetite’s back: great sign.",
+   "Tasty? Things are looking up.",
+   "Set the table nicely, even just for you.",
+   "Got the energy: cook extra for the evening."
+  ]
+ ],
+ "rest": [
+  [
+   "Really rough? Lie on your side and keep water close.",
+   "No strength to talk? A voice message counts.",
+   "Head buzzing? Keep the debrief short and quiet.",
+   "No energy for guests? Tea can easily move to tomorrow."
+  ],
+  [
+   "Feeling fresh? Then just lie there for pleasure.",
+   "Got the energy? Make it a video call.",
+   "Collect the best jokes of the evening while you’re at it.",
+   "A board game or a film makes tea even cosier."
+  ]
+ ],
+ "move": [
+  [
+   "No strength? Wiggling arms and legs is enough.",
+   "Dizzy by the window? Sit next to it, the air will find you.",
+   "Wobbly? Skip outdoors, an open window will do.",
+   "Not far today. To the corner and back is plenty."
+  ],
+  [
+   "Warmed up? You can stretch sitting down too.",
+   "Going well? Wave to the neighbours.",
+   "Got spark: invite someone along.",
+   "Pop in a podcast and walk somewhere pretty."
+  ]
+ ],
+ "mind": [
+  [
+   "When the body feels bad, thoughts turn darker.",
+   "Itching to reread it all? Leave the phone in another room.",
+   "Letters dancing? Three words on a scrap are enough.",
+   "Hard to write? A heart emoji will do."
+  ],
+  [
+   "Clear head? The exhale will lock that feeling in.",
+   "Calm already? A pause is still pleasant.",
+   "Clear head: a good time to sort your thoughts.",
+   "In a good mood? Nice to share it."
+  ]
+ ],
+ "deed": [
+  [
+   "Rest counts as the task today.",
+   "Even that’s too much? Binning one wrapper is a task too.",
+   "Stopping after five minutes is fine.",
+   "Head not working? “Two minutes” is plenty."
+  ],
+  [
+   "You’ve got energy, and resting is still allowed.",
+   "On a roll? Grab a second tiny thing.",
+   "Flowing? Ten more minutes if you like.",
+   "Energy’s there, but big decisions are better tomorrow."
+  ]
+ ],
+ "night": [
+  [
+   "If by evening you feel worse, not better, contact a doctor.",
+   "Worse than this morning? That’s a reason to call a doctor.",
+   "The schedule can wait. If it’s getting worse, you need a doctor.",
+   "No energy to get ready? Straight to sleep, and if it gets worse, call a doctor."
+  ],
+  [
+   "Even the fresh ones benefit from an early night.",
+   "Share a quiet evening with someone of your own.",
+   "Feeling fresh is deceptive, the pillow is still waiting.",
+   "A great ending for a comeback like this."
+  ]
+ ],
+ "again": [
+  [
+   "Still queasy? A couple of spoons counts.",
+   "Broth on its own works too.",
+   "Feeling heavy? Fried food can wait.",
+   "No energy for dinner? A sandwich is dinner too."
+  ],
+  [
+   "Pick your very favourite.",
+   "Appetite back? A bigger portion is fine, just no marathon.",
+   "Crunchy veg will perk you up even more.",
+   "Light a candle: you’ve earned it."
+  ]
+ ]
+};
+var FEEL=[
+ ["Flat out","Moving in the tiniest steps."],
+ ["Queasy, achy","Being gentle with head and stomach."],
+ ["So-so","Right in the middle."],
+ ["Bearable","Life is possible."],
+ ["Surprisingly fresh","Looks like you got away with it."]
+];
+/* Еда: дома ли она, неизвестно, поэтому три источника. «Дома» берёт варианты из STEPS и WHY */
+/* пауза на пострадать и позвонить */
+STEPS.splice(STEPS.map(function(x){return x.id}).indexOf('food')+1,0,{"id": "rest", "from": 1, "tag": "Official break", "name": "Lie down and suffer", "v": [["Suffer in silence", "Get comfy, tuck yourself in and honestly suffer for ten minutes.", 10], ["Call a friend", "Ring a friend without getting up and complain to your heart’s content."], ["Debrief last night", "Call a friend and remember the evening together. Only the funny and kind bits."], ["Invite over for tea", "Invite a friend for tea and something tasty. The bubbly takes the day off."]]});
+WHY.rest=["Guilt-free rest is part of recovery too.", "With someone to feel sorry for you, the morning seems less harsh.", "Remembering together is more fun, and the awkward bits turn out less scary.", "Your own person and hot tea: the day warms up at once."];
+LEAD.rest=["You can suffer after a light evening too, for atmosphere.", "Middle of the day, the perfect time to collapse dramatically.", "After a night like that, you have every right."];
+var FOOD={
+ "delivery": {
+  "name": "Delivery",
+  "v": [
+   [
+    "Order from bed",
+    "Order broth or a simple soup and bananas. Get up only to meet the courier."
+   ],
+   [
+    "Ready and warm",
+    "Order soup and something gentle: rice, potatoes or an omelette. Eat slowly."
+   ],
+   [
+    "Breakfast kit",
+    "Order eggs, bread, fruit and water. Put breakfast together yourself."
+   ],
+   [
+    "Lunch with leftovers",
+    "Order groceries and cook enough soup for tomorrow too. Recipe below."
+   ]
+  ],
+  "why": [
+   "No getting dressed, no aisles. All energy goes to eating.",
+   "Hot food with no stove and no dishes. Happy stomach, free hands.",
+   "Making your own breakfast is nice and really not hard.",
+   "There’s soup left for tomorrow. Tomorrow you will thank yourself."
+  ]
+ },
+ "store": {
+  "name": "Shop",
+  "v": [
+   [
+    "A one-minute sortie",
+    "Walk to the nearest shop for water and a banana. Pyjamas hide nicely under a puffer jacket."
+   ],
+   [
+    "A short trip",
+    "Walk to the nearest shop for yoghurt, bread and water. Nothing to cook."
+   ],
+   [
+    "Ready-made run",
+    "Walk to the nearest shop for water, bananas and a ready cream soup. Just heat it at home."
+   ],
+   [
+    "The big expedition",
+    "Walk to the shop for five ingredients and cook the soup yourself. Recipe below."
+   ]
+  ],
+  "why": [
+   "A few steps in fresh air, and the day’s food has begun.",
+   "Everything is ready to eat, the stove can rest.",
+   "Air, a walk and food at once. Three things in one outing.",
+   "With a list you won’t come home with just crisps. Walking past the drinks aisle gets easier too."
+  ]
+ }
+};
+FOOD.delivery.hack=[["Ask the courier to leave it at the door: no need to dress up.", "Check the address and buzzer now, so nobody has to ring twice."], ["Move the food from the box onto a plate: it looks tastier.", "Hot sauce on the side, or none at all."], ["Add water and fruit for the evening to the basket while you’re there.", "Save a good order to favourites: handy on a lazy day."], ["Pick the earliest slot while the urge to cook lasts.", "Cool the extra soup and put it in the fridge."]];
+FOOD.store.hack=[["Keys and phone in one pocket: less fuss.", "Sunglasses hide a sleepy face better than any cream."], ["Bring a bag so you’re not juggling everything.", "Take gloves: a cold bottle in a bare hand is a bit too bracing."], ["Cream soup in a soft pack is easy to carry and quick to heat.", "Check the date: only the freshest today."], ["Write the list at home, then just follow it at the shelves.", "Heavy things go in a backpack: easier walk home."]];
+var SRC=[['home',"Food at home"],['delivery',"Delivery"],['store',"Shop"]];
+/* Фон на день: подпись, поисковый запрос, почему именно это */
+var BG=[
+ {
+  "title": "Quiet music",
+  "url": "https://open.spotify.com/search/",
+  "list": [
+   [
+    "Chris Isaak, «Wicked Game»",
+    "Chris Isaak Wicked Game",
+    "Slow and lingering. Good for just lying and breathing."
+   ],
+   [
+    "Brian Eno, Music for Airports",
+    "Brian Eno Music for Airports",
+    "Calm ambient with no words. Just what a sore head needs."
+   ],
+   [
+    "Erik Satie, “Gymnopédies”",
+    "Erik Satie Gymnopedies",
+    "Slow piano that isn’t rushing you anywhere."
+   ],
+   [
+    "Khruangbin, Con Todo El Mundo",
+    "Khruangbin Con Todo El Mundo",
+    "Warm guitars, hardly any words. They make you want to stir a little."
+   ]
+  ]
+ },
+ {
+  "title": "A show in the background",
+  "url": "https://www.justwatch.com/us/search?q=",
+  "list": [
+   [
+    "“Friends”",
+    "Friends",
+    "You know the plot: nod off and miss nothing."
+   ],
+   [
+    "“Brooklyn Nine-Nine”",
+    "Brooklyn Nine-Nine",
+    "Short episodes and kind characters. Nothing to worry about here."
+   ],
+   [
+    "“Our Planet”",
+    "Our Planet",
+    "Nature and a calm voice-over. Whales won’t ask about last night."
+   ]
+  ]
+ }
+];
+/* Лайфхаки по шагам, бигмак и напоминания про воду */
+/* лайфхаки: своя пара на каждый вариант, без повторов */
+var HACK={
+ "wake": [
+  [
+   "Phone on “Do not disturb” for the first half hour.",
+   "Pull your socks on under the duvet: getting up is warmer."
+  ],
+  [
+   "Light hurting your eyes? One curtain first, not all of them.",
+   "Keep a warm hoodie close so you don’t freeze while waking up."
+  ],
+  [
+   "A jumper helps while the room airs out.",
+   "Take last night’s glasses to the kitchen: the air clears at once."
+  ],
+  [
+   "A couple of tugs on the duvet: perfection not required today.",
+   "An upbeat song on “five” helps you not change your mind."
+  ]
+ ],
+ "water": [
+  [
+   "A straw makes small sips easy and stops you overdoing it.",
+   "Room-temperature water usually goes down softer than ice cold."
+  ],
+  [
+   "A stock cube works too: add boiling water and let it cool a bit.",
+   "A pretty glass: a small thing, but drinking gets nicer."
+  ],
+  [
+   "Many find the mix easier with cool water.",
+   "Measure powder and water exactly: stronger isn’t better."
+  ],
+  [
+   "Lemon, mint or cucumber: water tastes better and goes down easier. Skip lemon if you have heartburn.",
+   "Mark hours on the bottle and see your progress at a glance."
+  ]
+ ],
+ "fresh": [
+  [
+   "A cool damp towel on the forehead is lovely when your head is heavy.",
+   "Brush your tongue as well as your teeth: noticeably fresher."
+  ],
+  [
+   "Hang the towel on the radiator: extra cosy after a shower.",
+   "Leave the bathroom door ajar so it doesn’t get stuffy."
+  ],
+  [
+   "Mint shower gel wakes you up without ice water.",
+   "Start cooling with hands and feet, not the top of your head."
+  ],
+  [
+   "Lay out clean things first, so you’re not hunting for them in a towel.",
+   "Moisturiser after the shower: your skin will thank you."
+  ]
+ ],
+ "food": [
+  [
+   "Keep a plate next to you and nibble bit by bit.",
+   "Smells bothering you? Cold food smells less."
+  ],
+  [
+   "Queasy? Ginger tea: ginger is known for settling nausea.",
+   "A small plate and seconds later beats a mountain at once."
+  ],
+  [
+   "A microwave mug omelette: one dish for everything.",
+   "Tomato or greens on the side: fresh and pretty."
+  ],
+  [
+   "Chop veg sitting down, in advance: less standing at the stove.",
+   "While the water boils, set yourself a place at the table."
+  ]
+ ],
+ "move": [
+  [
+   "Stretch on the exhale: it’s gentler.",
+   "A pillow under your knees keeps your back happy."
+  ],
+  [
+   "Take a mug of tea with you to the window.",
+   "Look into the distance: your eyes get a break from screens."
+  ],
+  [
+   "Sun on snow is blinding, sunglasses really help.",
+   "Warm socks and a hat: freezing today is extra unfair."
+  ],
+  [
+   "Non-slip soles: in winter that’s the main thing.",
+   "Walk loops near home so you can head back any time."
+  ]
+ ],
+ "mind": [
+  [
+   "Hug the cat, the dog or at least a blanket.",
+   "Hand on your belly: easier to follow your breath."
+  ],
+  [
+   "Leave the phone in another room, out of reach.",
+   "A warm mug in your hands: cosy, and less urge to scroll."
+  ],
+  [
+   "Scribbles are fine: this draft is only for you.",
+   "Fold the page and put it out of sight till tomorrow."
+  ],
+  [
+   "Recall one good moment from the evening and write about it.",
+   "One message is enough, no need for an hour-long chat."
+  ]
+ ],
+ "deed": [
+  [
+   "Put the remote, blanket and water within reach first.",
+   "Work notifications can stay off till tomorrow."
+  ],
+  [
+   "Start with what’s right in front of you.",
+   "A favourite song makes a small chore more fun."
+  ],
+  [
+   "With a timer you don’t have to watch the clock.",
+   "Air the room first: it’s easier to start somewhere fresh."
+  ],
+  [
+   "Clear just the space around you, no spring cleaning.",
+   "Jot stray thoughts on a note and carry on."
+  ]
+ ],
+ "night": [
+  [
+   "Water and charger by the bed: no night-time hunting.",
+   "Set the alarm now so you won’t reach for the phone later."
+  ],
+  [
+   "Air the bedroom and dim the lights an hour before sleep.",
+   "Chamomile or mint tea: warm and caffeine-free."
+  ],
+  [
+   "Charge the phone well away from the pillow.",
+   "A paper book instead of the feed before sleep."
+  ],
+  [
+   "Wash the mugs tonight: a nice sight in the morning.",
+   "Put the smallest of the three things first."
+  ]
+ ],
+ "again": [
+  [
+   "Keep fruit in view: your hand will find it.",
+   "Tip crackers into a bowl: you can see how many you’ve had."
+  ],
+  [
+   "Cucumber, orange, soup: food and water in one.",
+   "A spoon of sour cream or fresh herbs, and yesterday’s soup is new again."
+  ],
+  [
+   "One-pan dinner: less washing up.",
+   "While the grains cook, you can just sit."
+  ],
+  [
+   "Cook extra and tomorrow is sorted.",
+   "Switch on the fairy lights: dinner feels festive without the glasses."
+  ]
+ ]
+};
+HACK.rest=[["Close the curtains so light doesn’t spoil the tragedy.", "Flip the pillow to the cool side: a small joy."], ["Speaker or earbuds: your arm won’t get tired.", "Announce upfront that this is a complaints call."], ["Look through last night’s photos together: half the mysteries solve themselves.", "Don’t forward anyone’s funny shots without asking."], ["Ask them to bring tangerines.", "No tidying up: your people will understand."]];
+var MAC={
+ "why": [
+  "After drinking, blood sugar can swing, and the body wants fast fuel.",
+  "Self-control is still asleep, so salad loses without a fight.",
+  "A burger won’t soak up last night or cure a hangover: greasy food is harder on the stomach today."
+ ],
+ "verdict": [
+  "Save the burger for later: soup, toast or a banana first.",
+  "Fine if you’re not queasy and have no heartburn. One, no double fries.",
+  "One burger is perfectly fine, guilt-free. A second is too many."
+ ]
+};
+var FLUIDS=[
+ "Alcohol turns down the hormone that holds on to water. That’s why you kept running to the loo.",
+ "Sodium and other salts leave along with the water. An isotonic brings both back.",
+ "An isotonic is water, salts and a bit of sugar. The sugar helps them absorb.",
+ "Pickle brine is water and salt, a ready kit from grandma’s kitchen. A couple of sips make you thirsty for more.",
+ "You want brine from salt-fermented cucumbers. Vinegar marinade is something else.",
+ "Brine is very salty, so a couple of sips, not a jar. With high blood pressure or bad kidneys, skip it.",
+ "Salt helps the body keep what you drink. So broth and water make a good team.",
+ "Isotonic and energy drinks are different things. Energy drinks stay on the shelf today.",
+ "Queasy? Small frequent sips go down far better than a gulped glass.",
+ "Warm broth counts too: water, salt and a bit of strength in one cup.",
+ "Shaky? Weak sweet tea or juice may help. Go carefully with sugar if you have diabetes.",
+ "Easy clue: the paler your pee, the better you’re doing on water.",
+ "Coffee doesn’t replace water. A few sips of water first, coffee after."
+];
+STEPS.splice(STEPS.map(function(x){return x.id}).indexOf('night'),0,{
+ "id": "again",
+ "from": 1,
+ "tag": "Fuel, round two",
+ "name": "Eat again",
+ "v": [
+  [
+   "Snack from under the blanket",
+   "Yoghurt, fruit or crackers. Whatever is closest wins."
+  ],
+  [
+   "More soup",
+   "Reheat the soup or make quick porridge."
+  ],
+  [
+   "Simple dinner",
+   "Grains or potatoes, egg or chicken and some veg."
+  ],
+  [
+   "A proper dinner",
+   "Cook something hot with veg and set the table."
+  ]
+ ]
+});
+WHY.again=[
+ "One breakfast is a bit little for a whole day. A small snack will sit well.",
+ "Soup is even easier the second time: just reheat.",
+ "Grains keep you full, so no fridge raids tonight.",
+ "A hot dinner at the table: a nice full stop after the party."
+];
+LEAD.again=[
+ "Round one was ages ago, time to repeat.",
+ "Your body is still mending and asking for fuel.",
+ "After a night like that, one snack is definitely not enough."
+];
+/* Раскрывашки про курение и секс: по ощущениям меняется вывод */
+var EXTRA={
+ "water": {
+  "k": "smoke",
+  "q": "Fancy a smoke?",
+  "text": [
+   "First a glass of water and a five-minute pause. The urge may pass.",
+   "A cigarette won’t lift a hangover.",
+   "In one study, people who smoked more while drinking felt worse the next morning.",
+   "Don’t smoke? Great, skip this one."
+  ],
+  "verdict": [
+   "When queasy, smoke can make it worse.",
+   "Really want one? At least have water first.",
+   "You’re feeling better, a good reason not to spoil it with smoke."
+  ]
+ },
+ "move": {
+  "k": "sex",
+  "q": "Does sex count as a warm-up?",
+  "text": [
+   "If you both want it and you’re both up for it, why not.",
+   "Water nearby, protection too.",
+   "Body not cooperating today? That’s the hangover, not you.",
+   "No points for this one: it isn’t a task."
+  ],
+  "verdict": [
+   "While you feel rough, cuddles and a blanket are better.",
+   "Fine, just no acrobatics.",
+   "You feel up to it. No records needed, though."
+  ]
+ }
+};
+/* Суп для хардкора: показывается на варианте «Зверь» в шаге с едой */
+var SOUP={
+ "need": "Serves three or four: 400 g skinless chicken, 2 potatoes, 1 carrot, 1 onion, a handful of thin noodles. Plus 1.5 litres of water, salt and herbs.",
+ "steps": [
+  "Cover the chicken with cold water, bring to the boil and skim.",
+  "Turn down the heat and simmer for 20 minutes.",
+  "Chop potatoes, carrot and onion and add to the pot for 10 minutes.",
+  "Add the noodles, salt and cook 5–7 minutes more.",
+  "Take the chicken out, shred it and put it back. No pink inside.",
+  "Add herbs, turn off the heat and let it stand a couple of minutes."
+ ],
+ "safe": "While the soup is on the stove, don’t lie down or leave home."
+};
+/* праздник после каждого «Сделано»: заголовок и строчка */
+var PRAISE=[
+ ["Yes! Off to a start","Starting is the hardest part, and you’ve started."],
+ ["Lovely!","You’re looking after yourself, and it shows."],
+ ["Would you look at that!","One more step towards feeling good."],
+ ["Excellent!","Well done for keeping going."],
+ ["Brilliant!","Freshness is up."],
+ ["Great!","Even a small step counts today."],
+ ["Keep it up!","Cuke is happy along with you."],
+ ["Hooray!","Your body will thank you."],
+ ["Wonderful!","This calm pace does you good."],
+ ["Bravo!","You did it, and that’s already good."],
+ ["Going well!","May each step feel easier."],
+ ["Super!","Nice to see how gentle you are with yourself."]
+];
+var FLAGS=["confused or slurred speech, can’t stand up","hard to wake, or passed out","slow or irregular breathing","seizures","cold, pale or bluish skin","vomiting that won’t stop, can’t keep even water down, or blood in it","chest pain, racing or skipping heart","severe shaking, seeing or hearing things that aren’t there"];
+
+/* ───── СОСТОЯНИЕ ───── */
+var KEY='ogurchik-v1';
+function today(){var d=new Date();d.setHours(d.getHours()-5);return d.toDateString()} /* новый день начинается в 5 утра */
+function fresh(){return {day:today(),d:3,f:3,m:2,i:0,pick:{},res:{},started:false,checked:false}}
+var st=fresh();
+var STANDALONE=navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+/* У значка на экране «Домой» на айфоне своя память: прогресс из Safari в неё сам не попадает.
+   Но cookie iOS копирует в значок один раз, при добавлении (17.2 и новее). Поэтому в Safari
+   держим копию прогресса в cookie, а значок при первом запуске забирает её и стирает. */
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function copyCookie(v,age){document.cookie='ogurchik-copy='+v+';path='+location.pathname.replace(/[^\/]*$/,'')+';max-age='+age+';SameSite=Lax'+(location.protocol==='https:'?';Secure':'')}
+function keepCopy(){
+ if(!IOS||STANDALONE||INAPP) return;
+ try{copyCookie(encodeURIComponent(JSON.stringify({s:st,t:since()})),604800)}catch(e){}
+}
+function takeCopy(){
+ if(!STANDALONE) return false;
+ try{
+  var m=document.cookie.match(/(?:^|; )ogurchik-copy=([^;]*)/); if(!m) return false;
+  var got=false;
+  if(!localStorage.getItem(KEY)){
+   var c=JSON.parse(decodeURIComponent(m[1]));
+   if(c.s){localStorage.setItem(KEY,JSON.stringify(c.s));got=true}
+   if(c.t) localStorage.setItem('ogurchik-since',c.t);
+  }
+  copyCookie('',0);
+  return got;
+ }catch(e){return false}
+}
+/* Из браузера внутри Инстаграма прогресс в Safari сам не переедет: кладём его в ссылку, после #. */
+var INAPP=/Instagram/.test(navigator.userAgent), SINCEKEY='ogurchik-since';
+function cleanState(o){ /* из ссылки берём только числа, да/нет и короткие латинские слова */
+ var word=/^[a-z]{1,12}$/, out={};
+ function ok(v){return typeof v==='boolean'||(typeof v==='number'&&isFinite(v)&&v>=0)||(typeof v==='string'&&word.test(v))}
+ Object.keys(o||{}).forEach(function(k){
+  var v=o[k]; if(!/^[a-zA-Z0-9]{1,12}$/.test(k)) return;
+  if(k==='pick'||k==='res'){out[k]={};Object.keys(v||{}).forEach(function(i){if(word.test(i)&&ok(v[i])) out[k][i]=k==='pick'?Math.min(3,Math.floor(+v[i])||0):v[i]})}
+  else if(ok(v)) out[k]=v;
+ });
+ [['d',1,5],['f',1,5],['now',1,5],['m',1,4],['i',0,20]].forEach(function(r){if(r[0] in out) out[r[0]]=Math.min(r[2],Math.max(r[1],Math.floor(+out[r[0]])||r[1]))});
+ ['water','meals','pr','wAt','fAt','t0'].forEach(function(k){if(k in out&&typeof out[k]!=='number') delete out[k]});
+ return out;
+}
+function takeLink(){
+ if(location.hash.indexOf('#p=')!==0) return false;
+ var raw=location.hash.slice(3), got=false;
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ try{
+  var c=JSON.parse(decodeURIComponent(raw)), n=function(x){return Object.keys(x&&x.res||{}).length};
+  if(c.s&&c.s.day===today()){
+   var mine=null; try{mine=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+   var next=cleanState(c.s); next.day=today();
+   /* свой более дальний прогресс старая ссылка не затирает */
+   if(!mine||mine.day!==today()||!mine.started||n(next)>=n(mine)){localStorage.setItem(KEY,JSON.stringify(next));got=true}
+  }
+  if(+c.t>0&&!localStorage.getItem(SINCEKEY)) localStorage.setItem(SINCEKEY,+c.t);
+ }catch(e){}
+ return got;
+}
+function progressLink(){return location.origin+location.pathname+'#p='+encodeURIComponent(JSON.stringify({s:st,t:since()}))}
+function putLink(){try{history.replaceState(null,'',progressLink())}catch(e){}}
+function dropLink(){if(location.hash.indexOf('#p=')===0) try{history.replaceState(null,'',view==='home'?location.pathname+location.search:'#'+view)}catch(e){}}
+var moved=takeCopy();
+if(takeLink()) moved=true;
+try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.day===today())st=Object.assign(fresh(),saved)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){} keepCopy()}
+
+function plan(){return STEPS.filter(function(s){return st.d>=s.from})}
+/* всё доступно всегда; hard только добавляет мягкую подсказку */
+function hard(id,c){return c===3&&(st.f<=2&&['water','mind','night','rest'].indexOf(id)<0||id==='move'&&st.d>=4)}
+function source(){return st.src||(st.m===1||(st.m===4&&st.f<=2)?'delivery':st.m===4?'store':'home')}
+function isStore(id){return id==='food'&&source()==='store'}
+function choice(s){var c=st.pick[s.id];return c===undefined?st.m-1:c}
+function variant(s,c){return s.id==='food'&&source()!=='home'?FOOD[source()].v[c]:s.v[c]}
+function why(s,c){return s.id==='food'&&source()!=='home'?FOOD[source()].why[c]:WHY[s.id][c]}
+function doneCount(){return plan().filter(function(s){return st.res[s.id]==='done'}).length}
+function passed(){return plan().filter(function(s){return st.res[s.id]}).length}
+/* самочувствие сейчас: стартовое, пока на экранах не подвинули ползунок */
+function cur(){return st.now||st.f}
+function ratio(){var p=plan();return p.length?doneCount()/p.length:0}
+/* вид огурца: старт по самочувствию, дальше растёт с каждым шагом */
+function freshness(){var b=[0,.05,.15,.35,.55][cur()-1];return b+(1-b)*ratio()}
+
+/* ───── ОГУРЕЦ ───── */
+function mix(a,b,t){var r='#';for(var i=1;i<6;i+=2){var x=parseInt(a.substr(i,2),16),y=parseInt(b.substr(i,2),16);r+=('0'+Math.round(x+(y-x)*t).toString(16)).slice(-2)}return r}
+/* ощущения дают лицо и цвет, «вчера» следы праздника, режим — вещицу рядом.
+   level: 0 пластом … 4 неожиданно бодро, 5 огурчик (все шаги) */
+function level(){var b=cur()-1;return b+(5-b)*ratio()}
+function cuke(lvl,cls){
+ var e=lvl>=5?5:Math.floor(lvl+.001), t=lvl/5, d=st.d, m=st.m;
+ var body=mix('#a3a06a','#5fbf52',t), dark=mix('#6f6c40','#3a8a37',t), ink='#1c2a14';
+ var tilt=[16,11,7,4,0,0][e];
+ var s='<svg class="cuke '+(cls||'')+'" data-face="'+e+'" data-night="'+d+'" data-mode="'+m+"\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 234\" role=\"img\" aria-label=\"Cuke: "+(e>=5?"completely fresh":FEEL[e][0].toLowerCase())+", mode "+MODE[m-1][0]+'">';
+ s+='<ellipse cx="100" cy="222" rx="54" ry="8" fill="#000" opacity=".12"/><g transform="rotate(-'+tilt+' 100 200)">';
+ s+='<path d="M102 22C143 22 158 58 155 108C153 160 145 214 98 214C52 214 43 166 46 114C49 62 58 22 102 22Z" fill="'+body+'" stroke="'+dark+'" stroke-width="5"/>';
+ s+='<path d="M99 23q-2-14 10-19" fill="none" stroke="'+dark+'" stroke-width="7" stroke-linecap="round"/>';
+ [[69,58],[132,52],[62,100],[141,96],[66,168],[135,160],[84,194],[118,190],[100,42]].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.4" fill="'+dark+'" opacity=".55"/>'});
+ s+='<path d="M64 76q-8 44 0 82" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="'+(t*.45).toFixed(2)+'"/>';
+ var wr=Math.max(0,(1-t*1.3))*[0,.35,.6,.85,1][d-1];
+ s+='<g fill="none" stroke="'+dark+'" stroke-width="3" stroke-linecap="round" opacity="'+wr.toFixed(2)+'"><path d="M58 66q9 6 18 1M128 72q9 5 17-2M57 176q10 4 17-3M122 182q10 3 19-6M88 60q10 5 22 0"/></g>';
+ if(d>=4&&e<4) s+='<g fill="none" stroke="#6a4f7a" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M69 122q11 8 22 0M111 122q11 8 22 0"/></g>';
+ if(e===1) s+='<g fill="#d7e08a" opacity=".8"><circle cx="66" cy="132" r="11"/><circle cx="136" cy="132" r="11"/></g>';
+ s+='<g fill="none" stroke="'+ink+'" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">';
+ s+=[
+  /* пластом: крестики и язык */
+  '<path d="M72 99l16 16M88 99l-16 16M114 99l16 16M130 99l-16 16"/><path d="M82 143h36"/><path d="M96 144v9a9 9 0 0 0 18 0v-9" fill="#f08a86" stroke-width="3.5"/>',
+  /* мутит: спирали и волна */
+  '<path d="M80 107m0 0a3 3 0 0 1 6 0a6 6 0 0 1-12 0a9 9 0 0 1 18 0a12 12 0 0 1-21 8" stroke-width="3.5"/><path d="M122 107m0 0a3 3 0 0 1 6 0a6 6 0 0 1-12 0a9 9 0 0 1 18 0a12 12 0 0 1-21 8" stroke-width="3.5"/><path d="M80 148q7-8 14 0t14 0t14 0"/>',
+  /* так себе: усталые, но добрые глаза и маленькая улыбка */
+  '<circle cx="80" cy="108" r="5.5" fill="'+ink+'" stroke="none"/><circle cx="122" cy="108" r="5.5" fill="'+ink+'" stroke="none"/><path d="M90 143q11 6 22 0"/>',
+  /* терпимо: открытые глаза, лёгкая улыбка */
+  '<circle cx="80" cy="106" r="7" fill="'+ink+'" stroke="none"/><circle cx="122" cy="106" r="7" fill="'+ink+'" stroke="none"/><path d="M86 141q15 11 30 0"/>',
+  /* бодро: блестящие глаза, широкая улыбка */
+  '<circle cx="80" cy="105" r="10" fill="'+ink+'" stroke="none"/><circle cx="122" cy="105" r="10" fill="'+ink+'" stroke="none"/><g fill="#fff" stroke="none"><circle cx="84" cy="101" r="4"/><circle cx="126" cy="101" r="4"/><circle cx="77" cy="109" r="2"/><circle cx="119" cy="109" r="2"/></g><path d="M77 138q24 24 48 0"/>',
+  /* огурчик: довольный прищур и улыбка во весь рот */
+  '<path d="M70 110q10-13 20 0M112 110q10-13 20 0"/><path d="M76 136q25 36 50 0z" fill="#7c2b2b" stroke-width="4"/>'
+ ][e];
+ s+='</g>';
+ if(e>=4) s+='<g fill="#ff8a6b" opacity=".65"><circle cx="64" cy="131" r="9"/><circle cx="138" cy="131" r="9"/></g>';
+ /* следы вчерашнего */
+ var done=e>=5, hat=done?0:[0,0,22,38,-46][d-1];
+ if(d>=2||done) s+='<g transform="rotate('+hat+' 100 32)"><path d="M78 34L104-12L128 30Q104 42 78 34Z" fill="#ff9d45" stroke="#b9601a" stroke-width="3" stroke-linejoin="round"/><circle cx="104" cy="-13" r="8" fill="#fff3d6" stroke="#b9601a" stroke-width="2"/><g fill="#fff3d6"><circle cx="98" cy="14" r="3.5"/><circle cx="112" cy="25" r="3.5"/></g></g>';
+ if(d>=4&&!done) s+='<g transform="rotate(14 134 52)"><rect x="110" y="38" width="50" height="30" rx="14" fill="#a9d8f5" stroke="#4d84ad" stroke-width="3"/><rect x="127" y="30" width="16" height="10" rx="3" fill="#4d84ad"/></g>';
+ if(d>=5&&!done) s+='<path transform="translate(0 28)" d="M44 150q14-16 30-4t32 2t30-4t24 6q4 12-8 14" fill="none" stroke="#e8609a" stroke-width="5" stroke-linecap="round"/>';
+ /* вещица по режиму */
+ if(m===1) s+='<path d="M36 172q32-14 64-2t66-4l-4 42q-60 18-122 0z" fill="#8fa8e0" stroke="#55699f" stroke-width="4" stroke-linejoin="round"/><path d="M62 172l-4 44M102 172v48M142 170l4 44M40 194q62 16 124-2" fill="none" stroke="#c6d3f3" stroke-width="3"/>';
+ if(m===2) s+='<g stroke="#8a4b2b" stroke-width="4" stroke-linejoin="round"><path d="M134 170h34v28q0 12-17 12t-17-12z" fill="#f28c6a"/><path d="M168 178q18 0 12 14q-4 8-12 6" fill="none"/></g><path d="M144 160q-6-8 0-14M157 160q-6-8 0-14" fill="none" stroke="#9aa58f" stroke-width="4" stroke-linecap="round"/>';
+ if(m===3) s+='<path d="M138 164h36l-6 48h-24z" fill="#e8f6ff" stroke="#4d84ad" stroke-width="4" stroke-linejoin="round"/><path d="M142 182h29l-4 27h-21z" fill="#7cc3ee"/><path d="M162 172l16-30" stroke="#ff9d45" stroke-width="5" stroke-linecap="round"/><circle cx="143" cy="166" r="10" fill="#ffe36b" stroke="#c99a12" stroke-width="3"/>';
+ if(m===4) s+='<path d="M51 74q50-14 102 0l1 15q-52-13-105 1z" fill="#e8473f" stroke="#9e2621" stroke-width="3" stroke-linejoin="round"/><path d="M152 80l22-6-8 12 12 8-24-3z" fill="#e8473f" stroke="#9e2621" stroke-width="3" stroke-linejoin="round"/>';
+ s+='</g>';
+ /* конфетти чем веселее вечер, тем больше */
+ if(d>=3&&!done){
+  var C=[[24,60,'#e8609a'],[176,86,'#4aa8e0'],[30,128,'#ffb02e'],[180,140,'#e8473f'],[40,30,'#4aa8e0'],[166,28,'#ffb02e'],[18,180,'#7a5fd0'],[186,48,'#7a5fd0'],[14,94,'#e8473f']];
+  C.slice(0,[3,6,9][d-3]).forEach(function(c,i){s+='<rect x="'+c[0]+'" y="'+c[1]+'" width="9" height="5" rx="1.5" fill="'+c[2]+'" transform="rotate('+(i*47)+' '+(c[0]+4)+' '+(c[1]+2)+')"/>'});
+ }
+ if(done) s+='<g fill="#ffb02e"><path d="M26 66l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM174 36l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM178 120l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>';
+ return s+'</svg>';
+}
+
+/* ───── ТИПОГРАФИКА (как в «Лучше») ───── */
+var BIND=" a an the to of in on at and or for with no so as if is it i my your be do up by ";
+function tie(s){
+ var p=s.replace(/([a-z])-([a-z])/gi,'$1-\u2060$2').replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2').split(/([ \n\t]+)/);
+ for(var i=1;i<p.length;i+=2){
+  var w=p[i-1], n=p[i+1]||'', m=w.match(/(?:^|[\u00a0“‘("])([a-z]+)$/i);
+  if((m&&BIND.indexOf(' '+m[1].toLowerCase()+' ')>=0)||/^—/.test(n)||/^[\d\u2060–]+$/.test(w)) p[i]='\u00a0';
+ }
+ return p.join('');
+}
+function typo(root){
+ var it=document.createTreeWalker(root,4), t;
+ while((t=it.nextNode())) if(!t.parentNode.closest('script,style,svg')&&t.nodeValue.trim()) t.nodeValue=tie(t.nodeValue);
+ root.querySelectorAll('p,li,h1,h2').forEach(function(el){
+  var x=el.lastChild; while(x&&x.nodeType===1) x=x.lastChild;
+  if(!x||x.nodeType!==3) return;
+  var v=x.nodeValue, k=v.lastIndexOf(' ');
+  if(k>0 && v.slice(0,k).split(' ').pop().length+v.length-k-1<=18) x.nodeValue=v.slice(0,k)+'\u00a0'+v.slice(k+1);
+ });
+}
+function sents(s){return '<div class="sents">'+s.replace(/([.!?])\s+(?=[A-Z“])/g,'$1\n').split('\n').map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'}
+function steps(n){if(LANG==='en') return n+' '+(n===1?"step":"steps");var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?"step":a>=2&&a<=4&&(b<12||b>14)?"steps":"steps")}
+
+/* ───── ЭКРАНЫ ───── */
+
+
+function home(){
+ var going=st.started&&passed()>0;
+ var h='<div class="hero"><div id="face">'+cuke(st.f-1)+"</div><h1>From pickled<br>to fresh</h1></div>";
+ h+="<div class=\"rule\"><p><b>House rule: no hair of the dog.</b></p><p>Inviting friends and pouring everyone some bubbly is allowed too. But then Cuke moves to tomorrow.</p></div>";
+ h+='<section class="card sliders">'+slider('d',"Last night",DRINK,st.d)+slider('f',"Right now",FEEL,st.f,'rev')+slider('m',"Mode",MODE,st.m)+'</section>';
+ h+='<div class="col actions"><button class="primary" data-start="1" id="go">'+goLabel()+'</button></div>';
+ if(going) h+="<button class=\"link\" data-reset=\"1\">Start the day over</button>";
+ h+="<button class=\"link\" data-go=\"sos\">I feel really unwell</button>";
+ h+='<details class="card" data-k="about"'+(st.about?' open':'')+"><summary>What is this game?</summary>"+sents("Cuke helps you get through this day as comfortably as possible.")+sents("It stays with you all day: adjusts to your sliders, leads in small steps and reminds you about water and food.")+sents("With every step the cucumber gets fresher. And so do you.")+sents("The game doesn’t cure hangovers: science hasn’t found a reliable remedy yet.");
+ if(CFG.metrika) h+="<p class=\"small\">Visits are counted with Yandex Metrica. Your slider values are not sent there.</p>";
+ h+='</details>';
+ h+="<p class=\"small center\">18+. This is a helper toy, not a doctor.</p>";
+ return h;
+}
+function slider(id,q,list,v,cls){
+ return '<div class="slider '+(cls||'')+'"><h2>'+q+'</h2><p class="val" id="'+id+'v">'+list[v-1][0]+'</p><input type="range" id="'+id+'" min="1" max="'+list.length+'" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+list[v-1][0]+'"></div>';
+}
+function goLabel(){var n=plan().length;return st.started&&passed()===n?"See the result":(st.started&&passed()>0?"Continue":"Start")+' · '+steps(n)}
+
+function check(){
+ var h="<h1>First things first</h1><p>Do you, or someone near you, have any of these?</p><section class=\"card\"><ul>"+FLAGS.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul></section>';
+ h+="<div class=\"col\"><button class=\"primary\" data-ok=\"1\">None of these</button><button data-go=\"sos\">Something is there</button><button class=\"link\" data-go=\"home\">Back</button></div>";
+ return h;
+}
+function sos(){
+ var h="<h1 class=\"center\">This is no game</h1><section class=\"card\"><p class=\"center\">Call an ambulance</p><p class=\"sos\"><a href=\"tel:112\">112</a></p><p class=\"center small\">or your local emergency number, such as 911 or 999</p>"+sents("This could be alcohol poisoning or severe withdrawal. Don’t wait it out.")+'</section>';
+ h+="<section class=\"card\"><h2>While help is on the way</h2><ul><li>don’t leave the person alone</li><li>no alcohol and no coffee</li><li>no cold shower, don’t make them vomit</li><li>if lying down, turn them on their side</li></ul></section>";
+ h+="<button data-go=\"home\">Back to the start</button>";
+ return h;
+}
+function bg(){
+ function item(g,x){return '<li><a href="'+g.url+encodeURIComponent(x[1])+'" target="_blank" rel="noopener">'+x[0]+'</a><p class="small">'+x[2]+'</p></li>'}
+ function tile(g,pic,name){return '<a href="'+g.url+encodeURIComponent(g.list[0][1])+'" target="_blank" rel="noopener">'+icon(pic)+'<span>'+name+'</span></a>'}
+ var h="<h1>First, a backdrop</h1>"+nowBox(true);
+ h+='<div class="tiles">'+tile(BG[0],'note','Wicked Game')+tile(BG[1],'tv',"“Friends”")+'</div>';
+ h+='<div class="sip">'+icon('glass')+"<p><b>And a couple of sips.</b></p></div>";
+ h+='<details class="card" data-k="more"'+(st.more?' open':'')+"><summary>More music and shows</summary>"+BG.map(function(g){return '<h2>'+g.title+'</h2><ul class="picks">'+g.list.map(function(x){return item(g,x)}).join('')+'</ul>'}).join('')+'</details>';
+ h+="<div class=\"col actions\"><button class=\"primary\" data-bg=\"1\">Sorted, show the plan</button></div><button class=\"link\" data-bg=\"1\">I’ll take silence</button>";
+ return h;
+}
+/* маленький ползунок на экранах после старта */
+function worse(){return cur()<st.f&&(cur()===1||cur()<=st.f-2)}
+function nowBox(face,top){
+ var v=cur(), q="How are you feeling now?";
+ return '<div class="now rev'+(face?' stage':'')+'">'+(face?'<div id="nowface">'+cuke(level(),'side')+'</div>':'')+'<div class="grow">'+(top?'<div class="top" id="top">'+topRow()+'</div>':'')+'<p>'+q+' <b id="nowv">'+FEEL[v-1][0]+'</b></p><input type="range" id="now" min="1" max="5" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+FEEL[v-1][0]+'"></div></div>'+
+  '<div id="nowbad"'+(worse()?'':' hidden')+"><button class=\"link\" data-go=\"check\">Feeling worse? Check the danger signs</button></div>";
+}
+function setNow(v){
+ st.now=v; save();
+ var b=document.getElementById('nowv'); b.textContent=tie(FEEL[v-1][0]);
+ document.getElementById('now').setAttribute('aria-valuetext',FEEL[v-1][0]);
+ document.getElementById('nowbad').hidden=!worse();
+ var f=document.getElementById('nowface'); if(f) f.innerHTML=cuke(level(),'side');
+ var t=document.getElementById('top'); if(t){ t.innerHTML=topRow(); typo(t) }
+ var w=document.getElementById('was'); if(w){ w.innerHTML=wasNow(); typo(w) }
+ var p=document.getElementById('fin'); if(p) p.innerHTML=cuke(level(),'lg');
+ var tip=document.getElementById('tip');
+ if(tip){ var pl=plan(), s=pl[Math.min(st.i,pl.length-1)]; tip.textContent=tipText(s,choice(s)); tip.hidden=v===3; typo(tip.parentNode) }
+}
+function split(id){return id==='water'||id==='food'}
+function topRow(){
+ var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], f=Math.round(freshness()*100);
+ return "<p class=\"small\">Day freshness: "+f+"% · step "+(i+1)+" of "+p.length+"</p><div class=\"bar\" role=\"progressbar\" aria-label=\"Day freshness\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\""+f+'"><i style="width:'+f+'%"></i></div>';
+}
+function wasNow(){
+ function one(cap,lvl,v){return '<figure>'+cuke(lvl,'sm')+'<figcaption><span class="small">'+cap+'</span><b>'+FEEL[v-1][0]+'</b></figcaption></figure>'}
+ return one("before",st.f-1,st.f)+'<i>→</i>'+one("now",level(),cur());
+}
+
+/* ───── КАРТИНКИ-ОБЪЯСНЕНИЯ ───── */
+var IC={
+ note:function(){return cpP('M32 58V18l34-8v40','','#3b4a33',5)+cpP('M32 24l34-8','','#3b4a33',5)+cpC(23,59,10,'#e8609a')+cpC(57,51,10,'#e8609a')},
+ tv:function(){return cpP('M28 8l12 16L54 6','','#3b4a33',4)+cpR(10,24,60,46,10,'#8fa8e0')+cpR(18,31,36,32,6,'#fff3d6')+cpC(62,37,3,'#3b4a33')+cpC(62,49,3,'#3b4a33')+cpP('M28 50q8 8 16 0','','#3b4a33',3)+cpC(29,42,2.5,'#3b4a33')+cpC(43,42,2.5,'#3b4a33')},
+ drop:function(){return cpP('M40 6C58 32 66 44 66 54a26 26 0 0 1-52 0C14 44 22 32 40 6z','#8fd0f2','#4d84ad')+cpP('M28 56q2 10 12 12','','#fff',4)},
+ salt:function(){return cpP('M24 30h32l6 44H18z','#fff')+cpP('M22 30q0-18 18-18t18 18z','#b9c4d4')+cpC(33,22,2,'#3b4a33')+cpC(47,22,2,'#3b4a33')+cpC(40,17,2,'#3b4a33')+cpP('M32 52h16M40 44v16','','#8b96a8',3)},
+ bottle:function(){return cpR(30,4,20,12,3,'#ff9d45')+cpP('M28 16h24q0 10 6 16v38q0 8-8 8H30q-8 0-8-8V32q6-6 6-16z','#bfe9ff')+cpR(22,40,36,22,3,'#ffe36b')+cpP('M42 43l-7 10h6l-3 7 9-11h-6z','#ff9d45','#b9601a',2)},
+ jar:function(){return cpR(22,6,36,12,4,'#b9c4d4')+cpR(14,18,52,60,14,'#dcefc4')+cpP('M32 34q10-6 10 10t-4 26q-10 2-10-14t4-22z','#6ec55c','#3a8a37',3)+cpP('M50 40q10 4 6 30','','#3a8a37',7)+cpP('M22 30v30','','#fff',4)}
+};
+function icon(n){return '<svg viewBox="-12 -10 104 104" aria-hidden="true"><circle cx="40" cy="42" r="51" fill="#eef3df"/>'+(IC[n]||CP[n])()+'</svg>'}
+function flow(list,arrows){return '<div class="flow">'+list.map(function(x){return '<figure>'+icon(x[0])+'<figcaption>'+x[1]+'</figcaption></figure>'}).join(arrows===false?'':'<i aria-hidden="true">→</i>')+'</div>'}
+/* «почему это помогает» в три картинки */
+var PIC={
+ wake:[['pillow',"no jumping up"],['window',"to the light"],['sun',"good morning"]],
+ water:[['moon',"lost water overnight"],['glass',"small sips"],['heart',"easier tummy"]],
+ fresh:[['shower',"water"],['brush',"fresh mouth"],['sun',"fresher"]],
+ food:[['banana',"something soft"],['soup',"warm and salty"],['heart',"strength"]],
+ rest:[['pillow',"lie down"],['phone',"call"],['heart',"warmer"]],
+ move:[['sneakers',"a few steps"],['window',"air"],['sun',"mood"]],
+ mind:[['brain',"busy thoughts"],['cloud',"long exhale"],['heart',"quieter"]],
+ deed:[['mug',"one tiny thing"],['notebook',"tick"],['rainbow',"“I can”"]],
+ again:[['glass',"water again"],['toast',"food again"],['sun',"a smoother day"]],
+ night:[['phone',"screen away"],['moon',"early to bed"],['pillow',"sleep it off"]]
+};
+function electro(){
+ return "<p class=\"flowcap\">Alcohol takes away</p>"+flow([['drop',"water"],['salt',"sodium"],['banana',"potassium"]],false)+
+  "<p class=\"flowcap\">These help bring it back</p>"+flow([['bottle',"isotonic"],['jar',"brine"],['soup',"broth"]],false)+
+  sents("Alcohol makes your kidneys flush out more fluid. Some salts leave with the water: those are electrolytes.")+
+  sents("They help the body hold water, and muscles and nerves do their job. Plain water only brings back water; isotonics, brine and broth add the salts.")+
+  sents("It won’t cure a hangover, but it helps replace what was lost. With blood pressure, kidney or heart trouble, skip the salt.");
+}
+function ago(t){var m=Math.floor((Date.now()-t)/60000);return m<1?"just now":m<60?m+" min ago":Math.floor(m/60)+" h ago"}
+function passedTwo(){return Object.keys(st.res).length>=2}
+function fuel(){
+ if(!passedTwo()) return '';
+ var now=Date.now(), t0=st.t0||now;
+ function btn(attr,label,n,t){return '<button '+attr+'="1"><b>'+label+'</b><span>'+(n?"so far "+n+', '+ago(t):"none yet")+'</span></button>'}
+ var h=(!st.wAt||now-st.wAt>=40*60000?btn('data-sip',"Water +1",st.water||0,st.wAt):'')+(!st.fAt||now-st.fAt>=3*3600000?btn('data-bite',"Food +1",st.meals||0,st.fAt):'');
+ return h;
+}
+/* напоминания приходят по таймеру отдельной плашкой: вода раз в 40 минут, еда раз в три часа */
+function due(){
+ if(!st.started||!passedTwo()||(st.snooze&&Date.now()<st.snooze)) return '';
+ var now=Date.now(), t0=st.t0||now;
+ if(now-(st.wAt||t0)>=40*60000) return 'sip';
+ if(st.fAt?now-st.fAt>=3*3600000:now-t0>=90*60000) return 'bite';
+ return '';
+}
+function paintRemind(){
+ var el=document.getElementById('remind');
+ var k=(document.getElementById('party')||view==='check'||view==='sos')?'':due();
+ if(el&&el.dataset.k===k) return;
+ if(el) el.remove();
+ if(!k) return;
+ var x=k==='sip'?["Time for a couple of sips.","Water, isotonic or brine: whatever is at hand.","Had a sip"]
+  :["Time to eat something.",st.fAt?"It’s been three hours since you ate.":"At least some toast or a banana.","Had a bite"];
+ el=document.createElement('div');el.id='remind';el.dataset.k=k;el.setAttribute('role','status');
+ el.innerHTML='<p><b>'+x[0]+'</b> '+x[1]+'</p><div class="row"><button class="sun" data-'+k+'="1">'+x[2]+"</button><button data-later=\"1\">Later</button></div>";
+ document.body.appendChild(el);typo(el);
+ if(navigator.vibrate)navigator.vibrate(80);
+}
+function total(){return "Logged today: water "+(st.water||0)+", food "+(st.meals||0)+'.'}
+function paintFuel(){
+ var t=document.getElementById('total'); if(t&&t.textContent.replace(/[\u2060]/g,'').replace(/\u00a0/g,' ')!==total()){t.textContent=total();typo(t)}
+ var el=document.getElementById('fuel'); if(!el) return;
+ var h=fuel(); if(el.dataset.h===h) return;
+ el.innerHTML=h; el.dataset.h=h; typo(el);
+}
+setInterval(function(){if(!document.hidden){paintFuel();paintRemind()}},20000);
+var BRINE="Brine is no medicine: there’s little research. But a couple of sips often go down better than plain water. Vinegar marinade doesn’t count. With blood pressure, heart or kidney trouble, skip the salt.";
+function tipText(s,c){return TIP[s.id][cur()<=3?0:1][c]}
+function step(){
+ var p=plan(), i=Math.min(st.i,p.length-1), s=p[i], c=choice(s), v=variant(s,c);
+ var two=split(s.id)&&st.two===s.id, mood=cur();
+ var h=nowBox(true,true);
+ h+='<div class="fuel" id="fuel">'+fuel()+'</div>';
+ function head(tag,name){return '<section class="card"><span class="tag">'+tag+'</span><h1>'+name+'</h1>'}
+ function lead(){return i===0?'':'<p class="lead">'+LEAD[s.id][st.d<=2?0:st.d===3?1:2]+'</p>'}
+ function fold(k,q,body){return '<details data-k="'+k+'"'+(st[k]?' open':'')+'><summary>'+q+'</summary>'+body+'</details>'}
+ function chips(){
+  var x=(i===0?'':"<p class=\"small\">Option for now:</p>")+'<div class="chips">';
+  for(var n=0;n<4;n++) x+='<button data-pick="'+n+'" aria-pressed="'+(n===c)+'"'+'>'+MODE[n][0]+'</button>';
+  x+='</div>';
+  if(i>0&&hard(s.id,c)&&!(isStore(s.id)&&st.f<=2)) x+="<p class=\"small\">Your call. If your head spins, sit down and take an easier option.</p>";
+  return x+'<p class="big">'+v[0]+'</p>'+sents(v[1]);
+ }
+ function doing(){
+  var x=v[2]?'<div class="timer"><b id="clock">'+clockText(s.id,c,v[2])+'</b><button data-timer="'+v[2]+'" id="tbtn">'+timerLabel(s.id,c)+'</button></div>':'';
+  x+='<p class="tip" id="tip"'+(mood===3?' hidden':'')+'>'+tipText(s,c)+'</p>';
+  var list='<ul>'+(s.id==='food'&&source()!=='home'?FOOD[source()].hack:HACK[s.id])[c].map(function(y){return '<li>'+y+'</li>'}).join('')+'</ul>';
+  return x+(i===0?'<div class="hack">'+fold('hack',"Life hacks",list)+'</div>':"<div class=\"hack\"><h2>Life hacks</h2>"+list+'</div>');
+ }
+ function extra(){
+  var x=EXTRA[s.id];
+  return x?fold(x.k,x.q,sents(x.text.join(' '))+'<p class="verdict">'+x.verdict[mood<=2?0:mood===3?1:2]+'</p>'):'';
+ }
+ function reason(){return fold('why',"Why this helps",flow(PIC[s.id])+sents(why(s,c)))}
+ var next='', choosing=false;
+ if(s.id==='water'&&!two){
+  h+=head(s.tag+" · 1 of 2",s.name)+lead()+chips()+doing();
+  next="<button class=\"sun\" data-two=\"water\" style=\"flex-grow:2\">Next: why salt</button>";
+ } else if(s.id==='water'){
+  h+=head("Water · 2 of 2","Electrolytes: why bother")+electro();
+  h+="<div class=\"drink\"><p><b>Water alone isn’t enough.</b> Got an isotonic? Great. No? Brine or salty broth to the rescue.</p></div>";
+  h+=fold('brine',"Why is pickle brine so good?",flow([['jar',"brine"],['salt',"salt holds water"],['glass',"more thirst"]])+sents("It’s water and salt, exactly what you’re short of. Salt helps the body keep what you drink. And salty makes you drink more, which is only good today.")+'<p class="verdict">'+BRINE+'</p>');
+  h+=extra()+reason();
+ } else if(s.id==='food'&&!two){
+  var PICS={home:'toast',delivery:'delivery',store:'store'};
+  h+=head(s.tag+" · 1 of 2",s.name)+lead()+"<p class=\"big\">Where’s the food from?</p><div class=\"srcs\">";
+  SRC.forEach(function(x){h+='<button data-src="'+x[0]+'" aria-pressed="'+(x[0]===source())+'">'+icon(PICS[x[0]])+'<span>'+x[1]+'</span></button>'});
+  h+='</div>';
+  choosing=true;
+ } else if(s.id==='food'){
+  var from=SRC.filter(function(x){return x[0]===source()})[0][1];
+  h+=head("Fuel · 2 of 2","What to eat")+"<p class=\"small\">Food from: "+from+". <button class=\"link inline\" data-back=\"1\">Change</button></p>";
+  if(source()==='store') h+="<p class=\"small\">On foot only, no driving."+(st.f<=2?" Head spinning? Delivery is better then.":'')+'</p>';
+  h+=chips()+doing();
+  if(c===3) h+=fold('soup',"How to make the soup",'<p>'+SOUP.need+'</p><ol>'+SOUP.steps.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p class="verdict">'+SOUP.safe+'</p>');
+  h+=fold('mac',"Why do I crave a burger?",sents(MAC.why.join(' '))+'<p class="verdict">'+MAC.verdict[mood<=2?0:mood===3?1:2]+'</p>')+reason();
+ } else {
+  h+=head(s.tag,s.name)+lead()+chips()+doing()+extra()+reason();
+ }
+ h+='</section>';
+ h+="<div class=\"row actions\"><button data-mark=\"skip\" style=\"flex-grow:1\">Skip</button>"+(choosing?'':next||"<button class=\"sun\" data-mark=\"done\" style=\"flex-grow:2\">Done</button>")+'</div>';
+ if(s.note&&!two) h+='<p class="warn">'+s.note+'</p>';
+ if(i===0&&st.d>=3) h+="<p class=\"warn\">Better not drive today: alcohol can still be in your blood the next morning.</p>";
+ h+='<div class="row nav">'+(i>0||two?"<button class=\"link\" data-back=\"1\">← Back</button>":'')+"<button class=\"link\" data-go=\"home\">Sliders</button><button class=\"link\" data-go=\"bg\">Backdrop</button><button class=\"link\" data-go=\"sos\">I feel worse</button></div>";
+ return h;
+}
+function title(){var f=ratio();return f>=1?"Cool as a cucumber!":f>=.6?"Nearly there":f>0?"Off to a start":"A very seal kind of day"}
+function finish(){
+ var p=plan(), f=freshness();
+ var h='<div class="pop" id="fin">'+cuke(level(),'lg')+'</div><h1 class="center">'+title()+'</h1>';
+ h+="<p class=\"center\">Steps done: "+doneCount()+" of "+p.length+'. '+(f>=1?"That was a beautiful comeback.":"Everything you managed is a plus.")+'</p>';
+ h+='<section class="card"><div class="was" id="was">'+wasNow()+'</div>'+nowBox(false)+'</section>';
+ h+="<section class=\"card\"><h2>Before bed, remember</h2>"+flow([['glass',"water, sip by sip"],['toast',"food every 3–4 hours"],['pillow',"and sleep"]],false)+'<p class="small" id="total">'+total()+'</p><div class="fuel" id="fuel">'+fuel()+'</div></section>';
+ h+=addBox();
+ h+="<section class=\"card\"><h2>Tomorrow: no hangover, but a plan</h2>"+sents("“Luchshe” helps you start the day in tiny steps. Same idea, minus the brine. The app is in Russian for now.")+'<a class="btn primary" href="'+CFG.lucky+"\" target=\"_blank\" rel=\"noopener\">Open “Luchshe”</a>";
+ h+='</section>';
+ h+="<p class=\"small center\">If mornings like this happen more often than you’d like, that’s a good reason to talk to a doctor. Especially if you drink every day: stopping suddenly can then be dangerous.</p>";
+ h+="<div class=\"row\"><button class=\"link\" data-back=\"1\">← Back</button><button class=\"link\" data-go=\"home\">Sliders</button><button class=\"link\" data-reset=\"1\">Start over</button></div>";
+ if(CFG.insta) h+='<p class="center small"><a class="ask" href="https://instagram.com/'+CFG.insta+"\" target=\"_blank\" rel=\"noopener\">or just message the author, he knows his stuff</a></p>";
+ return h;
+}
+
+/* ───── ТАЙМЕР ───── */
+var T={key:null,end:0,left:0,on:false,h:null};
+function mmss(sec){return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}
+function left(){return T.on?Math.max(0,Math.round((T.end-Date.now())/1000)):T.left}
+function clockText(id,c,min){return mmss(T.key===id+c?left():min*60)}
+function timerLabel(id,c){if(T.key!==id+c)return "Start timer";if(T.on)return "Pause";return T.left?"Resume timer":"Again"}
+function tick(){
+ var clock=document.getElementById('clock'), s=plan()[st.i];
+ if(!s||T.key!==s.id+choice(s)) return;
+ var l=left();
+ if(clock) clock.textContent=mmss(l);
+ if(l===0&&T.on){T.on=false;T.left=0;clearInterval(T.h);var b=document.getElementById('tbtn');if(b)b.textContent="Again";if(navigator.vibrate)navigator.vibrate(200)}
+}
+function toggleTimer(min){
+ var s=plan()[st.i], key=s.id+choice(s);
+ clearInterval(T.h);
+ if(T.key===key&&T.on){T.left=left();T.on=false}
+ else{var l=(T.key===key&&T.left)?T.left:min*60;T.key=key;T.on=true;T.end=Date.now()+l*1000;T.h=setInterval(tick,500)}
+ document.getElementById('tbtn').textContent=timerLabel(s.id,choice(s));tick();
+}
+
+/* ───── ПОДЕЛИТЬСЯ ───── */
+function caption(){
+ var url=location.protocol==='https:'&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:'';
+ return "Last night: “"+DRINK[st.d-1][0]+"”. Mode: “"+MODE[st.m-1][0]+"”. Today I’m a cucumber at "+Math.round(freshness()*100)+'%.'+byline()+(url?' '+url:'');
+}
+function siteUrl(){return location.protocol==='https:'&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:''}
+function byline(){return CFG.insta?" By @"+CFG.insta+'.':''}
+/* Яндекс Метрика: считаем посещения и цели, без вебвизора и без значений ползунков */
+function startMetrika(){
+ if(!CFG.metrika||location.protocol!=='https:'||!/github\.io$/.test(location.hostname)) return; /* черновики и копии не считаем */
+ window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
+ window.ym.l=1*new Date();
+ var t=document.createElement('script');t.async=true;t.src='https://mc.yandex.ru/metrika/tag.js?id='+CFG.metrika;document.head.appendChild(t);
+ ym(CFG.metrika,'init',{ssr:true,referrer:document.referrer,url:location.href.split('#p=')[0],clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+}
+function goal(name){dropLink();if(CFG.metrika&&window.ym) ym(CFG.metrika,'reachGoal',name)}
+startMetrika();
+/* праздник за шаг: поверх следующего экрана */
+var party=null;
+/* факт про жидкости на поздравляшке: свой абзац и три кнопки */
+function fluidBox(n){
+ return "<div class=\"drink fluid\"><h3>About fluids:</h3>"+sents(FLUIDS[n])+'<button class="friend" data-friend="'+n+"\">Send to a friend</button><div class=\"pair\"><button data-tell=\"1\">Share on social</button>"+(CFG.insta?'<a class="btn" href="https://instagram.com/'+CFG.insta+"\" target=\"_blank\" rel=\"noopener\">Message the author</a>":'')+'</div></div>';
+}
+function friendText(n){return "Hangover fluid fact: "+FLUIDS[n]+(siteUrl()?" Cuke: "+siteUrl():" Cuke.")+byline()}
+function celebrate(){
+ closeParty();
+ var x=PRAISE[(st.pr-1)%PRAISE.length], f=Math.round(freshness()*100), last=view==='finish', bits='';
+ for(var i=0;i<36;i++) bits+='<i style="left:'+(i*37%100)+'%;animation-delay:'+(i*53%90)/100+'s;animation-duration:'+(2+(i*29%14)/10)+'s;background:'+['#ffb257','#63b552','#f48b6a','#f3d26b','#8fc7e8'][(i+st.pr)%5]+'"></i>';
+ party=document.createElement('div');
+ party.id='party';party.className='tone'+(st.pr%4);party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-labelledby','praise');
+ party.innerHTML='<div class="confetti" aria-hidden="true">'+bits+'</div><div class="inner praise"><div class="first"><div class="pop">'+cuke(level(),'lg')+'</div><h2 id="praise">'+x[0]+'</h2><p>'+x[1]+'</p>'+
+  '<div class="bar"><i style="width:'+f+"%\"></i></div><p class=\"small\">Day freshness: "+f+'%</p>'+
+  
+  '<button class="sun" data-next="1">'+(last?"To the finish":"Next")+'</button>'+addBox()+"<p class=\"small more\">Fluid fact below ↓</p></div>"+fluidBox((st.pr-1)%FLUIDS.length)+'</div>';
+ party.t=Date.now();
+ document.body.appendChild(party);app.inert=true;typo(party);paintRemind();
+ party.querySelector('[data-next]').focus({preventScroll:true});
+ if(navigator.vibrate)navigator.vibrate(60);
+}
+function closeParty(){if(party){party.remove();party=null;app.inert=false;dropLink();paintRemind()}}
+document.addEventListener('click',function(e){if(e.target.closest('a[href*="instagram.com"]')) goal('author')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeParty()});
+/* на экран «Домой»: на Android системное окно, на айфоне инструкция */
+var installEvent=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvent=e});
+window.addEventListener('appinstalled',function(){installEvent=null;closeParty()});
+/* картинки для «Тревожусь»: огурчик и вещица по теме текста */
+var CP_BG=['#e4f2d8','#ffeccd','#dcedfa','#fbe2e6','#ece4f8','#fdf3bf'];
+function cpP(d,f,s,w){return '<path d="'+d+'" fill="'+(f||'none')+'" stroke="'+(s||'#3b4a33')+'" stroke-width="'+(w||3)+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+function cpC(x,y,r,f,s){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+(s||'#3b4a33')+'" stroke-width="3"/>'}
+function cpR(x,y,w,h,r,f){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="#3b4a33" stroke-width="3"/>'}
+var CP={
+ glass:function(){return cpP('M18 14h42l-6 62h-30z','#f2fbff')+cpP('M22 34q17-8 34 0l-4 38h-26z','#8fd0f2','#8fd0f2',1)+cpP('M46 8l-8 40','','#f08a4b',5)},
+ toast:function(){return cpP('M16 30q-8-20 20-20q6-4 14 0q26 2 18 22l-4 42h-44z','#e9b36a')+cpP('M24 34q-4-14 14-14q4-3 10 0q18 1 12 16l-3 30h-30z','#fbe2b0','#c98a3f',2)+cpP('M32 42h16l-2 12h-13z','#ffe36b','#c99a12',2)},
+ heart:function(){return cpP('M40 72C8 50 6 28 20 18q14-9 20 8q6-17 20-8c14 10 12 32-20 54z','#ff8f97')+cpP('M22 30q4-8 12-6','','#fff',4)+cpP('M64 8v12M58 14h12','','#ffb02e',3)},
+ moon:function(){return cpP('M48 10a32 32 0 1 0 22 52a28 28 0 0 1-22-52z','#ffe27a')+cpP('M66 14l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM14 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z','#fff','#c99a12',2)},
+ cloud:function(){return cpP('M18 52q-16-2-12-16q4-12 18-8q4-18 24-14q14 2 16 16q16-2 14 12q-2 12-16 10z','#fff')+cpP('M24 62l-3 10M42 62l-3 12M60 62l-3 10','','#7cc3ee',4)},
+ brain:function(){return cpP('M24 66q-18-2-14-20q-8-18 12-24q4-14 20-10q16-8 26 6q14 4 9 20q8 18-12 24q-6 10-18 5q-12 8-23-1z','#ffc2cc')+cpP('M41 14v52M24 30q10 0 10 10M58 28q-10 2-8 14M22 50q8-4 14 2M60 52q-8-4-12 4','','#c96a7c',2.5)},
+ memory:function(){return cpC(32,32,24,'#eaf6ff')+cpP('M50 50l22 24','','#8a5a3b',9)+cpP('M25 27q3-9 11-7q9 4 0 11q-4 3-4 7M32 47v1','','#3b4a33',4)},
+ spotlight:function(){return cpP('M14 18l22-10 12 22-24 10z','#8b96a8')+cpP('M24 40l-12 36h56L46 30z','#fff3a8','#f3d26b',1)+cpP('M36 8l6-8','','#3b4a33',3)+cpP('M30 66l6 6 14-14','','#2f7436',4)},
+ phone:function(){return cpR(20,6,40,70,9,'#5d6b82')+cpR(25,16,30,48,3,'#dff1ff')+cpP('M40 52C28 44 28 34 34 32q4-2 6 3q2-5 6-3c6 2 6 12-6 20z','#ff8f97','#c9535e',2)},
+ window:function(){return cpR(8,8,64,66,5,'#bfe2fb')+cpP('M40 8v66M8 40h64','','#fff',5)+cpP('M8 74h64','','#8a5a3b',6)+cpC(56,24,8,'#ffe36b','#c99a12')+cpC(22,56,3,'#fff','#fff')+cpC(52,60,3,'#fff','#fff')+cpC(24,20,3,'#fff','#fff')},
+ shower:function(){return cpP('M62 6v14H44','','#8b96a8',6)+cpP('M24 32q4-16 22-14q14 2 16 14z','#b9c4d4')+cpP('M28 40l-4 12M42 40v14M56 40l4 12M34 60l-3 10M50 62l2 10','','#5bb6ec',4)+cpC(16,66,7,'#eaf8ff','#7cc3ee')},
+ brush:function(){return cpP('M14 70l44-48','','#f08a4b',9)+cpP('M54 26l14-14M50 20l12-12M60 32l12-12','','#fff',5)+cpC(24,24,9,'#eaf8ff','#7cc3ee')+cpC(40,12,5,'#eaf8ff','#7cc3ee')},
+ soup:function(){return cpP('M8 40h64q-4 34-32 34T8 40z','#f28c6a')+cpP('M14 40q26-12 52 0','#ffd36b')+cpP('M26 28q-7-8 0-16M42 28q-7-8 0-16M58 28q-7-8 0-16','','#9aa58f',4)},
+ pillow:function(){return cpP('M8 30q32 10 64 0q-10 20 0 40q-32-10-64 0q10-20 0-40z','#fff')+cpP('M24 46h12l-12 10h12M46 16h14L46 28h14','','#7a5fd0',3)},
+ friends:function(){return cpP('M40 12c20 0 24 20 22 38s-6 28-24 28s-22-12-21-30s4-36 23-36z','#86cf6a','#3a8a37',4)+cpP('M26 40q5-6 10 0M46 40q5-6 10 0','','#1c2a14',3)+cpP('M31 52q10 10 20 0','','#1c2a14',3)+cpP('M18 52q-12 0-12-12','','#3a8a37',5)},
+ notebook:function(){return cpR(14,8,48,68,6,'#fff')+cpP('M24 24h28M24 38h28M24 52h18','','#7cc3ee',3)+cpP('M8 18h12M8 34h12M8 50h12M8 66h12')+cpP('M52 74l20-34 7 4-20 34-9 4z','#ffd36b')},
+ mug:function(){return cpR(12,28,44,46,10,'#7cc3ee')+cpP('M56 38q20 0 14 16q-4 10-14 8')+cpP('M24 18q-6-7 0-14M42 18q-6-7 0-14','','#9aa58f',4)+cpP('M34 62C22 54 24 44 30 43q3 0 4 4q1-4 5-4c6 1 7 11-5 19z','#fff','#fff',1)},
+ sneakers:function(){return cpP('M8 40l22-6 8 14q20 2 32 10q6 6 2 12H8z','#ff8f97')+cpP('M8 62h64','','#fff',7)+cpP('M8 70h64')+cpP('M32 44l-8 6M40 50l-8 6','','#fff',4)},
+ headphones:function(){return cpP('M14 52V40a26 26 0 0 1 52 0v12','','#5d6b82',7)+cpR(6,46,18,28,8,'#ffb02e')+cpR(56,46,18,28,8,'#ffb02e')+cpP('M36 66V46l14-4v18M36 66a4 3 0 1 1-8 0a4 3 0 1 1 8 0M50 60a4 3 0 1 1-8 0a4 3 0 1 1 8 0','#3b4a33','#3b4a33',2)},
+ tv:function(){return cpP('M28 6l12 16 14-18')+cpR(6,22,68,48,10,'#8fa8e0')+cpR(14,30,44,32,6,'#eaf6ff')+cpC(66,36,3,'#fff')+cpC(66,50,3,'#fff')+cpP('M28 40l16 8-16 8z','#ff9d45','#b9601a',2)+cpP('M18 70l-4 8M62 70l4 8')},
+ cat:function(){return cpP('M10 72q0-32 28-34q30-2 34 34z','#f6b56b')+cpP('M16 40V14l14 12q8-3 16 0l14-12v26q-4 18-22 18T16 40z','#f6b56b')+cpP('M26 38q4-5 9 0M44 38q4-5 9 0M36 46l4 3 4-3M8 44l16 3M8 52l16-2M72 44l-16 3M72 52l-16-2','','#3b4a33',2.5)},
+ sun:function(){return cpP('M40 2v10M40 68v10M2 40h10M68 40h10M13 13l8 8M59 59l8 8M67 13l-8 8M21 59l-8 8','','#f3a62a',5)+cpC(40,40,22,'#ffd84d','#d79a12')+cpP('M31 36q3-4 6 0M43 36q3-4 6 0M32 47q8 8 16 0','','#7a4a10',3)},
+ kettle:function(){return cpP('M22 34q0-18 18-18t18 18','','#3b4a33',5)+cpP('M16 34h48l6 40H10z','#ff8f97')+cpP('M14 48L2 36l6-4 12 8z','#ff8f97')+cpC(40,30,4,'#fff3d6')+cpP('M4 24q-4-7 2-12','','#9aa58f',4)},
+ lemon:function(){return cpP('M8 44q10-28 34-26q22 2 30 22q-10 28-34 26T8 44z','#ffe34d','#c99a12')+cpP('M42 18q4-14 20-12q-4 14-20 12z','#86cf6a','#3a8a37',2)+cpP('M30 40q3-5 7 0M46 40q3-5 7 0M34 50q8 6 14 0','','#7a5a10',3)},
+ banana:function(){return cpP('M14 14q2 40 58 40q-10 22-36 18Q6 66 8 16z','#ffe36b','#c99a12')+cpP('M8 16l2-10 8 2-4 9z','#8a6a2b')+cpP('M20 30q6 24 36 30','','#c99a12',2)},
+ egg:function(){return cpP('M12 46q-10-22 18-26q14-14 30 2q22 6 12 28q-4 22-30 18q-28 2-30-22z','#fff')+cpC(40,44,15,'#ffbe2e','#d78a12')+cpP('M34 42q3-4 5 0M44 42q3-4 5 0M36 50q5 4 10 0','','#7a4a10',2.5)},
+ store:function(){return cpP('M28 30q0-22 14-22t14 22')+cpP('M14 30h54l-4 46H18z','#c9e8a8')+cpP('M24 30l-6-18q10-4 14 6z','#86cf6a','#3a8a37',2)+cpC(42,52,9,'#ff9d45','#b9601a')},
+ delivery:function(){return cpR(10,24,60,50,6,'#f2c37e')+cpP('M10 40h60M40 24v16','','#8a5a3b',3)+cpP('M40 24q-20-4-14-16q10-4 14 16q4-20 14-16q6 12-14 16z','#ff8f97')+cpP('M24 58h16M24 66h10')},
+ socks:function(){return cpP('M16 8h20v36l14 10q8 10-2 18q-8 6-16-2L16 54z','#ff8f97')+cpP('M46 4h20v34l12 10q7 9-2 16q-7 5-14-1L46 46z','#7cc3ee')+cpP('M16 18h20M46 14h20M16 28h20M46 24h20','','#fff',4)},
+ candle:function(){return cpC(40,24,20,'#fff6c2','#fff6c2')+cpR(28,36,24,38,5,'#ffd9e4')+cpP('M40 36v-8')+cpP('M40 30q-10-10 0-24q10 14 0 24z','#ff9d45','#d7741a',2)+cpP('M16 76h48','','#8a5a3b',5)},
+ plant:function(){return cpP('M40 46V18')+cpP('M40 30Q18 34 14 12q24-4 26 18zM40 24q22 4 28-18q-24-6-28 18z','#86cf6a','#3a8a37')+cpP('M20 46h40l-6 30H26z','#e99a6b')+cpP('M18 46h44','','#b9693f',6)},
+ duck:function(){return cpP('M10 46q4 30 34 28q30-2 26-30q-12 12-24 4q12-30-12-32q-20 2-14 24q-6 8-10 6z','#ffe34d','#c99a12')+cpP('M20 30l-16 4 14 8z','#ff9d45','#b9601a',2)+cpC(30,28,3,'#1c2a14')+cpP('M2 74q10-8 20 0t20 0t20 0t18 0','','#5bb6ec',4)},
+ hedgehog:function(){return cpP('M6 66l6-14-8-6 14-4-4-12 14 4 2-14 12 9 9-13 7 14 13-6-2 15 13 3-9 11 8 8-8 8z','#a9805a')+cpP('M16 70q2-28 26-28q20 0 30 20q4 10-10 10z','#f6d9b4')+cpC(72,62,4,'#3b4a33')+cpP('M46 56q4-5 8 0M50 66q5 3 9 0','','#3b4a33',2.5)},
+ tangerine:function(){return cpC(40,46,28,'#ffa02e','#d7741a')+cpP('M40 18q2-12 18-10q-4 12-18 10z','#86cf6a','#3a8a37',2)+cpP('M30 42q3-5 7 0M44 42q3-5 7 0M33 54q8 7 16 0','','#7a3d08',3)+cpC(24,54,4,'#ff7b54','#ff7b54')+cpC(58,54,4,'#ff7b54','#ff7b54')},
+ tree:function(){return cpR(34,64,12,14,2,'#8a5a3b')+cpP('M40 6l20 24H50l18 22H54l18 16H8l18-16H12l18-22H20z','#4caf6a','#2f7436')+cpC(32,42,4,'#ff8f97')+cpC(50,56,4,'#ffe36b')+cpC(28,62,4,'#7cc3ee')+cpP('M40 0l3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1z','#ffd84d','#d79a12',2)},
+ gift:function(){return cpR(12,34,56,42,5,'#b9a2f0')+cpR(8,24,64,16,5,'#cbb8f8')+cpP('M40 24v52','','#ffe36b',8)+cpP('M40 24q-24 0-18-14q12-8 18 14q6-22 18-14q6 14-18 14z','#ffe36b','#c99a12')},
+ snowman:function(){return cpC(40,56,21,'#fff')+cpC(40,26,15,'#fff')+cpR(27,4,26,10,3,'#ff8f97')+cpC(35,23,2,'#1c2a14')+cpC(45,23,2,'#1c2a14')+cpP('M40 27l14 4-14 3z','#ff9d45','#b9601a',2)+cpP('M26 38q14 8 28 0','','#5bb6ec',6)+cpC(40,52,2,'#3b4a33')+cpC(40,64,2,'#3b4a33')},
+ rainbow:function(){return cpP('M6 66a34 34 0 0 1 68 0','','#ff8f97',8)+cpP('M15 66a25 25 0 0 1 50 0','','#ffcf3f',8)+cpP('M24 66a16 16 0 0 1 32 0','','#6fc46a',8)+cpP('M33 66a7 7 0 0 1 14 0','','#7cc3ee',8)+cpC(10,68,9,'#fff')+cpC(70,68,9,'#fff')},
+ balloon:function(){return cpP('M28 50q-4 16 6 28','','#8b96a8',2.5)+cpP('M56 46q6 16-4 30','','#8b96a8',2.5)+cpP('M28 48C10 44 8 8 28 8s20 34 0 40z','#ff8f97')+cpP('M56 46C40 42 38 10 56 10s18 32 0 36z','#7cc3ee')+cpP('M20 20q3-6 8-6','','#fff',4)},
+ book:function(){return cpP('M40 22q-16-12-34-6v52q18-6 34 6q16-12 34-6V16q-18-6-34 6z','#fff')+cpP('M40 22v52M14 30q8-2 18 2M14 42q8-2 18 2M50 32q10-4 18-2M50 44q10-4 18-2','','#8b96a8',2.5)+cpP('M58 6h10v18l-5-5-5 5z','#ff8f97')},
+ bird:function(){return cpP('M14 46q0-28 28-28q24 0 24 28q0 22-26 22T14 46z','#7cc3ee')+cpP('M30 48q14 18 28 0q-12-8-28 0z','#cdeafd','#4d84ad',2)+cpP('M64 34l14 6-14 6z','#ffb02e','#b9601a',2)+cpC(50,32,3.5,'#1c2a14')+cpP('M32 68v8M48 68v8M4 76h72','','#8a5a3b',4)}
+};
+var CP_FACE=[
+ '<path d="M62 70q6-8 12 0M90 70q6-8 12 0"/><path d="M72 84q10 11 20 0"/>',
+ '<g fill="#1c2a14"><circle cx="68" cy="69" r="5"/><circle cx="96" cy="69" r="5"/></g><g fill="#fff" stroke="none"><circle cx="70" cy="67" r="1.8"/><circle cx="98" cy="67" r="1.8"/></g><path d="M71 83q11 13 22 0z" fill="#7c2b2b"/>',
+ '<circle cx="68" cy="69" r="5" fill="#1c2a14"/><path d="M90 70q6-7 12 0"/><path d="M73 85q9 8 18 0"/>'
+];
+function calmPic(prop,k){
+ var names=Object.keys(CP), i=names.indexOf(prop), bg=CP_BG[(i+k)%CP_BG.length];
+ var s='<svg class="cpic" data-pic="'+prop+k+'" viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="240" height="150" rx="24" fill="'+bg+'"/>';
+ [[22,24],[214,20],[222,112],[20,118]].forEach(function(p,n){if((n+k+i)%4) s+='<path d="M'+p[0]+' '+(p[1]-6)+'l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff"/>'});
+ s+='<ellipse cx="82" cy="138" rx="40" ry="6" fill="#000" opacity=".1"/><ellipse cx="174" cy="138" rx="38" ry="5" fill="#000" opacity=".1"/>';
+ s+='<path d="M82 24c30 0 36 26 34 56s-8 56-34 56s-34-22-32-54s4-58 32-58z" fill="#6ec55c" stroke="#3a8a37" stroke-width="4"/><path d="M83 25q-1-10 8-14" fill="none" stroke="#3a8a37" stroke-width="5" stroke-linecap="round"/>';
+ s+='<g fill="#3a8a37" opacity=".5"><circle cx="66" cy="45" r="2.5"/><circle cx="99" cy="42" r="2.5"/><circle cx="61" cy="113" r="2.5"/><circle cx="103" cy="118" r="2.5"/></g>';
+ s+='<g fill="none" stroke="#1c2a14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+CP_FACE[k%3]+'</g>';
+ s+='<g fill="#ff8a6b" opacity=".65"><circle cx="60" cy="82" r="6"/><circle cx="105" cy="82" r="6"/></g>';
+ if(k%3===1) s+='<path d="M53 98q29 12 60 0l1 13q-31 12-61 0z" fill="#ff8f97" stroke="#c9535e" stroke-width="3" stroke-linejoin="round"/><path d="M98 108l8 24 12-4-8-22" fill="#ff8f97" stroke="#c9535e" stroke-width="3" stroke-linejoin="round"/>';
+ if(k%3===2) s+='<path d="M98 30l-12-9q-4 12 0 17zM98 30l12-9q4 12 0 17z" fill="#ff8f97" stroke="#c9535e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="98" cy="30" r="4" fill="#ff8f97" stroke="#c9535e" stroke-width="2.5"/>';
+ s+='<path d="M53 92q-18 4-16 18M113 92q16-2 22 8" fill="none" stroke="#3a8a37" stroke-width="5" stroke-linecap="round"/>';
+ return s+'<g transform="translate(134 56)">'+CP[prop]()+'</g></svg>';
+}
+var CALMS=[
+["heart", "All is well. It’s just anxiety", "What feels so unsettling right now is a very common story the day after a party.", "While alcohol wears off, the nervous system runs extra loud for a while. Hence the sense that something is wrong.", "The feeling is real, but it isn’t a fact yet. Most likely nothing bad happened.", "An awkward line or one toast too many? Others remember it far less than you think. Many are busy with the same thoughts today.", "Nothing has to be decided, sorted out or reread today. It can all wait.", "This is temporary. It usually eases by evening, and more after sleep.", "Try it now: in for four, out for six. Three times, no rushing.", "You’re all right. You’re already looking after yourself. It will be fine."],
+["glass", "A sip of calm", "Your body had a night of it and is short of water. That makes your head heavy, and the brain easily reads “I feel bad” as “something bad happened”.", "A glass of water in small sips is the first sign you’re being looked after. The “Water +1” button will remember it.", "We start small, and that’s enough."],
+["brain", "Brain on speakerphone", "In the evening alcohol slows the nervous system down. In the morning it hits back and overdoes it for a while, so ordinary thoughts sound like sirens.", "A slow exhale, a bit longer than the inhale, turns the volume down. Four counts in, six out.", "The siren was a drill. All clear."],
+["moon", "A patchy night", "Sleep after alcohol is shallow: you can sleep long and not rest. A tired head sees threats where there are none.", "You’re allowed to lie down for twenty minutes today. Curtains closed, phone away, conscience clear.", "A rested you will see it all differently."],
+["toast", "Anxiety wants a snack", "After drinking, blood sugar can dip. That brings shakes, weakness and irritability that feel a lot like worry.", "A banana, toast or a few crackers will do right now. The big breakfast can wait until your stomach agrees.", "A fed cucumber is a calmer one."],
+["heart", "The heart is just working", "With a hangover the pulse is often faster than usual. The brain notices and hunts for something to worry about, though the cause is the party itself.", "Sit comfortably, rest a hand on your chest and breathe slowly. A couple of quiet minutes help.", "The little engine runs, all under control."],
+["cloud", "The cloud will pass", "Today’s mood is tinted by the hangover. Like looking through a smudged window: same yard, worse view.", "Splash cool water on your face and open a window. Fresh air wipes the glass bit by bit.", "Your ordinary day is behind the cloud."],
+["memory", "Blanks aren’t evidence", "Alcohol stops the brain recording the whole evening. Next morning it fills the gaps with guesses and somehow picks the darkest ones.", "Postpone the investigation. A great thing for this time: a favourite show you’ve seen before.", "A guess is not a fact."],
+["spotlight", "The spotlight is off", "People overestimate how much others noticed their slip-ups. To you last night’s joke was a close-up; to everyone else it was background.", "Instead of a debrief, send someone from last night a simple “thanks for the evening”.", "There were no close-ups."],
+["phone", "The phone can rest", "Rereading chats with a hangover is like taking your temperature with a hot mug. An anxious head finds a hint even in an emoji.", "Phone face down for half an hour. Delete nothing and don’t explain yourself to anyone in a rush.", "The messages aren’t going anywhere."],
+["window", "Fresh air for the head", "In a stuffy room after a long night, body and thoughts feel heavier. Everything seems cramped, the future too.", "Window wide open for a couple of minutes. Stand near it, roll your shoulders and look into the distance.", "A far view calms near thoughts."],
+["shower", "Wash it off, let it go", "The sticky feeling of last night easily turns into sticky thoughts. The body wants a clear sign the party is over.", "A warm shower, nothing heroic, and a clean T-shirt. If you’re dizzy, washing while sitting on the edge of the bath is enough.", "Yesterday goes down the drain."],
+["brush", "Two minutes of order", "When everything inside is at sixes and sevens, the brain needs something predictable. It handles the unknown badly, especially today.", "Brush your teeth: a familiar move, a clear end, a nice result. That’s a win.", "One island of order already."],
+["soup", "Broth as a blanket", "An unsettled stomach sends anxious telegrams to the head. The two are more connected than you’d think.", "Warm broth with bread calms them both. Spoon by spoon, no rush, no newsfeed.", "Telegram cancelled."],
+["pillow", "Suffer by the book", "Forcing yourself to be perky is tiring too. The strain builds up, and anxiety is waiting for just that.", "The game has an honest step, “Lie down and suffer”. Ten minutes under the duvet with no duty to look fresh.", "Lying down is a respectable occupation today."],
+["friends", "A friend on the line", "Alone, an anxious thought circles and looks more solid each time. Said out loud, it often deflates.", "Call a friend without getting up and complain to your heart’s content. Being funny is allowed.", "With two of you, scary turns funny."],
+["notebook", "Unload your head", "A tired brain is afraid of forgetting something important and loops the list. So it feels like a mountain of tasks and trouble.", "Five minutes with paper: everything as a list, each marked “today” or “later”. Almost all of it will be “later”.", "The paper will hold it while you rest."],
+["mug", "One clean mug", "When you’re anxious, every task looks huge and urgent at once. That’s how an overloaded, watchful brain works.", "Pick something tiny: wash a mug and put it back. A finished thing gives you ground under your feet.", "The mug shines, and you’re starting to."],
+["sneakers", "Walk off the thoughts", "Lying down too long, thoughts stagnate and start to ferment. Time to remind the body it’s alive and able.", "Fifteen easy minutes, water with you. Count windows, dogs or festive lights.", "The thoughts won’t keep up."],
+["headphones", "A quiet backdrop", "In the silence after a loud evening every thought is too clear. The brain makes up things to fill it.", "Soft, calm music fills that space gently. Something you know by heart is ideal.", "Let something other than anxiety play."],
+["tv", "A film instead of a replay", "Replaying last night’s scenes feels useful, as if it could fix something. In fact the reel just goes round.", "Put on someone else’s film with a guaranteed happy ending. Your own rerun is off the air today.", "This anxiety will have end credits too."],
+["cat", "Be a kitten", "Right now your brain hunts for danger like a guard on the first shift. A rustle at the door, an unread chat, all goes in the report.", "A kitten never signed up for that: stretch, curl up under a blanket and watch something soft.", "The guard gets the day off."],
+["sun", "Morning isn’t wiser here", "Stress hormone is already high in the mornings, and after alcohol it has room to roam. Hence waking up feeling all is lost.", "Open the curtains, drink some water and don’t rush anywhere. The drama level usually drops by midday.", "Nothing is lost, it’s all there."],
+["kettle", "While the kettle boils", "Anxiety loves empty pauses and slips its own clips into them. Especially when the body is sluggish with nothing to do.", "While the water heats, name five things in the kitchen and their colours. Then a well-earned tea.", "The steam goes, and the worry follows."],
+["lemon", "A squeeze of clarity", "A dry mouth and a stale taste keep saying something is wrong. The reminder is honest, but it’s about water, not your reputation.", "Water with a slice of lemon freshens better than any pep talk. If your stomach objects, plain will do.", "Fresher mouth, lighter mood."],
+["banana", "The yellow helper", "An empty stomach is good at posing as anxiety: a gnawing feeling, a slight shake. Hard to tell apart in the morning.", "A snack will test it. In twenty minutes you’ll see how much of it was plain hunger.", "The banana thinks nothing bad of you."],
+["egg", "Breakfast of a sofa champion", "After a party your head spends a lot of energy just thinking. Little is left for staying calm.", "An egg, toast and something fresh add fuel. Go easy on grease.", "Fuel in, panic postponed."],
+["store", "A route out of four walls", "Alone at home it’s easy to decide the world is against you today. The world is most likely choosing yoghurt.", "A short walk to the shop for something simple brings back perspective. On foot only, and wrapped up warm.", "To the cashier you’re just a customer."],
+["delivery", "Help comes to you", "When you can’t even decide about lunch, that’s scary too. Ordinary decision fatigue, nothing more.", "Warm food delivered takes a whole question off the list. Pick something familiar and don’t scroll the menu in circles.", "One question closed by the courier."],
+["socks", "Warm heels", "Chills after a sleepless night keep the body on guard. And a guarded body whispers to the head that it’s time to worry.", "Wool socks, a hoodie and a blanket remove one more reason. The body understands warmth without words.", "Warm means safe."],
+["candle", "A slow little flame", "The nervous system has sped up and doesn’t notice its own speed. It needs an example of something unhurried.", "Watch fairy lights or a candle and breathe out so the flame only sways.", "Slow is right too."],
+["plant", "Water it and settle", "When you feel ashamed or awkward, it seems you’re nothing but trouble. That’s the hangover filter, generously lowering your self-esteem.", "Water a plant or feed whoever waits at home. A little care for another soon argues with that filter.", "You’ve already been useful today."],
+["duck", "The duck approves", "Seriousness is off the charts today: every trifle sounds like a verdict. A tired brain has poor humour; it returns later.", "Warm water on your shoulders and a silent report to a rubber duck about all your “crimes”. Heard aloud, they shrink.", "The duck has closed the case."],
+["hedgehog", "Curl up like a hedgehog", "A prickly mood and wanting to hide after noisy company make sense. The social battery is simply flat.", "It’s fine not to reply for a couple of hours and recharge in quiet. Your people will cope.", "Hedgehogs need days off too."],
+["tangerine", "A tangerine pause", "Thoughts race ahead: what will they think, what happens now, how to go on. The body is here and now, and it’s not doing too badly.", "Peel a tangerine and notice the smell, the cool skin, the tang of a slice. One minute of no forecasts.", "Here and now smells festive."],
+["tree", "The holiday isn’t ruined", "After bright lights an ordinary morning looks dull. It’s easy to take the contrast for everything going wrong.", "Switch on the fairy lights, make tea and finish the holiday in its quiet version.", "The quiet part is holiday too."],
+["gift", "A gift to today’s you", "You want to fix everything at once and be a new person from Monday. A swing that big only adds worry.", "One small gift to yourself is enough: fresh sheets, good soup or a walk. Big plans later.", "We start with kindness, not fines."],
+["snowman", "It’ll melt by evening", "Hangover anxiety is often strongest in the first half of the day. From inside it seems endless; that’s part of it too.", "Note the time and come back to this thought after dinner. It’ll be interesting to compare.", "Snowdrifts melt, and this will pass."],
+["rainbow", "After the downpour", "Yesterday had lots of laughter, feelings and talk. Today the brain takes payment for that generosity, and colours look grey.", "Add colour by hand: bright socks, fruit on a plate, a kind cartoon.", "The colours will come back, you’ll see."],
+["balloon", "Deflate the elephant", "A tired head inflates trifles to elephant size. A spilled glass becomes a family legend.", "Ask yourself: what will I say about this in a week? Write the answer down and reread it in the evening.", "The elephant fits back in the glass."],
+["book", "One page", "It’s hard to focus today, and that alone is scary: what if I stay like this? You won’t; attention returns after sleep.", "Leaf through a light book or comics with no duty to remember. Pictures count.", "Your wits are on leave, they’ll be back."],
+["bird", "Listen to the yard", "Attention is glued to what’s inside: pulse, tummy, thoughts. The harder you listen, the louder it seems.", "By an open window, count three sounds from outside. Your focus moves out by itself.", "The world outside is busy with ordinary things."],
+["moon", "Night thoughts are outlawed", "In the evening after a day like this anxiety likes a second go. Tiredness and dark help it.", "Bed early, water nearby, screen away half an hour before. Only morning people make decisions.", "Good night, no court is in session."],
+["brain", "The brakes will return", "The brain has a calming system and a revving one. Alcohol rocked them, and now the second is winning.", "Help the first with warmth, quiet and a long exhale. It does the rest itself, it just needs time.", "The balance is already returning."],
+["heart", "It’s the body, not fate", "Shaky hands and sweating are scary, as if something inside knows bad news. Mostly they’re ordinary hangover companions.", "Have a bite, drink some water and sit in a cool, aired room. If it doesn’t pass or gets much worse, call a doctor.", "Careful, not panicked."],
+["glass", "Turn down the buzz", "Your head buzzes, and over that buzz any news sounds bad. Pain makes pessimists of us.", "A bit more water, dim light and your forehead in cool palms. The bright screen can wait too.", "The buzz will fade, the news will soften."],
+["soup", "Chef instead of judge", "When your hands are idle, the inner critic takes the floor. It talks long and without facts.", "Cook the soup from the game’s recipe: chop, stir, taste. With a knife and a pot there’s no time for verdicts.", "The critic is free to go, soup is ready."],
+["friends", "Ask and breathe out", "Sometimes the worry is specific: did you upset someone? Guesses grow exactly where there’s no answer.", "If it won’t let go, towards evening ask briefly: “all good after last night?” No essay of apologies.", "Clarity is kinder than fantasies."],
+["phone", "Pause the feed", "Other people’s perky morning photos hint that everyone’s fine but you. Perhaps they just went to bed earlier.", "Leave social media till after lunch and open the next step in Cuke instead.", "Nothing to compare, you have your own route."],
+["mug", "Money can wait", "Many like to open the bank app with a hangover and gasp at the spending. Today any number looks scarier.", "The balance isn’t going anywhere before tomorrow. Tea and a plate of something warm are more useful now.", "The budget wants a lie-in too."],
+["notebook", "Year in review cancelled", "Around New Year a hangover loves to audit your whole life. The panel is sleep-deprived and extremely biased.", "Hearing adjourned: note the topic in one line and come back to it rested.", "Life is fine, the auditor is asleep."],
+["window", "Winter light", "Winter has little daylight, and a grey morning brings gloom by itself. With a hangover it’s a duet.", "Sit nearer the window, or if you have the strength, step out for half an hour while it’s light.", "Even a grey day can help."],
+["pillow", "The heavy blanket of calm", "The body is wrecked, so the brain concludes things are bad in general. Really you just slept badly.", "Cover up with something heavy, pillow under knees, eyes shut. You don’t have to sleep, lying is enough.", "Rest repairs the wreckage."],
+["cat", "Cat stretches", "Worry hides in the muscles: shoulders up by the ears, jaw clenched. A tight body tells the head we’re under siege.", "Stretch, yawn wide, drop your shoulders and unclench your teeth. Twice is allowed.", "Siege lifted."],
+["sneakers", "You can always turn for home", "Going out feels scary: what if you feel worse in public. Caution is sensible, but home needn’t be a fortress.", "Walk one loop round the house. Feeling bad means heading back, and that’s no defeat.", "One loop is already an adventure."],
+["headphones", "A voice in your headphones", "Your inner announcer is only reading bad news today. Time for a shift change.", "A calm podcast or audiobook with an even voice. Nodding off halfway is fine.", "The new announcer’s forecast is mild."],
+["tv", "An episode with no cliffhangers", "A wound-up nervous system doesn’t need chases and drama. It’s still finishing its own thriller.", "Pick something cosy: a baking show, nature, an old comedy.", "Only good news on air today."],
+["lemon", "Refresh the agenda", "A stuck thought feels important precisely because it repeats. Repetition doesn’t make it true.", "Splash your face, change rooms, pick up something else. A change of scene skips the record.", "Record flipped."],
+["egg", "Eat first, think later", "You want to have that big talk or send that message right now while it burns. It burns partly from hunger, by the way.", "Save the draft and don’t send. Food first, reread tomorrow.", "Tomorrow’s you will say thanks."],
+["tree", "The leftovers understand", "Post-party shame loves to exaggerate. If everyone remembered every toast, humankind would have quit celebrating.", "Take something simple from the fridge and recall one truly warm moment of the evening.", "Yesterday had good in it too."],
+["shower", "Steam released", "There’s a taut string inside and nowhere to put the energy. That’s nerves looking for a way out.", "A warm shower, then a rub with a soft towel. The body gets its due and lets go a little.", "The string plays softer."],
+["socks", "Dress code: cosy", "Tight clothes from last night and a rumpled look say everything’s a mess. False clue, it’s just jeans.", "Change into the softest thing you own. Today’s dress code: plush.", "Problems are smaller in pyjamas."],
+["brush", "The mirror will soften", "The reflection isn’t thrilling today, and your mood follows. Puffiness and creases are temporary, not the real you.", "Cool water, toothbrush, cream. And permission to skip mirrors till evening.", "Beauty returns on schedule."],
+["kettle", "Tea instead of coffee", "Strong coffee on an empty stomach can add shakes and a racing heart. Those easily pass for anxiety.", "Weak tea and a little something go down softer today. Coffee can wait for food.", "No revving, we drive slow."],
+["candle", "Box breathing", "Thoughts race faster than you can think them. In that race everything feels urgent.", "In for four, hold for four, out for four, hold for four. Five rounds, eyes on one spot.", "Nothing urgent is on fire."],
+["plant", "Grow slowly", "It feels like the day is lost and you’re missing everything. That annoyance feeds the worry.", "Open Cuke and do one step, the easiest. It counts.", "A recovery day isn’t a lost day."],
+["duck", "Stay near the surface", "Deep questions pull like a whirlpool today. There isn’t much strength to swim out yet.", "Stay in the shallows: what to eat, what to watch, where’s the blanket. Great agenda.", "The big questions can wait on the shore."],
+["rainbow", "Good things under a microscope", "An anxious brain nets the bad and lets the nice slip by. That’s how it’s tuned now, not always.", "Recall three small things from yesterday or today you’re thankful for. Write them or say them.", "The net caught some good too."],
+["spotlight", "Everyone’s busy with themselves", "While you replay your dance, someone is replaying their karaoke. Everyone there has a private archive of awkward.", "Let other opinions go and tend to your own: water, shower, warm food.", "Your dance is safe in the hands of forgetting."],
+["memory", "Don’t interrogate witnesses", "You want the whole evening minute by minute to calm down. Often it does the opposite: every detail is new fuel.", "If something important happened, it will find you. For now, a calm backdrop and rest.", "Case closed, parties are resting."],
+["store", "Buy yourself a little joy", "Everything at home recalls last night: glasses, crumbs, confetti. Eyes snag on it, thoughts too.", "Go out for fruit or yoghurt and take one bag of rubbish on the way.", "You’ll come back to a slightly cleaner world."],
+["gift", "A small good deed", "If you’re worried about how you behaved, an ordinary warm act helps more than beating yourself up.", "Send someone one kind message with no replay of last night. Or leave it for the evening.", "Kindness outweighs awkwardness."],
+["cloud", "Watch it like a cloud", "Fighting anxiety with all your might is tension too. Fighting just makes it feel important.", "Say “there it is, anxiety” and get back to what you were doing. Let it float alongside.", "Clouds don’t need a reply."],
+["sun", "One ray at a time", "The whole day ahead looks impassable. Right now the brain can’t see past one chunk.", "No need: we look only at the next step in the game. The rest will wait their turn.", "Step by step the cucumber turns green."],
+["snowman", "Cool your head", "Heat, sweat and stuffiness fuel panic. An overheated body struggles to calm down.", "Cool water on your wrists, air the room, lose a layer. No ice heroics.", "A cool head is returning."],
+["hedgehog", "Spikes out", "Everything irritates: light, sounds, questions at home. That’s after-party sensitivity, not a bad temper.", "Tell your people honestly, “I’m a hedgehog today”, close the curtains and pick a quiet corner.", "Hedgehogs are loved too."],
+["tangerine", "A sweet signal", "Weakness and gloom often come as a pair. The body has nothing to make pep from.", "A tangerine, honey in tea or a bowl of porridge. A few carbs and the picture warms up.", "Pep arrives in segments."],
+["bird", "Air out your thoughts", "The same plot has been looping since you woke. It’s comfy within four walls.", "Step onto the balcony or to the window, look at the sky and the people hurrying below.", "The world has plenty of other plots."],
+["book", "Someone else’s story", "Your own story seems too dramatic today. It helps to live in another one for a while.", "A few pages of a familiar book or a podcast about faraway places.", "Your chapter will carry on just fine."],
+["heart", "Scary, but safe", "Sometimes it comes in a wave: heart pounds, you want to run. The wave rises and falls, it can’t stay on the crest.", "Sit, feel the floor with your feet and the chair with your back, and name aloud what you see.", "The wave goes, the shore stays."],
+["delivery", "Soup delivered to the sofa", "Self-care is hard today, and that feels awkward too. No need for that here.", "Order something hot and meet the courier in slippers. They’ve seen it all.", "Accepting help is a skill too."],
+["glass", "A bottle where you can see it", "Forgotten thirst quietly cranks up headache and dread. It’s easy to miss among the worries.", "Put a bottle of water where you’re lying and sip after every anxious thought.", "Water near, worry far."],
+["window", "Let the air in", "A room where you slept badly seems to remember the bad night. It’s harder to switch over in it.", "Air it, shake the duvet and make the bed. A new set for the same day.", "Room refreshed, act two."],
+["friends", "Tea without the bubbly", "You want to hide, or urgently see people and make sure you’re still loved. Both are normal.", "Invite someone of your own for tea, someone you can be quiet with in socks. The bubbly takes the day off.", "Your people haven’t gone anywhere."],
+["pillow", "Sleep will sort it", "Much of what looks huge now rests on lack of sleep. A rested brain reviews the case and goes easier.", "A twenty-minute nap or an early night. An alarm on the phone and a higher pillow.", "The appeal is set for morning."],
+["notebook", "A letter that won’t be sent", "You want to explain yourself to everyone at once. Hungover explanations come out long and strange.", "Write it all in your notes and send nothing. In a day you’ll see if any of it is needed.", "Notes can keep secrets."],
+["sneakers", "Feet back in reality", "Your head has flown off into “what if” and the body can’t keep up. Movement is the easiest way back.", "Walk round the flat barefoot or on the spot, feeling each foot. Two minutes is enough.", "The floor is solid, you are here."],
+["cat", "Nothing is allowed", "It seems a decent person would have cleaned up and replied to everyone by now. That imaginary person didn’t drink either.", "Check with the cat: the schedule says food, sleep, strokes. Cleaning isn’t listed.", "Today’s quota is already met."],
+["mug", "Warm your palms", "Cold hands and inner chills keep you tense. Warm palms suggest otherwise.", "Wrap your hands round a warm cup and don’t rush. Watch the steam till it’s gone.", "Warm hands, quieter inside."],
+["banana", "Second round of food", "A few hours later anxiety likes to come back with hunger. No coincidence, the fuel is running out.", "Yoghurt, fruit or crackers under the blanket. The “Food +1” button will be pleased too.", "Refuelled, flying smoother."],
+["balloon", "Breathe into a balloon", "The chest feels tight, breaths are short. From breathing like that the brain decides an exam is coming.", "Picture a balloon and slowly, gently fill it with your out-breath. Five balloons, five colours.", "Exam cancelled, balloons are yours."],
+["headphones", "A song from a good day", "Memory is only serving up the awkward bits. You can hint at something else.", "Play a song you once felt truly calm to. Singing along is optional.", "The archive has sunny reels too."],
+["moon", "Close the day softly", "Before sleep everything unfinished floats up. Darkness makes shadows longer.", "Note three things for tomorrow, lay out your clothes and let the rest go till morning.", "The shadows go to bed with you."],
+["tree", "New Year is kind", "Around the holidays you expect to sparkle, and today it’s just rumpled. The gap between plans and sofa stings too.", "Celebrate on low power: fairy lights, blanket, a favourite film.", "The sofa is part of the festive programme."],
+["sun", "You’re already coping", "The doubt “will it get better?” comes because right now you can’t imagine feeling any other way.", "Look back at the steps you’ve done in the game. Even one proves the day is moving.", "It will get easier, you’re on the way."],
+["toast", "A crunchy anchor", "When slightly queasy, the brain keeps checking whether it’s got worse. That watch wears you out and adds nerves.", "A crouton or toast in small bites with pauses. The watchman slowly settles.", "Quiet crunching, life goes on."],
+["hedgehog", "Party echo", "After a loud evening ears and head hum for a long while. Nerves can’t quite believe the guests have left.", "Dim the light, mute notifications and sit in quiet with eyes closed.", "The guests are gone, you can relax."],
+["phone", "One voice instead of a hundred chats", "A pile of unread is scary before you even read it. The number on the badge grows along with the fantasies.", "Reply only to those truly waiting, and briefly. The rest can have the evening.", "The chats will survive an hour without you."],
+["kettle", "A tiny ritual", "The whole routine is off today, and it’s uneasy without support. A ritual brings back the feeling you’re steering.", "Make tea the way you like: your cup, your spot, five minutes without screens.", "The wheel is back in your hands."],
+["soup", "A bowl of comfort", "Anxiety likes to insist you’ve earned nothing nice today. That’s its opinion, not a rule.", "Make warm porridge or a simple soup and eat it from a pretty bowl.", "Nice things don’t require an exam."]
+];
+var CALM_SOS="Chest pain, trouble breathing, confusion or vomiting that won’t stop? That isn’t anxiety any more: call 112 or your local emergency number. And if it feels truly heavy inside, don’t stay alone with it: call someone close or an emergency line.";
+var CALM_FIRST="First the signs on this screen: if even one is there, call 112 or your local emergency number.";
+/* порядок случайный, повтор только когда показаны все сто */
+var CALMKEY='ogurchik-calm', calmQ=null;
+function nextCalm(){
+ var q=calmQ; try{q=JSON.parse(localStorage.getItem(CALMKEY))||q}catch(e){}
+ var last=q&&q.last, list=q&&q.list;
+ if(!list||!list.length){
+  list=CALMS.map(function(x,i){return i});
+  for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=list[i];list[i]=list[j];list[j]=t}
+  if(list[0]===last) list.push(list.shift());
+ }
+ var n=list.shift();
+ calmQ={list:list,last:n}; try{localStorage.setItem(CALMKEY,JSON.stringify(calmQ))}catch(e){}
+ return n;
+}
+/* «Тревожусь»: мысль, три шага заземления с анимацией, музыка; отдельно паника и дыхание по квадрату */
+var calmTick=null;
+function calmSound(){return '<a class="btn" href="'+BG[0].url+encodeURIComponent(BG[0].list[0][1])+"\" target=\"_blank\" rel=\"noopener\">Listen to “Wicked Game”</a>"}
+function calm(n){
+ closeParty();
+ party=document.createElement('div');party.id='party';party.className='sheet';party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-label',CALMS[n][1]);
+ party.n=n;party.t=Date.now();document.body.appendChild(party);app.inert=true;
+ calmStage('0');
+}
+function loop(el,fn){
+ clearInterval(calmTick);
+ var t0=Date.now(), still=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ function run(){ if(!el.isConnected){ clearInterval(calmTick); return } fn((Date.now()-t0)/1000,still) }
+ run(); calmTick=setInterval(run,50);
+}
+function say(id,text){var e=document.getElementById(id); if(e&&e.textContent!==text) e.textContent=text}
+function calmStage(k){
+ var n=party.n, c=CALMS[n], seen=CALMS.slice(0,n).filter(function(x){return x[0]===c[0]}).length;
+ var panic="<button class=\"panic\" data-calm=\"panic\">I’m panicking</button>";
+ var close="<button class=\"link\" data-next=\"1\">OK, I’m not worried now</button>";
+ var sos='<p class="small">'+CALM_SOS+'</p>';
+ function dots(i){return "<p class=\"small\">Step "+i+" of 3</p>"}
+ function next(to,label){return '<button class="sun" data-calm="'+to+'">'+label+'</button>'}
+ var h;
+ if(k==='0'){
+  h=calmPic(c[0],seen)+'<h2>'+c[1]+'</h2>'+(view==='check'||view==='sos'?'<div class="warn">'+CALM_FIRST+'</div>':'')+next('1',"Ground yourself step by step")+panic+'<section class="card">'+c.slice(2,-1).map(function(t){return '<p>'+t+'</p>'}).join('')+'<p class="big">'+c[c.length-1]+'</p></section>'+sos+close;
+ } else if(k==='1'){
+  h=dots(1)+"<h2>Feet on the floor</h2><svg class=\"ground feet\" viewBox=\"0 0 240 180\" aria-hidden=\"true\"><g class=\"rip\" fill=\"none\" stroke=\"#6c9fc4\" stroke-width=\"3\"><ellipse cx=\"82\" cy=\"104\" rx=\"38\" ry=\"56\"/><ellipse cx=\"158\" cy=\"104\" rx=\"38\" ry=\"56\"/></g><g class=\"rip two\" fill=\"none\" stroke=\"#6c9fc4\" stroke-width=\"3\"><ellipse cx=\"82\" cy=\"104\" rx=\"38\" ry=\"56\"/><ellipse cx=\"158\" cy=\"104\" rx=\"38\" ry=\"56\"/></g><g fill=\"#6ec55c\" stroke=\"#3a8a37\" stroke-width=\"4\"><ellipse cx=\"82\" cy=\"112\" rx=\"24\" ry=\"40\"/><ellipse cx=\"158\" cy=\"112\" rx=\"24\" ry=\"40\"/><circle cx=\"66\" cy=\"62\" r=\"7\"/><circle cx=\"82\" cy=\"57\" r=\"8\"/><circle cx=\"98\" cy=\"62\" r=\"7\"/><circle cx=\"142\" cy=\"62\" r=\"7\"/><circle cx=\"158\" cy=\"57\" r=\"8\"/><circle cx=\"174\" cy=\"62\" r=\"7\"/></g></svg><p class=\"big\">The floor holds you.</p><p>Feel your heels and toes.</p>"+next('2',"Next")+panic+close;
+ } else if(k==='2'){
+  h=dots(2)+"<h2>Three long exhales</h2><div class=\"breath ground\" aria-hidden=\"true\"><i id=\"ball\"></i></div><p class=\"big\" id=\"bword\" aria-live=\"polite\">In through the nose</p><p id=\"bcount\">Exhale 1 of 3</p>"+next('3',"Next")+panic+close;
+ } else if(k==='3'){
+  h=dots(3)+"<h2>Three things around</h2><p>Find each with your eyes, name it and tap a circle.</p><div class=\"things ground\">"+[1,2,3].map(function(i){return '<button data-thing="'+i+"\" aria-pressed=\"false\" aria-label=\"Thing "+i+" named\">"+i+'</button>'}).join('')+"</div><p class=\"big\" id=\"found\" aria-live=\"polite\">None yet.</p>"+next('4',"Next")+panic+close;
+ } else if(k==='4'){
+  h=calmPic('headphones',seen)+"<h2>Now some music</h2><p>Lie or sit comfortably and just listen.</p>"+calmSound()+"<button class=\"sun\" data-next=\"1\">OK, I’m not worried now</button>"+panic+sos;
+ } else {
+  h="<h2>Box breathing</h2><p>Watch the dot and breathe along with the cucumber.</p><div class=\"box ground\"><svg viewBox=\"0 -12 240 264\" aria-hidden=\"true\"><rect x=\"30\" y=\"30\" width=\"180\" height=\"180\" rx=\"4\" fill=\"none\" stroke=\"#6c9fc4\" stroke-width=\"6\"/><g class=\"side\"><text x=\"120\" y=\"8\">in</text><text x=\"120\" y=\"120\" transform=\"rotate(90 120 120) translate(0 -112)\">hold</text><text x=\"120\" y=\"244\">out</text><text x=\"120\" y=\"120\" transform=\"rotate(-90 120 120) translate(0 -112)\">hold</text></g><circle id=\"dot\" cx=\"30\" cy=\"30\" r=\"12\" fill=\"#ff9d45\" stroke=\"#b9601a\" stroke-width=\"3\"/></svg><div id=\"bcuke\">"+cuke(2)+"</div></div><p class=\"big\" aria-live=\"polite\"><span id=\"qword\">In</span> · <span id=\"qnum\">4</span></p><p>Holding feels bad? Then just breathe out long.</p><div class=\"warn\">Chest pain, trouble breathing or a skipping heart? Don’t wait it out, call <a href=\"tel:112\">112</a> or your local emergency number.</div>"+next('1',"I’m better, on to the steps")+close;
+ }
+ var stage=k==='panic'?'panic':k;
+ party.innerHTML='<div class="inner calm" data-n="'+n+'" data-stage="'+stage+'">'+h+addBox()+'</div>';
+ typo(party);party.scrollTop=0;
+ var t=party.querySelector('h2'); if(k==='0'&&t.scrollWidth>t.clientWidth) t.textContent=c[1]; /* длинный заголовок на узком экране */
+ t.tabIndex=-1;t.focus({preventScroll:true});
+ clearInterval(calmTick);
+ if(k==='2') loop(document.getElementById('ball'),function(sec,still){
+  var done=sec>=30, t=sec%10, inhale=t<4, size=done?.55:inhale?.55+.45*t/4:1-.45*(t-4)/6;
+  document.getElementById('ball').style.transform='scale('+(still?.8:size.toFixed(3))+')';
+  say('bword',done?"You did it.":inhale?"In through the nose":"Out, slowly");
+  say('bcount',done?"Three exhales done.":"Exhale "+(Math.floor(sec/10)+1)+" of 3");
+ });
+ if(k==='panic') loop(document.getElementById('dot'),function(sec,still){
+  var t=sec%16, side=Math.floor(t/4), q=still?0:(t%4)/4, dot=document.getElementById('dot');
+  var x=[30+180*q,210,210-180*q,30][side], y=[30,30+180*q,210,210-180*q][side];
+  dot.setAttribute('cx',x.toFixed(1));dot.setAttribute('cy',y.toFixed(1));
+  var size=[.8+.3*q,1.1,1.1-.3*q,.8][side];
+  document.getElementById('bcuke').style.transform='scale('+(still?1:size.toFixed(3))+')';
+  say('qword',["In","Pause","Out","Pause"][side]); say('qnum',String(4-Math.floor(t%4)));
+ });
+}
+function thing(b){
+ b.setAttribute('aria-pressed','true');b.textContent='✓';
+ var n=party.querySelectorAll('[data-thing][aria-pressed="true"]').length;
+ say('found',["One.","Two.","Three. You are here."][n-1]);
+}
+/* инструкция «на экран Домой»: в отдельном окне, в тревожке и на экранах успеха */
+var OWN="Your steps and timer move into the icon with you. Play from the icon after that: on iPhone the icon and Safari each live their own life once added.";
+var HOWTO="<h3>iPhone, Safari</h3><ol><li>No Safari menu? Pull the page up and it appears.</li><li>Tap “•••”, then “Share”. On older iPhones it’s the square with an arrow.</li><li>Choose “Add to Home Screen” and tap “Add”. Don’t see it? Scroll the list down or tap “More”.</li></ol><h3>Android, Chrome</h3><ol><li>Open the “⋮” menu.</li><li>Choose “Add to Home screen”.</li></ol><p class=\"small\">See a compass icon at the bottom? The game is open inside another app: keep these instructions open and tap the compass. Or “⋯” and “Open in browser”.</p>";
+/* внутри Инстаграма меню Safari нет: сначала выйти в браузер */
+var INSTA_HOW="<p>The game is open inside Instagram. There’s no Safari menu here and you can’t add an icon: first move to a browser.</p><h3>First leave Instagram</h3><ol>"+(IOS?"<li>Keep these instructions open and tap the compass icon bottom right: the game opens in Safari.</li><li>No compass? Tap “⋯” top right and choose “Open in external browser”.</li>":"<li>Keep these instructions open and tap “⋯” top right.</li><li>Choose “Open in Chrome” or “Open in external browser”.</li>")+"</ol><h3>Then add the icon</h3>"+(IOS?
+ "<ol><li>No Safari menu? Pull the page up and it appears.</li><li>Tap “•••”, then “Share”. On older iPhones it’s the square with an arrow.</li><li>Choose “Add to Home Screen” and tap “Add”. Don’t see it? Scroll the list down or tap “More”.</li></ol>":
+ "<ol><li>In Chrome open the “⋮” menu.</li><li>Choose “Add to Home screen”.</li></ol>")+
+ "<p>Your steps and timer come with you.</p><p>Can’t get out? Copy the link and paste it into "+(IOS?'Safari':'Chrome')+".</p><button class=\"copy\" data-copylink=\"1\">Copy link with my progress</button>";
+function howTo(){return INAPP?INSTA_HOW:'<p>'+OWN+'</p>'+HOWTO}
+function copyLink(btn){
+ var url=progressLink(), done=function(){btn.textContent="Copied. Now paste it into the browser"};
+ function old(){
+  var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');btn.parentNode.insertBefore(t,btn.nextSibling);t.select();t.setSelectionRange(0,url.length);
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  if(ok){t.remove();done()} else {t.className='manual';btn.textContent="Select and copy the link below"}
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done,old); else old();
+}
+function addBox(){
+ if(STANDALONE) return '';
+ return "<div class=\"add\"><button data-add=\"1\" aria-expanded=\"false\"><b>Add to Home Screen</b><span>Cuke will be close by to help</span></button><div class=\"card how\" hidden>"+howTo()+'</div></div>';
+}
+function install(){
+ if(installEvent){var e=installEvent;installEvent=null;e.prompt();return}
+ closeParty();
+ party=document.createElement('div');party.id='party';party.className='sheet';party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-label',"Add to Home Screen");
+ party.innerHTML="<div class=\"inner\"><h2>Add to Home Screen</h2><section class=\"card\"><p>Cuke will be close by to help: the game at hand, like a regular app.</p>"+howTo()+"</section><button class=\"sun\" data-next=\"1\">Got it</button></div>";
+ party.t=Date.now();document.body.appendChild(party);app.inert=true;typo(party);
+ party.querySelector('[data-next]').focus({preventScroll:true});
+ if(!STANDALONE) putLink();
+}
+/* отсчёт «не бухаю»: отдельно от прогресса дня, не стирается утром и кнопкой «Заново» */
+var SINCE='ogurchik-since', sinceMem=0;
+function since(){try{return +localStorage.getItem(SINCE)||sinceMem}catch(e){return sinceMem}}
+function setSince(t){sinceMem=t;try{localStorage.setItem(SINCE,t)}catch(e){} keepCopy()}
+function plural(n,a,b,c){if(LANG==='en') return n+' '+(n===1?a:b);var d=n%10,h=n%100;return n+' '+(d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c)}
+function soberTime(){
+ var m=Math.max(0,Math.floor((Date.now()-since())/60000)), d=Math.floor(m/1440), h=Math.floor(m%1440/60), r=[];
+ if(d) r.push(plural(d,"day","days","days"));
+ if(h) r.push(plural(h,"hour","hours","hours"));
+ if(!d||m%60) r.push(plural(m%60,"minute","minutes","minutes"));
+ return r.join(' ');
+}
+function sober(){
+ if(!since()&&st.started) setSince(st.t0||Date.now());
+ if(!since()) return '';
+ return "<div class=\"sober\"><p>Booze-free and getting better for <b id=\"sober\">"+soberTime()+"</b></p><div class=\"two\"><button class=\"link\" data-brag=\"1\">Share on social</button><button class=\"link\" data-relapse=\"1\">I slipped. Start over</button></div></div>";
+}
+function paintSober(){var el=document.getElementById('sober');if(el&&el.textContent!==soberTime())el.textContent=soberTime()}
+setInterval(function(){if(!document.hidden)paintSober()},15000);
+function bragText(){return "Booze-free and getting better for "+soberTime()+". Cuke"+(siteUrl()?': '+siteUrl():'.')+byline()}
+function footer(){
+ var h="<div class=\"out\"><button data-tell=\"1\"><b>Share</b><span>"+(doneCount()?"progress":"the game")+'</span></button>';
+ if(!STANDALONE) h+="<button data-install=\"1\"><b>Add</b><span>to Home</span></button>";
+ if(CFG.insta) h+='<a href="https://instagram.com/'+CFG.insta+"\" target=\"_blank\" rel=\"noopener\"><b>Message</b><span>@"+CFG.insta+'</span></a>';
+ return h+'</div>'+sober()+langBar();
+}
+function langBar(){
+ return '<div class="lang">'+(LANG==='ru'?"<b>Русский</b> · <button class=\"link\" data-lang=\"en\" lang=\"en\">English</button>":"<button class=\"link\" data-lang=\"ru\" lang=\"ru\">Русский</button> · <b>English</b>")+'</div>';
+}
+function setLang(l){
+ try{localStorage.setItem('ogurchik-lang',l)}catch(e){}
+ document.cookie='ogurchik-lang='+l+';path='+location.pathname.replace(/[^\/]*$/,'')+';max-age=31536000;SameSite=Lax'+(location.protocol==='https:'?';Secure':'');
+ if(l===LANG){document.documentElement.classList.remove('pick');window.scrollTo(0,0);return}
+ location.href=(l==='en'?'en.html':(location.protocol==='file:'?'index.html':'./'))+(location.hash.indexOf('#p=')===0?'':location.hash);
+}
+function tellText(){
+ var n=doneCount(), p=plan();
+ if(n&&passed()===p.length) return caption();
+ var t=n?"I’m playing Cuke: steps done "+n+" of "+p.length+", day freshness "+Math.round(freshness()*100)+'%.':"Cuke: a game that gets you through the day after a party in tiny steps.";
+ return t+byline()+(siteUrl()?' '+siteUrl():'');
+}
+function tell(btn,make){
+ make=make||tellText;
+ goal('share');
+ var label=btn.querySelector('b')||btn;
+ function copy(){
+  var fail=function(){label.textContent="Didn’t work"};
+  if(!navigator.clipboard)return fail();
+  navigator.clipboard.writeText(make()).then(function(){label.textContent="Copied"},fail);
+ }
+ if(navigator.share) navigator.share({text:make()}).catch(function(e){if(e.name!=='AbortError')copy()});
+ else copy();
+}
+/* ───── РОУТИНГ ───── */
+var app=document.getElementById('app');
+function route(){var r=location.hash.slice(1);if(r==='sos'||r==='check')return r;if((r==='bg'||r==='step'||r==='finish')&&st.started)return r;return 'home'}
+/* только что переехали в значок: открываем сразу то место, где остановились */
+if(moved&&st.started&&!location.hash){try{history.replaceState(null,'',passed()===plan().length?'#finish':'#step')}catch(e){}}
+var view=route();
+function go(v){dropLink();view=v;try{if((location.hash.slice(1)||'home')!==v)history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}render(true)}
+function render(top){
+ var V={bg:bg,home:home,check:check,sos:sos,step:step,finish:finish};
+ app.innerHTML=V[view]()+(view==='sos'||view==='check'?'':footer());
+ var w=document.createElement('button');w.className='worry';w.setAttribute('data-worry','1');w.textContent="I’m anxious";
+ var dock=app.querySelector('.actions');
+ if(!dock&&view!=='sos'){dock=document.createElement('div');dock.className='col actions'+(view==='finish'?' solo':'');app.insertBefore(dock,app.querySelector('.out'))}
+ if(dock) dock.appendChild(w); else app.appendChild(w);
+ typo(app);paintRemind();
+ if(top) window.scrollTo(0,0);
+}
+function enterPlan(){
+ st.started=true;
+ if(!since()) setSince(st.t0||Date.now());
+ if(!st.t0) st.t0=Date.now();
+ var p=plan(), i=0;
+ while(i<p.length&&st.res[p[i].id]) i++;
+ st.i=Math.min(i,p.length-1);
+ save(); go(i>=p.length?'finish':st.bgSeen?'step':'bg');
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button'); if(!b||b.disabled) return;
+ var d=b.dataset;
+ if(d.lang){ setLang(d.lang) }
+ else if(d.start){ goal('start'); if((st.d>=4||st.f===1)&&!st.checked) go('check'); else enterPlan(); }
+ else if(d.bg){ st.bgSeen=true; save(); go(passed()>=plan().length?'finish':'step'); }
+ else if(d.ok){ st.checked=true; enterPlan(); }
+ else if(d.go){ go(d.go); }
+ else if(d.reset){ st=fresh(); T.key=null; clearInterval(T.h); save(); go('home'); }
+ else if(d.pick){ st.pick[plan()[st.i].id]=+d.pick; save(); render(); var x=app.querySelector('[data-pick="'+d.pick+'"]'); if(x) x.focus({preventScroll:true}); }
+ else if(d.src){ st.src=d.src; st.two='food'; save(); render(true); }
+ else if(d.two){ st.two=d.two; save(); render(true); }
+ else if(d.calm){ calmStage(d.calm); }
+ else if(d.thing){ thing(b); }
+ else if(d.sip){ st.water=(st.water||0)+1; st.wAt=Date.now(); save(); paintFuel(); paintRemind(); var w=app.querySelector('[data-bite]'); if(w) w.focus({preventScroll:true}); }
+ else if(d.bite){ st.meals=(st.meals||0)+1; st.fAt=Date.now(); save(); paintFuel(); paintRemind(); var m=app.querySelector('[data-sip]'); if(m) m.focus({preventScroll:true}); }
+ else if(d.later){ st.snooze=Date.now()+15*60000; save(); paintRemind(); }
+ else if(d.timer){ toggleTimer(+d.timer); }
+ else if(d.mark){
+  var p=plan(), s=p[st.i];
+  var first=st.res[s.id]!=='done';
+  delete st.two;
+  st.res[s.id]=d.mark;
+  if(d.mark==='done'&&first){
+   if(s.id==='water'){st.water=(st.water||0)+1;st.wAt=Date.now()}
+   if(s.id==='food'||s.id==='again'){st.meals=(st.meals||0)+1;st.fAt=Date.now()}
+  }
+  var praised=d.mark==='done';
+  if(praised) goal('step');
+  if(st.i>=p.length-1) goal('finish');
+  if(praised) st.pr=(st.pr||0)+1;
+  clearInterval(T.h); T.key=null; T.on=false;
+  if(st.i>=p.length-1){ save(); go('finish'); } else { st.i++; save(); render(true); }
+  if(praised) celebrate();
+ }
+ else if(d.back){
+  if(view==='finish'){ st.i=plan().length-1; delete st.two; save(); go('step'); }
+  else if(st.two===plan()[st.i].id){ delete st.two; save(); render(true); }
+  else { st.i=Math.max(0,st.i-1); delete st.two; save(); render(true); }
+ }
+ else if(d.tell){ tell(b); }
+ else if(d.install){ install(); }
+ else if(d.copylink){ copyLink(b); }
+ else if(d.add){
+  if(installEvent){ install(); return }
+  var how=b.nextElementSibling; how.hidden=!how.hidden; b.setAttribute('aria-expanded',!how.hidden);
+  if(how.hidden) dropLink(); else putLink();
+  if(!how.hidden){ typo(how); how.scrollIntoView({block:'nearest'}) }
+ }
+ else if(d.friend){ var fn=+d.friend; tell(b,function(){return friendText(fn)}); }
+ else if(d.brag){ tell(b,bragText); }
+ else if(d.relapse){ if(b.dataset.sure){ setSince(Date.now()); render(); } else { b.dataset.sure=1; b.textContent="Sure? Tap again"; } }
+ else if(d.worry){ calm(nextCalm()); }
+ else if(d.next){ if(Date.now()-party.t>350) closeParty(); }
+});
+document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS'&&e.target.isConnected&&e.target.dataset.k)st[e.target.dataset.k]=e.target.open},true);
+document.addEventListener('input',function(e){
+ var t=e.target; if(t.id==='now'){ setNow(+t.value); return }
+ if(t.id!=='d'&&t.id!=='f'&&t.id!=='m') return;
+ var v=+t.value, list={d:DRINK,f:FEEL,m:MODE}[t.id];
+ if(t.id!=='m'){ if(v!==st[t.id]) st.checked=false; st[t.id]=v; if(t.id==='f') delete st.now; }
+ else { if(v!==st.m) st.pick={}; st.m=v; }
+ save();
+ document.getElementById(t.id+'v').textContent=tie(list[v-1][0]);
+ t.setAttribute('aria-valuetext',list[v-1][0]);
+ document.getElementById('go').textContent=tie(goLabel());
+ document.getElementById('face').innerHTML=cuke(st.f-1);
+});
+window.addEventListener('popstate',function(){closeParty();view=route();render(true)});
+window.addEventListener('hashchange',function(){if(route()!==view){view=route();render(true)}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){if(st.day!==today()){st=fresh();view='home';render(true)}else{tick();paintFuel();paintRemind();paintSober()}}});
+render(true);
+keepCopy(); /* тем, кто начал играть раньше */
+</script>
+</body>
+</html>

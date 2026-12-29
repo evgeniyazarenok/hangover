@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script id="lang-start">
+/* выбор языка: при первом входе спрашиваем, выбранный запоминаем */
+(function(){
+ var l=null; try{l=localStorage.getItem('ogurchik-lang')}catch(e){}
+ if(!l){var m=document.cookie.match(/(?:^|; )ogurchik-lang=(ru|en)/); if(m) l=m[1]}
+ if(l==='en') location.replace('en.html'+location.search+location.hash);
+ else if(!l&&location.hash.indexOf('#p=')!==0) document.documentElement.classList.add('pick');
+})();
+</script>
 <title>Огурчик: антипохмельный план на день</title>
 <meta name="claude:search" content="Игрушка-помощник на утро после праздника, антихэнговер. Три ползунка (как было вчера, как ощущения и как восстанавливаться), затем пошаговый план на день и картинка для сторис. Мятый солёный огурец по ходу плана становится свежим.">
 <meta name="description" content="Три ползунка, короткий план на день и путь от солёного к свежему. 18+">
@@ -240,13 +249,28 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.75) rotate(-10deg)}}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-height:700px){.cuke{width:92px;height:108px}.cuke.sm{width:44px;height:51px}.cuke.lg{width:150px;height:175px}.card{padding:16px}main{gap:12px}}
+.lang{display:flex;justify-content:center;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--mute)}
+.lang button{width:auto;min-height:44px;margin:0;padding:4px 8px;font-size:13px}
+#langpick{display:none}
+@media (max-width:359px){html[lang=en] .hero h1{font-size:21px}html[lang=en] #app .card.sliders .val{font-size:15px}}
+html.pick main{display:none}
+html.pick #langpick{display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:360px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:24px 16px;text-align:center}
+#langpick .big-cuke{font-size:72px;line-height:1.2;margin:0}
+#langpick p{margin:0 0 12px}
 </style>
 </head>
 <body>
+<div id="langpick">
+<p class="big-cuke" aria-hidden="true">🥒</p>
+<p><b>Выберите язык</b><br><span lang="en">Choose your language</span></p>
+<button class="primary" data-lang="ru">Русский</button>
+<button class="primary" data-lang="en" lang="en">English</button>
+</div>
 <main id="app"></main>
 <noscript><p style="padding:24px">Чтобы собрать план, нужен включённый JavaScript.</p></noscript>
 
 <script>
+var LANG='ru'; /* английская страница en.html собирается из этой: node i18n/build.js */
 /* Настройки, которые меняются без правки остального кода */
 var CFG={
  insta:'azarenokk',   /* ник в Instagram без @ */
@@ -1141,7 +1165,7 @@ function typo(root){
  });
 }
 function sents(s){return '<div class="sents">'+s.replace(/([.!?])\s+(?=[А-ЯЁ])/g,'$1\n').split('\n').map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'}
-function steps(n){var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'шаг':a>=2&&a<=4&&(b<12||b>14)?'шага':'шагов')}
+function steps(n){if(LANG==='en') return n+' '+(n===1?'шаг':'шагов');var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'шаг':a>=2&&a<=4&&(b<12||b>14)?'шага':'шагов')}
 
 /* ───── ЭКРАНЫ ───── */
 
@@ -1710,7 +1734,7 @@ function install(){
 var SINCE='ogurchik-since', sinceMem=0;
 function since(){try{return +localStorage.getItem(SINCE)||sinceMem}catch(e){return sinceMem}}
 function setSince(t){sinceMem=t;try{localStorage.setItem(SINCE,t)}catch(e){} keepCopy()}
-function plural(n,a,b,c){var d=n%10,h=n%100;return n+' '+(d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c)}
+function plural(n,a,b,c){if(LANG==='en') return n+' '+(n===1?a:b);var d=n%10,h=n%100;return n+' '+(d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c)}
 function soberTime(){
  var m=Math.max(0,Math.floor((Date.now()-since())/60000)), d=Math.floor(m/1440), h=Math.floor(m%1440/60), r=[];
  if(d) r.push(plural(d,'день','дня','дней'));
@@ -1730,7 +1754,16 @@ function footer(){
  var h='<div class="out"><button data-tell="1"><b>Поделиться</b><span>'+(doneCount()?'прогрессом':'игрой')+'</span></button>';
  if(!STANDALONE) h+='<button data-install="1"><b>Добавить</b><span>на «Домой»</span></button>';
  if(CFG.insta) h+='<a href="https://instagram.com/'+CFG.insta+'" target="_blank" rel="noopener"><b>Написать</b><span>@'+CFG.insta+'</span></a>';
- return h+'</div>'+sober();
+ return h+'</div>'+sober()+langBar();
+}
+function langBar(){
+ return '<div class="lang">'+(LANG==='ru'?'<b>Русский</b> · <button class="link" data-lang="en" lang="en">English</button>':'<button class="link" data-lang="ru" lang="ru">Русский</button> · <b>English</b>')+'</div>';
+}
+function setLang(l){
+ try{localStorage.setItem('ogurchik-lang',l)}catch(e){}
+ document.cookie='ogurchik-lang='+l+';path='+location.pathname.replace(/[^\/]*$/,'')+';max-age=31536000;SameSite=Lax'+(location.protocol==='https:'?';Secure':'');
+ if(l===LANG){document.documentElement.classList.remove('pick');window.scrollTo(0,0);return}
+ location.href=(l==='en'?'en.html':(location.protocol==='file:'?'index.html':'./'))+(location.hash.indexOf('#p=')===0?'':location.hash);
 }
 function tellText(){
  var n=doneCount(), p=plan();
@@ -1779,7 +1812,8 @@ function enterPlan(){
 document.addEventListener('click',function(e){
  var b=e.target.closest('button'); if(!b||b.disabled) return;
  var d=b.dataset;
- if(d.start){ goal('start'); if((st.d>=4||st.f===1)&&!st.checked) go('check'); else enterPlan(); }
+ if(d.lang){ setLang(d.lang) }
+ else if(d.start){ goal('start'); if((st.d>=4||st.f===1)&&!st.checked) go('check'); else enterPlan(); }
  else if(d.bg){ st.bgSeen=true; save(); go(passed()>=plan().length?'finish':'step'); }
  else if(d.ok){ st.checked=true; enterPlan(); }
  else if(d.go){ go(d.go); }

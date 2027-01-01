@@ -1418,9 +1418,13 @@ function startMetrika(){
  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
  window.ym.l=1*new Date();
  var t=document.createElement('script');t.async=true;t.src='https://mc.yandex.ru/metrika/tag.js?id='+CFG.metrika;document.head.appendChild(t);
- ym(CFG.metrika,'init',{ssr:true,referrer:document.referrer,url:location.href.split('#p=')[0],clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+ ym(CFG.metrika,'init',{ssr:true,referrer:document.referrer,url:location.href.split('#p=')[0],clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false,params:{lang:LANG}});
 }
 function goal(name){dropLink();if(CFG.metrika&&window.ym) ym(CFG.metrika,'reachGoal',name)}
+/* как далеко дошли: цели на шагах 1, 3, 5, 7 и финиш, точный номер в «Параметрах визитов».
+   Дальше 7-го не считаем: длина плана выдала бы значение ползунка «вчера» */
+function reached(v){if(CFG.metrika&&window.ym) ym(CFG.metrika,'params',{progress:v})}
+function reachedStep(n){if(n>7) return; if(n%2) goal('step'+n); reached('step '+n)}
 startMetrika();
 /* праздник за шаг: поверх следующего экрана */
 var party=null;
@@ -1814,7 +1818,7 @@ document.addEventListener('click',function(e){
  var d=b.dataset;
  if(d.lang){ setLang(d.lang) }
  else if(d.start){ goal('start'); if((st.d>=4||st.f===1)&&!st.checked) go('check'); else enterPlan(); }
- else if(d.bg){ st.bgSeen=true; save(); go(passed()>=plan().length?'finish':'step'); }
+ else if(d.bg){ goal('plan'); st.bgSeen=true; save(); go(passed()>=plan().length?'finish':'step'); }
  else if(d.ok){ st.checked=true; enterPlan(); }
  else if(d.go){ go(d.go); }
  else if(d.reset){ st=fresh(); T.key=null; clearInterval(T.h); save(); go('home'); }
@@ -1838,7 +1842,8 @@ document.addEventListener('click',function(e){
   }
   var praised=d.mark==='done';
   if(praised) goal('step');
-  if(st.i>=p.length-1) goal('finish');
+  reachedStep(st.i+1);
+  if(st.i>=p.length-1){ goal('finish'); reached('finish') }
   if(praised) st.pr=(st.pr||0)+1;
   clearInterval(T.h); T.key=null; T.on=false;
   if(st.i>=p.length-1){ save(); go('finish'); } else { st.i++; save(); render(true); }
@@ -1850,9 +1855,9 @@ document.addEventListener('click',function(e){
   else { st.i=Math.max(0,st.i-1); delete st.two; save(); render(true); }
  }
  else if(d.tell){ tell(b); }
- else if(d.install){ install(); }
+ else if(d.install){ goal('install'); install(); }
  else if(d.copylink){ copyLink(b); }
- else if(d.add){
+ else if(d.add){ if(b.getAttribute('aria-expanded')!=='true') goal('install');
   if(installEvent){ install(); return }
   var how=b.nextElementSibling; how.hidden=!how.hidden; b.setAttribute('aria-expanded',!how.hidden);
   if(how.hidden) dropLink(); else putLink();
@@ -1861,7 +1866,7 @@ document.addEventListener('click',function(e){
  else if(d.friend){ var fn=+d.friend; tell(b,function(){return friendText(fn)}); }
  else if(d.brag){ tell(b,bragText); }
  else if(d.relapse){ if(b.dataset.sure){ setSince(Date.now()); render(); } else { b.dataset.sure=1; b.textContent='Точно? Нажать ещё раз'; } }
- else if(d.worry){ calm(nextCalm()); }
+ else if(d.worry){ goal('calm'); calm(nextCalm()); }
  else if(d.next){ if(Date.now()-party.t>350) closeParty(); }
 });
 document.addEventListener('toggle',function(e){if(e.target.tagName==='DETAILS'&&e.target.isConnected&&e.target.dataset.k)st[e.target.dataset.k]=e.target.open},true);

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Огурчик: данные и куки</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--bg:#f4f4e4;--card:#fff;--fg:#1e2b1d;--mute:#53624e;--accent:#2f7336;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#11201a;--card:#1c2f25;--fg:#eef6e8;--mute:#a9bca4;--accent:#8ed07f;--on:#10200f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;line-height:1.3}h2{font-size:16px;margin:24px 0 6px}
+a{color:var(--accent)}ul{padding-left:20px}
+.box{background:var(--card);border-radius:18px;padding:16px;margin-top:24px}
+button{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--accent);color:var(--on);font:600 16px system-ui,sans-serif;cursor:pointer}
+p.small{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← В игру</a></p>
+<h1>Данные и куки в «Огурчике»</h1>
+<p>Обновлено 1 января 2027.</p>
+<h2>Кто отвечает</h2>
+<p>Автор игры. Написать: <a href="https://instagram.com/azarenokk" target="_blank" rel="noopener">@azarenokk в Instagram</a>.</p>
+<h2>Что остаётся на вашем телефоне</h2>
+<p>Прогресс, ползунки, отсчёт, выбор языка и ваш ответ про Метрику. Это нужно, чтобы игра работала.</p>
+<p>На айфоне в Safari копия прогресса вместе с ползунками до 7 дней лежит в куки, чтобы переехать в значок на экране «Домой». Пока она есть, она уходит на сервер сайта при открытии страницы.</p>
+<h2>Кто ещё получает технические данные</h2>
+<ul><li>Сайт размещён на GitHub Pages (GitHub, США): сервер видит IP-адрес и сведения о браузере.</li><li>Шрифты загружаются из Google Fonts: Google видит IP-адрес и сведения о браузере.</li></ul>
+<h2>Яндекс Метрика: только после «ОК»</h2>
+<p>Сервис ООО «Яндекс». Он получает:</p>
+<ul><li>куки и похожие метки (хранятся до года);</li><li>IP-адрес, сведения об устройстве и браузере, откуда вы пришли;</li><li>какие шаги пройдены и какие кнопки нажаты, в том числе «Тревожусь»;</li><li>запись экрана и нажатий (Вебвизор).</li></ul>
+<p>Ползунки, огурец, окошки «Тревожусь» и опасные признаки в записи скрыты. Тексты шагов видны, по ним можно примерно понять самочувствие. Пока открыта инструкция «на Домой», прогресс есть в адресе страницы и может попасть в Метрику.</p>
+<p>Зачем: понять, сколько людей играет, где бросают, и сделать игру удобнее. Основание: ваше согласие. Сроки хранения у Яндекса описаны в <a href="https://yandex.ru/legal/confidential" target="_blank" rel="noopener">его политике конфиденциальности</a>.</p>
+<h2>Ваши права</h2>
+<p>Можно спросить, какие данные о вас есть, попросить их удалить и в любой момент отозвать согласие: кнопкой ниже или сообщением автору.</p>
+<div class="box"><p id="state"></p><button id="toggle" type="button"></button><p class="small">Действует в этом браузере, со следующего открытия игры.</p></div>
+<script>
+(function(){
+var KEY='ogurchik-metrika', b=document.getElementById('toggle'), s=document.getElementById('state'), mem=null;
+function get(){try{return localStorage.getItem(KEY)||mem}catch(e){return mem}}
+function paint(){var on=get()==='yes'; s.textContent=on?'Метрика сейчас включена.':'Метрика сейчас выключена.'; b.textContent=on?'Выключить Метрику':'Включить Метрику'}
+b.onclick=function(){
+ var v=get()==='yes'?'no':'yes'; mem=v; try{localStorage.setItem(KEY,v)}catch(e){}
+ if(v==='no'){ /* убираем следы Метрики на этом сайте */
+  document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim(); if(n.indexOf('_ym')!==0) return;
+   ['',';domain='+location.hostname,';domain=.'+location.hostname].forEach(function(d){document.cookie=n+'=;max-age=0;path=/'+d})});
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('_ym')===0) localStorage.removeItem(k)})}catch(e){}
+ }
+ paint();
+};
+paint();
+window.addEventListener('pageshow',paint);
+})();
+</script>
+</main>
+</body>
+</html>

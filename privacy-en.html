@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cuke: data and cookies</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--bg:#f4f4e4;--card:#fff;--fg:#1e2b1d;--mute:#53624e;--accent:#2f7336;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#11201a;--card:#1c2f25;--fg:#eef6e8;--mute:#a9bca4;--accent:#8ed07f;--on:#10200f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:480px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;line-height:1.3}h2{font-size:16px;margin:24px 0 6px}
+a{color:var(--accent)}ul{padding-left:20px}
+.box{background:var(--card);border-radius:18px;padding:16px;margin-top:24px}
+button{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--accent);color:var(--on);font:600 16px system-ui,sans-serif;cursor:pointer}
+p.small{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="en.html">← Back to the game</a></p>
+<h1>Data and cookies in Cuke</h1>
+<p>Updated 1 January 2027.</p>
+<h2>Who is responsible</h2>
+<p>The author of the game. Write to <a href="https://instagram.com/azarenokk" target="_blank" rel="noopener">@azarenokk on Instagram</a>.</p>
+<h2>What stays on your phone</h2>
+<p>Your progress, sliders, timer, language and your answer about Metrica. The game needs this to work.</p>
+<p>On an iPhone in Safari, a copy of your progress, sliders included, is kept in a cookie for up to 7 days so it can move to the Home Screen icon. While it exists, it is sent to the site’s server when the page opens.</p>
+<h2>Who else gets technical data</h2>
+<ul><li>The site is hosted on GitHub Pages (GitHub, USA): the server sees your IP address and browser details.</li><li>Fonts come from Google Fonts: Google sees your IP address and browser details.</li></ul>
+<h2>Yandex Metrica: only after “OK”</h2>
+<p>A service of Yandex LLC. It receives:</p>
+<ul><li>cookies and similar identifiers (kept for up to a year);</li><li>your IP address, device and browser details, and where you came from;</li><li>which steps you finished and which buttons you tapped, including the anxiety button;</li><li>a recording of the screen and your taps (Session Replay).</li></ul>
+<p>Sliders, the cucumber, anxiety pop-ups and warning signs are hidden in recordings. Step texts are visible, so how you feel can roughly be guessed. While the Home Screen instructions are open, your progress is in the page address and may reach Metrica.</p>
+<p>Why: to see how many people play and where they stop, and to make the game better. Legal basis: your consent. How long Yandex keeps data is set out in <a href="https://yandex.ru/legal/confidential" target="_blank" rel="noopener">its privacy policy</a>.</p>
+<h2>Your rights</h2>
+<p>You can ask what data there is about you, ask for it to be deleted, and withdraw consent at any time: with the button below or by messaging the author.</p>
+<div class="box"><p id="state"></p><button id="toggle" type="button"></button><p class="small">Applies to this browser, from the next time you open the game.</p></div>
+<script>
+(function(){
+var KEY='ogurchik-metrika', b=document.getElementById('toggle'), s=document.getElementById('state'), mem=null;
+function get(){try{return localStorage.getItem(KEY)||mem}catch(e){return mem}}
+function paint(){var on=get()==='yes'; s.textContent=on?'Metrica is on.':'Metrica is off.'; b.textContent=on?'Turn Metrica off':'Turn Metrica on'}
+b.onclick=function(){
+ var v=get()==='yes'?'no':'yes'; mem=v; try{localStorage.setItem(KEY,v)}catch(e){}
+ if(v==='no'){ /* убираем следы Метрики на этом сайте */
+  document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim(); if(n.indexOf('_ym')!==0) return;
+   ['',';domain='+location.hostname,';domain=.'+location.hostname].forEach(function(d){document.cookie=n+'=;max-age=0;path=/'+d})});
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('_ym')===0) localStorage.removeItem(k)})}catch(e){}
+ }
+ paint();
+};
+paint();
+window.addEventListener('pageshow',paint);
+})();
+</script>
+</main>
+</body>
+</html>

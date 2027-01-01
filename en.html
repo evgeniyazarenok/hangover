@@ -33,6 +33,12 @@ p{margin:0;text-wrap:pretty}
 .center{text-align:center}
 .small{font-size:13px;line-height:1.6;color:var(--mute)}
 .tiny{font-size:10px;line-height:1.4;color:var(--mute)}
+.tiny a{color:inherit}
+#consent{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(10,25,15,.55)}
+#consent .box{width:100%;max-width:416px;background:var(--card);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:center}
+#consent .ok{width:100%;min-height:68px;font-size:24px;border-radius:18px}
+#consent button.link{min-height:44px;font-size:13px}
+html.pick #consent{display:none}
 .card{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .sents{display:flex;flex-direction:column;gap:12px}
 button,.btn{font:500 15px/1.25 var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:48px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -1167,7 +1173,7 @@ function home(){
  h+='<details class="card" data-k="about"'+(st.about?' open':'')+"><summary>What is this game?</summary>"+sents("Cuke helps you get through this day as comfortably as possible.")+sents("It stays with you all day: adjusts to your sliders, leads in small steps and reminds you about water and food.")+sents("With every step the cucumber gets fresher. And so do you.")+sents("The game doesn’t cure hangovers: science hasn’t found a reliable remedy yet.");
  h+='</details>';
  h+="<p class=\"small center\">18+. This is a helper toy, not a doctor.</p>";
- if(CFG.metrika) h+="<p class=\"tiny center\">This site uses Yandex Metrica.</p>";
+ if(CFG.metrika) h+="<p class=\"tiny center\">This site uses Yandex Metrica. <a href=\"privacy-en.html\">Policy</a></p>";
  return h;
 }
 function slider(id,q,list,v,cls){
@@ -1398,9 +1404,23 @@ function caption(){
 }
 function siteUrl(){return location.protocol==='https:'&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:''}
 function byline(){return CFG.insta?" By @"+CFG.insta+'.':''}
+/* Согласие на Метрику: счётчик грузится только после «ОК». Выбор меняется на странице политики */
+var CONSENT='ogurchik-metrika', consentMem=null;
+function consent(){try{return localStorage.getItem(CONSENT)||consentMem}catch(e){return consentMem}}
+function askConsent(){
+ var el=document.createElement('div');el.id='consent';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','consent-h');
+ el.innerHTML="<div class=\"box\"><h2 id=\"consent-h\">Yandex Metrica is here</h2><p class=\"small\">Cookies and a recording of your taps, to make the game better. <a href=\"privacy-en.html\">Policy</a></p><button class=\"primary ok\" data-consent=\"yes\">OK</button><button class=\"link\" data-consent=\"no\">No analytics</button></div>";
+ document.body.appendChild(el);app.inert=true;typo(el);
+ el.querySelector('.ok').focus({preventScroll:true});
+}
+function answerConsent(v){
+ consentMem=v;try{localStorage.setItem(CONSENT,v)}catch(e){}
+ document.getElementById('consent').remove();app.inert=false;
+ if(v==='yes') startMetrika();
+}
 /* Яндекс Метрика: посещения, цели и Вебвизор. Ползунки, тревожные окошки и опасные признаки в записи скрыты (ym-hide-content) */
 function startMetrika(){
- if(!CFG.metrika||location.protocol!=='https:'||!/github\.io$/.test(location.hostname)) return; /* черновики и копии не считаем */
+ if(!CFG.metrika||consent()!=='yes'||location.protocol!=='https:'||!/github\.io$/.test(location.hostname)) return; /* черновики и копии не считаем */
  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
  window.ym.l=1*new Date();
  var t=document.createElement('script');t.async=true;t.src='https://mc.yandex.ru/metrika/tag.js?id='+CFG.metrika;document.head.appendChild(t);
@@ -1804,6 +1824,7 @@ document.addEventListener('click',function(e){
  var b=e.target.closest('button'); if(!b||b.disabled) return;
  var d=b.dataset;
  if(d.lang){ setLang(d.lang) }
+ else if(d.consent){ answerConsent(d.consent) }
  else if(d.start){ goal('start'); if((st.d>=4||st.f===1)&&!st.checked) go('check'); else enterPlan(); }
  else if(d.bg){ goal('plan'); st.bgSeen=true; save(); go(passed()>=plan().length?'finish':'step'); }
  else if(d.ok){ st.checked=true; enterPlan(); }
@@ -1875,6 +1896,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){if(
 render(true);
 var pickCuke=document.getElementById('pickcuke'); if(pickCuke){var myMode=st.m;st.m=1;pickCuke.innerHTML=cuke(5,'lg');st.m=myMode} /* в пледе, как на значке */
 keepCopy(); /* тем, кто начал играть раньше */
+if(CFG.metrika&&!consent()&&view!=='sos'&&view!=='check') askConsent();
 </script>
 </body>
 </html>

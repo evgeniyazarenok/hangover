@@ -32,6 +32,7 @@ h2{font:500 15px/1.45 var(--head);margin:0;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 .center{text-align:center}
 .small{font-size:13px;line-height:1.6;color:var(--mute)}
+.tiny{font-size:10px;line-height:1.4;color:var(--mute)}
 .card{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .sents{display:flex;flex-direction:column;gap:12px}
 button,.btn{font:500 15px/1.25 var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:48px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -1157,20 +1158,20 @@ function steps(n){if(LANG==='en') return n+' '+(n===1?"step":"steps");var a=n%10
 
 function home(){
  var going=st.started&&passed()>0;
- var h='<div class="hero"><div id="face">'+cuke(st.f-1)+"</div><h1>From pickled<br>to fresh</h1></div>";
+ var h='<div class="hero"><div id="face" class="ym-hide-content">'+cuke(st.f-1)+"</div><h1>From pickled<br>to fresh</h1></div>";
  h+="<div class=\"rule\"><p><b>House rule: no hair of the dog.</b></p><p>Inviting friends and pouring everyone some bubbly is allowed too. But then Cuke moves to tomorrow.</p></div>";
- h+='<section class="card sliders">'+slider('d',"Last night",DRINK,st.d)+slider('f',"Right now",FEEL,st.f,'rev')+slider('m',"Mode",MODE,st.m)+'</section>';
+ h+='<section class="card sliders ym-hide-content">'+slider('d',"Last night",DRINK,st.d)+slider('f',"Right now",FEEL,st.f,'rev')+slider('m',"Mode",MODE,st.m)+'</section>';
  h+='<div class="col actions"><button class="primary" data-start="1" id="go">'+goLabel()+'</button></div>';
  if(going) h+="<button class=\"link\" data-reset=\"1\">Start the day over</button>";
  h+="<button class=\"link\" data-go=\"sos\">I feel really unwell</button>";
  h+='<details class="card" data-k="about"'+(st.about?' open':'')+"><summary>What is this game?</summary>"+sents("Cuke helps you get through this day as comfortably as possible.")+sents("It stays with you all day: adjusts to your sliders, leads in small steps and reminds you about water and food.")+sents("With every step the cucumber gets fresher. And so do you.")+sents("The game doesn’t cure hangovers: science hasn’t found a reliable remedy yet.");
- if(CFG.metrika) h+="<p class=\"small\">Visits are counted with Yandex Metrica. Your slider values are not sent there.</p>";
  h+='</details>';
  h+="<p class=\"small center\">18+. This is a helper toy, not a doctor.</p>";
+ if(CFG.metrika) h+="<p class=\"tiny center\">This site uses Yandex Metrica.</p>";
  return h;
 }
 function slider(id,q,list,v,cls){
- return '<div class="slider '+(cls||'')+'"><h2>'+q+'</h2><p class="val" id="'+id+'v">'+list[v-1][0]+'</p><input type="range" id="'+id+'" min="1" max="'+list.length+'" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+list[v-1][0]+'"></div>';
+ return '<div class="slider '+(cls||'')+'"><h2>'+q+'</h2><p class="val" id="'+id+'v">'+list[v-1][0]+'</p><input type="range" class="ym-disable-keys" id="'+id+'" min="1" max="'+list.length+'" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+list[v-1][0]+'"></div>';
 }
 function goLabel(){var n=plan().length;return st.started&&passed()===n?"See the result":(st.started&&passed()>0?"Continue":"Start")+' · '+steps(n)}
 
@@ -1199,8 +1200,8 @@ function bg(){
 function worse(){return cur()<st.f&&(cur()===1||cur()<=st.f-2)}
 function nowBox(face,top){
  var v=cur(), q="How are you feeling now?";
- return '<div class="now rev'+(face?' stage':'')+'">'+(face?'<div id="nowface">'+cuke(level(),'side')+'</div>':'')+'<div class="grow">'+(top?'<div class="top" id="top">'+topRow()+'</div>':'')+'<p>'+q+' <b id="nowv">'+FEEL[v-1][0]+'</b></p><input type="range" id="now" min="1" max="5" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+FEEL[v-1][0]+'"></div></div>'+
-  '<div id="nowbad"'+(worse()?'':' hidden')+"><button class=\"link\" data-go=\"check\">Feeling worse? Check the danger signs</button></div>";
+ return '<div class="now rev ym-hide-content'+(face?' stage':'')+'">'+(face?'<div id="nowface">'+cuke(level(),'side')+'</div>':'')+'<div class="grow">'+(top?'<div class="top" id="top">'+topRow()+'</div>':'')+'<p>'+q+' <b id="nowv">'+FEEL[v-1][0]+'</b></p><input type="range" class="ym-disable-keys" id="now" min="1" max="5" step="1" value="'+v+'" aria-label="'+q+'" aria-valuetext="'+FEEL[v-1][0]+'"></div></div>'+
+  '<div id="nowbad" class="ym-hide-content"'+(worse()?'':' hidden')+"><button class=\"link\" data-go=\"check\">Feeling worse? Check the danger signs</button></div>";
 }
 function setNow(v){
  st.now=v; save();
@@ -1312,7 +1313,7 @@ function step(){
  }
  function doing(){
   var x=v[2]?'<div class="timer"><b id="clock">'+clockText(s.id,c,v[2])+'</b><button data-timer="'+v[2]+'" id="tbtn">'+timerLabel(s.id,c)+'</button></div>':'';
-  x+='<p class="tip" id="tip"'+(mood===3?' hidden':'')+'>'+tipText(s,c)+'</p>';
+  x+='<p class="tip ym-hide-content" id="tip"'+(mood===3?' hidden':'')+'>'+tipText(s,c)+'</p>';
   var list='<ul>'+(s.id==='food'&&source()!=='home'?FOOD[source()].hack:HACK[s.id])[c].map(function(y){return '<li>'+y+'</li>'}).join('')+'</ul>';
   return x+(i===0?'<div class="hack">'+fold('hack',"Life hacks",list)+'</div>':"<div class=\"hack\"><h2>Life hacks</h2>"+list+'</div>');
  }
@@ -1356,9 +1357,9 @@ function step(){
 function title(){var f=ratio();return f>=1?"Cool as a cucumber!":f>=.6?"Nearly there":f>0?"Off to a start":"A very seal kind of day"}
 function finish(){
  var p=plan(), f=freshness();
- var h='<div class="pop" id="fin">'+cuke(level(),'lg')+'</div><h1 class="center">'+title()+'</h1>';
+ var h='<div class="pop ym-hide-content" id="fin">'+cuke(level(),'lg')+'</div><h1 class="center">'+title()+'</h1>';
  h+="<p class=\"center\">Steps done: "+doneCount()+" of "+p.length+'. '+(f>=1?"That was a beautiful comeback.":"Everything you managed is a plus.")+'</p>';
- h+='<section class="card"><div class="was" id="was">'+wasNow()+'</div>'+nowBox(false)+'</section>';
+ h+='<section class="card ym-hide-content"><div class="was" id="was">'+wasNow()+'</div>'+nowBox(false)+'</section>';
  h+="<section class=\"card\"><h2>Before bed, remember</h2>"+flow([['glass',"water, sip by sip"],['toast',"food every 3–4 hours"],['pillow',"and sleep"]],false)+'<p class="small" id="total">'+total()+'</p><div class="fuel" id="fuel">'+fuel()+'</div></section>';
  h+=addBox();
  h+="<section class=\"card\"><h2>Tomorrow: no hangover, but a plan</h2>"+sents("“Luchshe” helps you start the day in tiny steps. Same idea, minus the brine. The app is in Russian for now.")+'<a class="btn primary" href="'+CFG.lucky+"\" target=\"_blank\" rel=\"noopener\">Open “Luchshe”</a>";
@@ -1397,13 +1398,13 @@ function caption(){
 }
 function siteUrl(){return location.protocol==='https:'&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:''}
 function byline(){return CFG.insta?" By @"+CFG.insta+'.':''}
-/* Яндекс Метрика: считаем посещения и цели, без вебвизора и без значений ползунков */
+/* Яндекс Метрика: посещения, цели и Вебвизор. Ползунки, тревожные окошки и опасные признаки в записи скрыты (ym-hide-content) */
 function startMetrika(){
  if(!CFG.metrika||location.protocol!=='https:'||!/github\.io$/.test(location.hostname)) return; /* черновики и копии не считаем */
  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
  window.ym.l=1*new Date();
  var t=document.createElement('script');t.async=true;t.src='https://mc.yandex.ru/metrika/tag.js?id='+CFG.metrika;document.head.appendChild(t);
- ym(CFG.metrika,'init',{ssr:true,referrer:document.referrer,url:location.href.split('#p=')[0],clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false,params:{lang:LANG}});
+ ym(CFG.metrika,'init',{ssr:true,referrer:document.referrer,url:location.href.split('#p=')[0],clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:true,params:{lang:LANG}});
 }
 function goal(name){dropLink();if(CFG.metrika&&window.ym) ym(CFG.metrika,'reachGoal',name)}
 /* как далеко дошли: цели на шагах 1, 3, 5, 7 и финиш, точный номер в «Параметрах визитов».
@@ -1424,8 +1425,8 @@ function celebrate(){
  for(var i=0;i<36;i++) bits+='<i style="left:'+(i*37%100)+'%;animation-delay:'+(i*53%90)/100+'s;animation-duration:'+(2+(i*29%14)/10)+'s;background:'+['#ffb257','#63b552','#f48b6a','#f3d26b','#8fc7e8'][(i+st.pr)%5]+'"></i>';
  party=document.createElement('div');
  party.id='party';party.className='tone'+(st.pr%4);party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-labelledby','praise');
- party.innerHTML='<div class="confetti" aria-hidden="true">'+bits+'</div><div class="inner praise"><div class="first"><div class="pop">'+cuke(level(),'lg')+'</div><h2 id="praise">'+x[0]+'</h2><p>'+x[1]+'</p>'+
-  '<div class="bar"><i style="width:'+f+"%\"></i></div><p class=\"small\">Day freshness: "+f+'%</p>'+
+ party.innerHTML='<div class="confetti" aria-hidden="true">'+bits+'</div><div class="inner praise"><div class="first"><div class="pop ym-hide-content">'+cuke(level(),'lg')+'</div><h2 id="praise">'+x[0]+'</h2><p>'+x[1]+'</p>'+
+  '<div class="ym-hide-content"><div class="bar"><i style="width:'+f+"%\"></i></div><p class=\"small\">Day freshness: "+f+'%</p></div>'+
   
   '<button class="sun" data-next="1">'+(last?"To the finish":"Next")+'</button>'+addBox()+"<p class=\"small more\">Fluid fact below ↓</p></div>"+fluidBox((st.pr-1)%FLUIDS.length)+'</div>';
  party.t=Date.now();
@@ -1630,7 +1631,7 @@ var calmTick=null;
 function calmSound(){return '<a class="btn" href="'+BG[0].url+encodeURIComponent(BG[0].list[0][1])+"\" target=\"_blank\" rel=\"noopener\">Listen to “Wicked Game”</a>"}
 function calm(n){
  closeParty();
- party=document.createElement('div');party.id='party';party.className='sheet';party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-label',CALMS[n][1]);
+ party=document.createElement('div');party.id='party';party.className='sheet ym-hide-content';party.setAttribute('role','dialog');party.setAttribute('aria-modal','true');party.setAttribute('aria-label',CALMS[n][1]);
  party.n=n;party.t=Date.now();document.body.appendChild(party);app.inert=true;
  calmStage('0');
 }
@@ -1700,9 +1701,9 @@ function howTo(){return INAPP?INSTA_HOW:'<p>'+OWN+'</p>'+HOWTO}
 function copyLink(btn){
  var url=progressLink(), done=function(){btn.textContent="Copied. Now paste it into the browser"};
  function old(){
-  var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');btn.parentNode.insertBefore(t,btn.nextSibling);t.select();t.setSelectionRange(0,url.length);
+  var t=document.createElement('textarea');t.value=url;t.className='ym-disable-keys ym-hide-content';t.setAttribute('readonly','');btn.parentNode.insertBefore(t,btn.nextSibling);t.select();t.setSelectionRange(0,url.length);
   var ok=false;try{ok=document.execCommand('copy')}catch(e){}
-  if(ok){t.remove();done()} else {t.className='manual';btn.textContent="Select and copy the link below"}
+  if(ok){t.remove();done()} else {t.classList.add('manual');btn.textContent="Select and copy the link below"}
  }
  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done,old); else old();
 }
@@ -1781,6 +1782,7 @@ var view=route();
 function go(v){dropLink();view=v;try{if((location.hash.slice(1)||'home')!==v)history.pushState(null,'',v==='home'?location.pathname+location.search:'#'+v)}catch(e){}render(true)}
 function render(top){
  var V={bg:bg,home:home,check:check,sos:sos,step:step,finish:finish};
+ app.classList.toggle('ym-hide-content',view==='sos'||view==='check'); /* в записи Вебвизора скрыто */
  app.innerHTML=V[view]()+(view==='sos'||view==='check'?'':footer());
  var w=document.createElement('button');w.className='worry';w.setAttribute('data-worry','1');w.textContent="I’m anxious";
  var dock=app.querySelector('.actions');
